@@ -6,6 +6,7 @@ let userId;
 let currentPage = 1;
 let eventsPerPage = 10;
 let allEvents = [];
+let is2027Reform = new Date() >= new Date('2027-01-01T00:00:00+09:00');
 
 /* =========================================================================
    1) 데이터 로드
@@ -21,6 +22,7 @@ async function fetchEvents() {
     const currentUser = await userResponse.json();
 
     await updateMonthHeader(allEvents, currentUser);
+    apply2027EventsUI();
     renderFanPreview(allEvents);
     displayCurrentPage(currentUser);
   } catch (error) {
@@ -150,6 +152,9 @@ async function updateMonthHeader(events, currentUser) {
 
   let startDay = 1;
   let endDay = 5;
+  let displayStart = { year, month: monthNum, day: startDay };
+  let displayEnd = { year, month: monthNum, day: endDay };
+  let windowEndDate = new Date(year, month, endDay + 1, 0, 0, 0, 0);
   let cycle = {
     type: (monthNum === 3 || monthNum === 4 || monthNum === 5 || monthNum === 6 || monthNum === 9 || monthNum === 10 || monthNum === 11 || monthNum === 12) ? 'bi-monthly' : 'single',
     label: (monthNum === 3 || monthNum === 4) ? '3~4월' : (monthNum === 5 || monthNum === 6) ? '5~6월' : (monthNum === 9 || monthNum === 10) ? '9~10월' : (monthNum === 11 || monthNum === 12) ? '11~12월' : `${monthNum}월`,
@@ -162,8 +167,24 @@ async function updateMonthHeader(events, currentUser) {
     const res = await fetch('/user/monthly-application-period');
     if (res.ok) {
       const period = await res.json();
+      if (typeof period.is2027Reform === 'boolean') {
+        is2027Reform = period.is2027Reform;
+        window.__is2027Reform = is2027Reform;
+      }
       startDay = period.startDay || 1;
       endDay = period.endDay || 5;
+      if (period.displayStart && period.displayEnd) {
+        displayStart = period.displayStart;
+        displayEnd = period.displayEnd;
+      } else {
+        displayStart = { year, month: monthNum, day: startDay };
+        displayEnd = { year, month: monthNum, day: endDay };
+      }
+      if (period.windowEnd) {
+        windowEndDate = new Date(period.windowEnd);
+      } else {
+        windowEndDate = new Date(year, month, endDay + 1, 0, 0, 0, 0);
+      }
       if (period.cycle) {
         cycle = period.cycle;
       }
@@ -172,53 +193,81 @@ async function updateMonthHeader(events, currentUser) {
     console.error('Error loading monthly period:', err);
   }
 
-  // 신청기간: 매월 startDay일 ~ endDay일
-  const periodText = `${monthNum}월 ${startDay}일 ~ ${monthNum}월 ${endDay}일`;
-  const isClosed = day > endDay;
+  // 신청기간 텍스트
+  const periodText = `${displayStart.month}월 ${displayStart.day}일 ~ ${displayEnd.month}월 ${displayEnd.day}일`;
+  const isClosed = is2027Reform ? (now >= windowEndDate) : (day > endDay);
 
-  // 주기 내 이벤트 신청 여부 (항상 계산해서 사용자 상태 pill 표시)
-  const queryMonths = cycle.months || [monthNum];
-  const cycleEvents = (events || []).filter(e => {
-    const d = new Date(e.date);
-    const effMonth = (e.dutyMonth != null) ? Number(e.dutyMonth) : (d.getMonth() + 1);
-    const effYear = (e.dutyYear != null) ? Number(e.dutyYear) : d.getFullYear();
-    return effYear === year && queryMonths.includes(effMonth);
-  });
-
+  // 주기 내 이벤트 신청 여부 (서버에서 종료된 이벤트 포함 전체 주기 기준으로 판정, 실패 시 로컬 폴백)
   const uid = currentUser && (currentUser.id || currentUser._id);
-  const hasApplied = !!uid && cycleEvents.some(e =>
-    (e.appliedParticipants || []).some(p => {
-      const pid = (p.userId && typeof p.userId === 'object') ? p.userId._id : p.userId;
-      if (String(pid) !== String(uid)) return false;
-      if (p.status === 'cancelled') return false;
+  let hasApplied = false;
+  let isExempt = false;
+  let exemptReason = null;
 
-      // 번개주최이벤트인 경우, 해당 월이 이미 지났다면 반드시 해당 월 내에 인증이 제출되어 있어야 인정
-      if (e.isLightning) {
-        const eventDate = new Date(e.date);
-        const nextMonthStart = new Date(eventDate.getFullYear(), eventDate.getMonth() + 1, 1);
-        if (now >= nextMonthStart) {
-          if (!p.verification || !p.verification.submittedAt) return false;
-          const submittedAt = new Date(p.verification.submittedAt);
-          if (submittedAt >= nextMonthStart) return false;
-        }
+  if (uid) {
+    let resolvedFromServer = false;
+    try {
+      const myRes = await fetch('/user/my-monthly-application-status', { credentials: 'include' });
+      if (myRes.ok) {
+        const myStatus = await myRes.json();
+        hasApplied = !!myStatus.hasApplied;
+        isExempt = !!myStatus.isExempt;
+        exemptReason = myStatus.exemptReason || null;
+        if (myStatus.cycle) cycle = myStatus.cycle;
+        resolvedFromServer = true;
       }
-      return true;
-    })
-  );
+    } catch (err) {
+      console.warn('Error loading my monthly application status:', err);
+    }
+
+    if (!resolvedFromServer) {
+      const queryMonths = cycle.months || [monthNum];
+      const cycleEvents = (events || []).filter(e => {
+        if (is2027Reform && e.isLightning) return false;
+        const d = new Date(e.date);
+        const effMonth = (e.dutyMonth != null) ? Number(e.dutyMonth) : (d.getMonth() + 1);
+        const effYear = (e.dutyYear != null) ? Number(e.dutyYear) : d.getFullYear();
+        return effYear === year && queryMonths.includes(effMonth);
+      });
+
+      hasApplied = cycleEvents.some(e =>
+        (e.appliedParticipants || []).some(p => {
+          const pid = (p.userId && typeof p.userId === 'object') ? p.userId._id : p.userId;
+          if (String(pid) !== String(uid)) return false;
+          if (p.status === 'cancelled' || p.isGuest) return false;
+
+          // 번개주최이벤트인 경우(2026년 한정), 해당 월이 이미 지났다면 반드시 해당 월 내에 인증이 제출되어 있어야 인정
+          if (!is2027Reform && e.isLightning) {
+            const eventDate = new Date(e.date);
+            const nextMonthStart = new Date(eventDate.getFullYear(), eventDate.getMonth() + 1, 1);
+            if (now >= nextMonthStart) {
+              if (!p.verification || !p.verification.submittedAt) return false;
+              const submittedAt = new Date(p.verification.submittedAt);
+              if (submittedAt >= nextMonthStart) return false;
+            }
+          }
+          return true;
+        })
+      );
+    }
+  }
 
   let userPillHtml = '';
   if (uid) {
-    if (cycle.type === 'bi-monthly') {
-      if (hasApplied) {
-        userPillHtml = `<span class="pill pill-success">${cycle.label} 이벤트 신청 완료 (의무 충족)</span>`;
-      } else if (cycle.isFirstMonth) {
+    if (hasApplied) {
+      userPillHtml = cycle.type === 'bi-monthly'
+        ? `<span class="pill pill-success">${cycle.label} 이벤트 신청 완료 (의무 충족)</span>`
+        : `<span class="pill pill-success">${monthNum}월 이벤트 신청 완료</span>`;
+    } else if (isExempt) {
+      userPillHtml = `<span class="pill pill-success">${exemptReason ? `${exemptReason} · ` : ''}의무 신청 면제</span>`;
+    } else if (cycle.type === 'bi-monthly') {
+      if (cycle.isFirstMonth) {
         userPillHtml = `<span class="pill pill-warning">${monthNum}월 미신청 (${cycle.months[1]}월까지 1회 신청 필요)</span>`;
       } else {
-        userPillHtml = `<span class="pill pill-danger" style="background:#fee2e2;color:#b91c1c;border:1px solid #f87171;">${cycle.label} 미신청 (경고 1회 부여 대상)</span>`;
+        userPillHtml = `<span class="pill pill-danger" style="background:#fee2e2;color:#b91c1c;border:1px solid #f87171;">${cycle.label} 미신청 (${is2027Reform ? '마감 후 경고 1회 자동 부여 대상' : '경고 1회 부여 대상'})</span>`;
       }
     } else {
-      userPillHtml = hasApplied
-        ? `<span class="pill pill-success">${monthNum}월 이벤트 신청 완료</span>`
+      userPillHtml = is2027Reform
+        ? `<span class="pill pill-warning">미신청 상태 · 기간 내 미신청 시 자동 경고 부여</span>`
         : `<span class="pill pill-warning">미신청 상태, 경고 1회 부여 가능</span>`;
     }
   }
@@ -234,12 +283,26 @@ async function updateMonthHeader(events, currentUser) {
 
   const cycleNoticeHtml = cycle.type === 'bi-monthly'
     ? `<span style="color:#0284c7;font-weight:600;">[학기 중 완화] ${cycle.label} 중 1회 이상 신청</span>`
-    : `최소 1개 이상 신청`;
+    : (is2027Reform ? `매월 1회 이상 필수 신청` : `최소 1개 이상 신청`);
 
   metaEl.innerHTML =
     `<span class="meta-line">신청기간 <b>${periodText}</b> · ${cycleNoticeHtml} ${closedPillHtml}</span>` +
     statusLineHtml;
   metaEl.classList.remove('is-hidden');
+}
+
+function apply2027EventsUI() {
+  if (!is2027Reform) return;
+  // 2027년부터 스태프팀 범례 A·B·C
+  document.querySelectorAll('.legacy-staff-d').forEach(el => {
+    el.style.display = 'none';
+  });
+  const staffLabel = document.getElementById('staff-legend-label');
+  if (staffLabel) staffLabel.textContent = '스태프팀 (A~C)';
+
+  // 2027년부터 번개주최 지원금 안내 노출
+  const lightningNotice = document.getElementById('lightning-support-notice');
+  if (lightningNotice) lightningNotice.style.display = '';
 }
 
 /* =========================================================================
@@ -260,10 +323,18 @@ function renderFanPreview(events) {
   const now = new Date();
   const year = now.getFullYear();
   const month = now.getMonth();
+  const monthNum = month + 1;
 
   const monthEvents = (events || [])
     .filter(e => {
+      if (is2027Reform && e.isLightning) return false;
       const d = new Date(e.date);
+      if (is2027Reform) {
+        // 2027년 개편: 인사팀 페이지에서 이번달 인정 이벤트(dutyMonth/dutyYear)로 설정된 이벤트를 이번달 이벤트 목록에 포함
+        const effMonth = (e.dutyMonth != null) ? Number(e.dutyMonth) : (d.getMonth() + 1);
+        const effYear = (e.dutyYear != null) ? Number(e.dutyYear) : d.getFullYear();
+        return effYear === year && effMonth === monthNum;
+      }
       return d.getFullYear() === year && d.getMonth() === month;
     })
     .sort((a, b) => new Date(a.date) - new Date(b.date))

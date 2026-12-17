@@ -23,6 +23,19 @@
       console.log('[planning.js] .pl-container DOM not found — skipping');
       return;
     }
+    // 2027년 1월 1일부터 스태프반(스타터-스태프) 제도 폐지 → 섹션 숨김
+    try {
+      const cfgRes = await fetch('/user/system-config', { credentials: 'include' });
+      const cfg = cfgRes.ok ? await cfgRes.json() : { is2027Reform: new Date() >= new Date('2027-01-01T00:00:00+09:00') };
+      if (cfg.is2027Reform) {
+        const starterSection = document.querySelector('.starter-staff-section');
+        if (starterSection) starterSection.style.display = 'none';
+        const headerDesc = document.querySelector('.pl-header p');
+        if (headerDesc) headerDesc.textContent = '스태프팀 이벤트 통계, 참가율, 평점을 분석합니다';
+      }
+    } catch (e) {
+      console.warn('[planning.js] system-config 조회 실패:', e);
+    }
     bindTabs();
     bindRange();
     await loadPanel();

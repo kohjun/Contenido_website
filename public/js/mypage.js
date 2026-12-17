@@ -54,6 +54,7 @@ async function fetchUserInfo() {
     const departmentDisplay = {
       'operation' : '운영부',
       'marketing' : '홍보부',
+      'promotion' : '홍보부',
       'planning' : '기획부'
     }
 
@@ -114,6 +115,15 @@ async function fetchUserInfo() {
     }
     // updateElement('user-role', `역할 : ${roleDisplay[data.role] || data.role || '-'}`); // 역할 텍스트 제거
     updateElement('user-nickname', `프로필 이름 : ${data.displayName || '-'}`);
+    const genEl = document.getElementById('user-generation');
+    if (genEl) {
+      if (data.is2027Reform && data.generation) {
+        genEl.style.display = '';
+        genEl.innerText = `기수 : ${data.generation}`;
+      } else {
+        genEl.style.display = 'none';
+      }
+    }
     updateElement('user-department', `부서 : ${departmentDisplay[data.department] || data.department || '-'}`);
     updateElement('user-team', `팀 이름 : ${teamDisplay[data.team] || data.team || '-'}`);
     updateElement('user-createdAt', `가입일 : ${new Date(data.createdAt).toLocaleDateString()||'-'}`);

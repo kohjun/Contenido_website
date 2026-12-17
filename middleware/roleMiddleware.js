@@ -1,12 +1,6 @@
 // middleware/roleMiddleware.js
 const Event = require('../models/Event');
-
-// 부서별 팀 매핑 정보
-const departmentTeams = {
-    operation: ['operationTeam', 'cooperationTeam', 'HumanResourceTeam'],
-    promotion: ['marketingTeam', 'designTeam', 'videoTeam'],
-    planning: ['PlanningTeam', 'regularTeam', 'staffTeam']
-};
+const { getDepartmentTeams } = require('../utils/reform2027');
 
 // URL 경로에서 팀 ID를 추출하는 함수
 const extractTeamFromUrl = (url) => {
@@ -37,7 +31,8 @@ const hasTeamAccess = (user, teamId) => {
     
     // 부장은 자신의 부서의 모든 팀 페이지에 접근 가능
     if (user.isDepartmentHead) {
-        return departmentTeams[user.department]?.includes(teamId);
+        const deptTeams = getDepartmentTeams();
+        return deptTeams[user.department]?.includes(teamId);
     }
     
     // 일반 팀원은 자신의 팀 페이지만 접근 가능

@@ -12,6 +12,7 @@ const { authorizeRoles } = require('../../middleware/roleMiddleware');
 const { upload, handleMulterError, processAndSaveImages } = require('./_multer');
 
 const { checkAndAutoEndEvents } = require('../../utils/eventAutoEnd');
+const { is2027ReformActive } = require('../../utils/reform2027');
 
 const router = express.Router();
 
@@ -181,6 +182,9 @@ router.post('/',
       } = req.body;
 
       const resolvedIsLightning = isLightning === 'true' || isLightning === true;
+      if (resolvedIsLightning && is2027ReformActive()) {
+        return res.status(400).json({ message: '2027년 1월 1일부터 월간 의무신청 대체 번개주최 이벤트 제도가 폐지되었습니다.' });
+      }
       let parsedLightningQuestions = [];
       if (lightningQuestions) {
         try {

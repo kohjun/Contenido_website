@@ -672,6 +672,29 @@ document.addEventListener('DOMContentLoaded', async () => {
   } catch (err) {
     console.error('권한 확인 실패:', err);
   }
+  // (0-1) 2027년 1월 1일 개편 UI 반영 (번개주최 이벤트 폐지, 스태프 A/B팀 체제)
+  try {
+    const cfgRes = await fetch('/user/system-config');
+    const cfg = cfgRes.ok ? await cfgRes.json() : { is2027Reform: new Date() >= new Date('2027-01-01T00:00:00+09:00') };
+    if (cfg.is2027Reform) {
+      const lightningToggle = document.querySelector('.es-lightning-toggle');
+      const lightningSection = document.getElementById('lightning-question-section');
+      if (lightningToggle) lightningToggle.style.display = 'none';
+      if (lightningSection) lightningSection.style.display = 'none';
+      const teamSel = document.getElementById('event-team');
+      if (teamSel) {
+        Array.from(teamSel.options).forEach(opt => {
+          if (opt.value === 'D') opt.remove();
+          if (opt.value === 'A') opt.textContent = '스태프 A팀 (A)';
+          if (opt.value === 'B') opt.textContent = '스태프 B팀 (B)';
+          if (opt.value === 'C') opt.textContent = '스태프 C팀 (C)';
+        });
+      }
+    }
+  } catch (err) {
+    console.warn('2027 개편 설정 조회 실패:', err);
+  }
+
   // (1) 환불 정책 라디오: custom 선택 시 설명 입력칸 토글
   const refundPolicyRadios = document.querySelectorAll('input[name="refund-policy"]');
   const customRefundSection = document.getElementById('custom-refund-section');

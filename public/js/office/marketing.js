@@ -29,8 +29,14 @@
     const yearSelect = document.getElementById('supporter-year');
     const monthSelect = document.getElementById('supporter-month');
 
-    // 현재 연도 및 월 기본 설정 (최초 1회 설정)
+    // 현재 연도 및 월 기본 설정 (최초 1회 설정, 연도 옵션 동적 보장)
     if (yearSelect && (!yearSelect.dataset.initialized)) {
+      if (!Array.from(yearSelect.options).some(o => Number(o.value) === currentYear)) {
+        const opt = document.createElement('option');
+        opt.value = String(currentYear);
+        opt.textContent = `${currentYear}년`;
+        yearSelect.insertBefore(opt, yearSelect.firstChild);
+      }
       yearSelect.value = String(currentYear);
       yearSelect.dataset.initialized = 'true';
     }

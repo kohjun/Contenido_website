@@ -1018,27 +1018,59 @@ function downloadExcel() {
     return;
   }
 
-  let csv = '이름(생년),역할[팀](성별),전화번호,신청일시,상태\n';
-  _currentParticipants.forEach(p => {
-    const date = new Date(p.appliedAt).toLocaleString('ko-KR');
-    const status = p.status === 'approved' ? '승인완료' :
-                   p.status === 'rejected' ? '거절됨' : '승인대기';
-    const phone = maskPhoneNumber(p.phonenumber);
-    const row = [
-      `${p.name}(${formatBirthYear(p.birthDate)})`,
-      `${formatRole(p.role)}[${formatTeam(p.team)}](${p.gender === 'male' ? '남' : '여'})`,
-      phone, date, status
-    ].map(c => `"${c}"`).join(',');
-    csv += row + '\n';
+  // 현재 선택된 필터 탭 및 정렬 순서 반영
+  const targetList = _currentFilter === 'all'
+    ? _currentParticipants
+    : _currentParticipants.filter(p => (p.status || 'pending') === _currentFilter);
+
+  if (targetList.length === 0) {
+    alert('다운로드할 참가자가 없습니다.');
+    return;
+  }
+
+  const sortedList = sortParticipants(targetList, _currentSort);
+
+  const escapeCsvCell = (v) => `"${String(v == null ? '' : v).replace(/"/g, '""')}"`;
+
+  let csv = '이름(생년),역할[팀](성별),전화번호,신청일시,상태\r\n';
+  sortedList.forEach(p => {
+    const date = p.appliedAt ? new Date(p.appliedAt).toLocaleString('ko-KR') : '-';
+    const status = p.status === 'approved'  ? '승인완료' :
+                   p.status === 'rejected'  ? '거절됨'   :
+                   p.status === 'cancelled' ? '본인취소' : '승인대기';
+    const rawName = p.isGuest ? (p.guestInfo?.name || p.name || '지인') : (p.name || '-');
+    const birthOrAge = p.isGuest
+      ? (p.age ? `${p.age}세` : '')
+      : formatBirthYear(p.birthDate);
+    const nameCol = birthOrAge ? `${rawName}(${birthOrAge})` : rawName;
+    const roleCol = p.isGuest
+      ? `동반지인(${formatGender(p.gender)})`
+      : `${formatRole(p.role)}[${formatTeam(p.team)}](${formatGender(p.gender)})`;
+    const phone = maskPhoneNumber(p.isGuest ? (p.guestInfo?.phone || p.phonenumber) : p.phonenumber);
+
+    const row = [nameCol, roleCol, phone, date, status].map(escapeCsvCell).join(',');
+    csv += row + '\r\n';
   });
 
-  const blob = new Blob([ + csv], { type: 'text/csv;charset=utf-8;' });
+  // UTF-8 BOM(\uFEFF)을 명시적 이스케이프로 추가 (Excel 한글 깨짐 방지)
+  const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const filterSuffixMap = {
+    approved: '_승인',
+    pending: '_대기',
+    rejected: '_거절',
+    cancelled: '_취소'
+  };
+  const safeTitle = String(_currentEvent.title || '이벤트').replace(/[\\/:*?"<>|]/g, '_').trim();
+  const suffix = filterSuffixMap[_currentFilter] || '';
+
   const link = document.createElement('a');
-  link.href = URL.createObjectURL(blob);
-  link.download = `${_currentEvent.title}_참가자명단.csv`;
+  link.href = url;
+  link.download = `${safeTitle}${suffix}_참가자명단.csv`;
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
 /* ---------------- Init ---------------- */

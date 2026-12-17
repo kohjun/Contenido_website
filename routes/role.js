@@ -12,6 +12,8 @@ router.get(['/office.html', '/office'], (req, res) => {
   res.sendFile(path.join(__dirname, '../public/office.html'));
 });
 
+const { getDepartmentTeams } = require('../utils/reform2027');
+
 // office로 시작하는 모든 페이지에 대한 접근 제어
 router.get('/office_:team.html', async (req, res, next) => {
   try {
@@ -21,12 +23,8 @@ router.get('/office_:team.html', async (req, res, next) => {
       return res.status(401).json({ message: 'Authentication required' });
     }
 
-    // 부서별 팀 매핑 정의
-    const departmentTeams = {
-      operation: ['operationTeam', 'cooperationTeam', 'HumanResourceTeam'],
-      promotion: ['marketingTeam', 'designTeam', 'videoTeam'],
-      planning: ['PlanningTeam', 'regularTeam', 'staffTeam']
-    };
+    // 부서별 팀 매핑 정의 (2027-01-01부터 대외협력팀 홍보부 이관)
+    const departmentTeams = getDepartmentTeams();
 
     // 권한이 확인되면 해당 페이지 전송
     res.sendFile(path.join(__dirname, `../public/office_${teamId}.html`));

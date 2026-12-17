@@ -6,6 +6,7 @@ const StarterStaff = require('../models/StarterStaff');
 const User = require('../models/User');
 const authenticateToken = require('../middleware/authMiddleware');
 const { authorizeRoles } = require('../middleware/roleMiddleware');
+const { is2027ReformActive } = require('../utils/reform2027');
 
 // 1) 체크리스트 상태 조회
 router.get('/checklist', authenticateToken, authorizeRoles('officer', 'admin'), async (req, res) => {
@@ -70,6 +71,9 @@ router.get('/starter-staff', authenticateToken, authorizeRoles('officer', 'admin
 // 4) 스타터-스태프 명단 저장
 router.post('/starter-staff', authenticateToken, authorizeRoles('officer', 'admin'), async (req, res) => {
   try {
+    if (is2027ReformActive()) {
+      return res.status(400).json({ message: '2027년 1월 1일부터 기존 스태프반(스타터-스태프) 제도가 폐지되었습니다.' });
+    }
     const { memberIds } = req.body;
     const ids = Array.isArray(memberIds) ? memberIds : [];
 

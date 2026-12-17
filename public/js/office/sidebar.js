@@ -131,11 +131,52 @@ const Sidebar = (function () {
     announcement: { url: '/office_announcement.html' }
   };
 
-  const departmentTeams = {
-    operation: ['operationTeam', 'cooperationTeam', 'HumanResourceTeam'],
-    promotion: ['marketingTeam', 'designTeam', 'videoTeam'],
-    planning: ['planningTeam', 'regularTeam', 'staffTeam']
-  };
+  let is2027Reform = new Date() >= new Date('2027-01-01T00:00:00+09:00');
+
+  function getDepartmentTeams() {
+    if (is2027Reform) {
+      return {
+        operation: ['operationTeam', 'HumanResourceTeam'],
+        promotion: ['marketingTeam', 'designTeam', 'cooperationTeam'],
+        planning: ['planningTeam', 'regularTeam', 'staffTeam']
+      };
+    }
+    return {
+      operation: ['operationTeam', 'cooperationTeam', 'HumanResourceTeam'],
+      promotion: ['marketingTeam', 'designTeam', 'videoTeam'],
+      planning: ['planningTeam', 'regularTeam', 'staffTeam']
+    };
+  }
+
+  function apply2027SidebarUI(container) {
+    if (!is2027Reform || !container) return;
+    const submenus = container.querySelectorAll('.org-submenu');
+    const promoSubmenu = submenus[1]; // 0: 운영부, 1: 홍보부, 2: 기획부
+    const coopLink = container.querySelector('[data-team="cooperationTeam"]');
+    const videoLink = container.querySelector('[data-team="videoTeam"]');
+
+    if (coopLink && promoSubmenu) {
+      promoSubmenu.appendChild(coopLink);
+      const desc = coopLink.querySelector('.org-menu-item-description');
+      if (desc) desc.textContent = '외부 제휴·대관, 이벤트 장소 관리';
+    }
+    if (videoLink) {
+      videoLink.style.display = 'none';
+    }
+
+    const opLink = container.querySelector('[data-team="operationTeam"] .org-menu-item-description');
+    if (opLink) opLink.textContent = '재정(총무)·회의록(서기)·모집·웹 관리';
+    const hrLink = container.querySelector('[data-team="HumanResourceTeam"] .org-menu-item-description');
+    if (hrLink) hrLink.textContent = '인사관리 · 기수·출결·경고 집계';
+    const mktLink = container.querySelector('[data-team="marketingTeam"] .org-menu-item-description');
+    if (mktLink) mktLink.textContent = '서포터즈 운영, 홍보 이벤트 관리';
+    const dsnLink = container.querySelector('[data-team="designTeam"] .org-menu-item-description');
+    if (dsnLink) dsnLink.textContent = '홍보물 제작, 디자인';
+    const regLink = container.querySelector('[data-team="regularTeam"] .org-menu-item-description');
+    if (regLink) regLink.textContent = '정기모임, MT, 시즌 행사 기획';
+    const staffLink = container.querySelector('[data-team="staffTeam"] .org-menu-item-description');
+    if (staffLink) staffLink.textContent = '스태프 A·B팀 이벤트 기획·촬영';
+  }
 
   /**
    * 이전 팀 페이지의 CSS를 모두 제거해 팀 간 스타일/스크롤 오염(leak)을 원천 차단
@@ -196,7 +237,7 @@ const Sidebar = (function () {
       else if (userDept.includes('운영') || userDept === 'operation') userDept = 'operation';
       else if (userDept.includes('홍보') || userDept === 'promotion') userDept = 'promotion';
 
-      const allowedTeams = (departmentTeams[userDept] || []).map((t) => t.toLowerCase());
+      const allowedTeams = (getDepartmentTeams()[userDept] || []).map((t) => t.toLowerCase());
       if (allowedTeams.includes(normalizedTarget)) return true;
     }
 
@@ -382,6 +423,16 @@ const Sidebar = (function () {
 
   function init(container) {
     container.innerHTML = template;
+    apply2027SidebarUI(container);
+    fetch('/user/system-config')
+      .then(r => r.ok ? r.json() : null)
+      .then(cfg => {
+        if (cfg && typeof cfg.is2027Reform === 'boolean' && cfg.is2027Reform !== is2027Reform) {
+          is2027Reform = cfg.is2027Reform;
+          apply2027SidebarUI(container);
+        }
+      })
+      .catch(() => {});
 
     const sidebar = container.querySelector('.org-sidebar');
 

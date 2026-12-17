@@ -20,8 +20,10 @@ const state = {
     role: 'all',
     active: 'all',
     gender: 'all',
+    generation: 'all',
     warning: 'all'
   },
+  is2027Reform: new Date() >= new Date('2027-01-01T00:00:00+09:00'),
   sortMode: 'name-asc',
   page: 1,
   perPage: 20,
@@ -74,13 +76,15 @@ const ROLE_KOR = {
 };
 
 /* ───────── 부팅 ───────── */
-function bootHR() {
+async function bootHR() {
   // HR DOM이 실제로 존재하는지 확인 — sidebar.js가 인사팀 외 다른 페이지를
   // 표시하는 동안 캐시된 hr.js가 우연히 실행될 가능성 차단.
   if (!document.getElementById('role-chips')) {
     console.log('[hr.js] HR DOM not found — skipping init');
     return;
   }
+  await syncSystemConfig();
+  apply2027HRUI();
   bindFilterChips();
   bindSearchInput();
   bindSortSelect();
@@ -90,6 +94,57 @@ function bootHR() {
   checkHRPermission();
   loadUsers();
   initMonthlyApply();
+}
+
+async function syncSystemConfig() {
+  try {
+    const res = await fetch('/user/system-config', { credentials: 'include' });
+    if (res.ok) {
+      const cfg = await res.json();
+      if (typeof cfg.is2027Reform === 'boolean') {
+        state.is2027Reform = cfg.is2027Reform;
+      }
+    }
+  } catch (e) {
+    console.warn('[hr.js] system-config 조회 실패:', e);
+  }
+}
+
+function apply2027HRUI() {
+  if (!state.is2027Reform) return;
+
+  // 1) 기수 열 / 기수 필터 / 기수 정렬 노출
+  const thGen = document.getElementById('th-generation');
+  if (thGen) thGen.style.display = '';
+  const genRow = document.getElementById('generation-filter-row');
+  if (genRow) genRow.style.display = '';
+  document.querySelectorAll('.opt-generation-sort').forEach(opt => {
+    opt.style.display = '';
+  });
+
+  // 2) 헤더 안내 문구 2027 개편 반영
+  const descEl = document.getElementById('hr-header-desc');
+  if (descEl) {
+    descEl.textContent = '2027 기수제 운영 중 · 매월 신청기간 마감 후 미신청자 자동 경고 부여 · 경고 누적 우선순위 선별 퇴출 (초기화: 매년 1·7월 1일)';
+  }
+
+  // 3) 월간 신청기간 설정: 날짜 직접 선택(startDate/endDate) 모드 전환
+  const daysWrap = document.getElementById('ma-period-days');
+  const datesWrap = document.getElementById('ma-period-dates');
+  if (daysWrap) daysWrap.style.display = 'none';
+  if (datesWrap) datesWrap.style.display = 'inline-flex';
+
+  // 4) 조직 개편 반영: 영상제작팀(스태프팀 내 통합) 숨김, 스태프 소그룹 A·B·C팀 유지
+  document.querySelectorAll('#role-team-grid button[data-value="videoTeam"], #team-option-grid button[data-value="videoTeam"]').forEach(btn => {
+    btn.style.display = 'none';
+  });
+  const staffGrid = document.getElementById('staff-option-grid');
+  if (staffGrid) {
+    staffGrid.querySelectorAll('button[data-value="D"]').forEach(btn => {
+      btn.style.display = 'none';
+    });
+    staffGrid.style.gridTemplateColumns = 'repeat(4, 1fr)';
+  }
 }
 
 /* ───────── 현재 사용자의 HR 권한 체크 ─────────
@@ -186,16 +241,31 @@ async function loadMonthlyApply() {
         if (sInput) sInput.value = startDay;
         if (eInput) eInput.value = endDay;
 
+        const sDateInput = document.getElementById('period-start-date');
+        const eDateInput = document.getElementById('period-end-date');
+        if (sDateInput && period.effectiveStartDate) sDateInput.value = period.effectiveStartDate;
+        if (eDateInput && period.effectiveEndDate) eDateInput.value = period.effectiveEndDate;
+
+        const ds = period.displayStart;
+        const de = period.displayEnd;
+        const periodLabelText = (state.is2027Reform && ds && de)
+          ? `(${ds.month}/${ds.day}~${de.month}/${de.day} 신청 기준)`
+          : `(${startDay}~${endDay}일 신청 기준)`;
+
         const labelPeriod = document.getElementById('mat-label-period');
         if (labelPeriod) {
-          labelPeriod.textContent = `(${startDay}~${endDay}일 신청 기준)`;
+          labelPeriod.textContent = periodLabelText;
         }
 
         const maAppliedSub = document.querySelector('.ma-col-ok h4 small');
-        if (maAppliedSub) maAppliedSub.textContent = `(${endDay}일까지)`;
+        if (maAppliedSub) {
+          maAppliedSub.textContent = (state.is2027Reform && de) ? `(${de.month}/${de.day}까지)` : `(${endDay}일까지)`;
+        }
 
         const maLateSub = document.querySelector('.ma-col-late h4 small');
-        if (maLateSub) maLateSub.textContent = `(${endDay + 1}일~)`;
+        if (maLateSub) {
+          maLateSub.textContent = (state.is2027Reform && de) ? `(${de.month}/${de.day} 이후)` : `(${endDay + 1}일~)`;
+        }
       }
     } catch (err) {
       console.error('[monthly-apply] 신청 기간 로드 실패:', err);
@@ -228,9 +298,51 @@ async function loadMonthlyApply() {
     state.maCanWarn = !!d.canWarn;
     state.maWarnReason = d.warnReason || '';
 
+    const isReform2027 = (typeof d.is2027Reform === 'boolean') ? d.is2027Reform : state.is2027Reform;
     const cycleTypeBadge = cycle.type === 'bi-monthly'
       ? `<span style="background:#e0f2fe;color:#0369a1;padding:2px 8px;border-radius:12px;font-size:0.75rem;font-weight:600;margin-left:6px;border:1px solid #bae6fd;">학기 중 2개월 완화 (${cycle.label})</span>`
-      : `<span style="background:#f1f5f9;color:#475569;padding:2px 8px;border-radius:12px;font-size:0.75rem;font-weight:600;margin-left:6px;">방학 1개월 주기</span>`;
+      : (isReform2027
+          ? `<span style="background:#EEF6FF;color:#005EC4;padding:2px 8px;border-radius:12px;font-size:0.75rem;font-weight:700;margin-left:6px;border:1px solid #B4D9FF;">방학 1개월 주기 · 자동 경고</span>`
+          : `<span style="background:#f1f5f9;color:#475569;padding:2px 8px;border-radius:12px;font-size:0.75rem;font-weight:600;margin-left:6px;">방학 1개월 주기</span>`);
+
+    // 2027 자동 경고 부여 상태 배너 갱신 (학기 중 2개월 완화 반영)
+    const autoBanner = document.getElementById('ma-auto-warn-banner');
+    if (autoBanner) {
+      if (isReform2027) {
+        autoBanner.style.display = 'block';
+        const periodLabel = cycle.label || `${d.month}월`;
+        if (cycle.type === 'bi-monthly' && cycle.isFirstMonth) {
+          autoBanner.style.background = '#E0F2FE';
+          autoBanner.style.borderColor = '#7DD3FC';
+          autoBanner.style.color = '#0369A1';
+          autoBanner.textContent = `ℹ️ ${periodLabel} 학기 중 2개월 완화 주기 진행 중 — ${cycle.months[1]}월 신청 마감 후 두 달 모두 미신청한 부원에게 경고가 일괄 자동 부여됩니다.`;
+        } else if (d.autoWarningLog) {
+          const execStr = new Date(d.autoWarningLog.executedAt).toLocaleString('ko-KR');
+          autoBanner.style.background = '#ECFDF5';
+          autoBanner.style.borderColor = '#A7F3D0';
+          autoBanner.style.color = '#065F46';
+          autoBanner.textContent = `✅ ${periodLabel} 미신청 자동 경고 부여 완료 (${execStr} · ${d.autoWarningLog.warnedCount}명 부여 / 면제 ${d.autoWarningLog.skippedExempt || 0}명)`;
+        } else if (!d.windowClosed) {
+          const de = d.displayEnd || { month: d.month, day: endDay };
+          autoBanner.style.background = '#EEF6FF';
+          autoBanner.style.borderColor = '#B4D9FF';
+          autoBanner.style.color = '#0B2A5B';
+          autoBanner.textContent = `⚡ 자동 경고 예정: ${de.month}월 ${de.day}일 23:59 신청 마감 이후, ${periodLabel} 미신청 부원에게 경고가 일괄 자동 부여됩니다.`;
+        } else if (d.eventCount === 0) {
+          autoBanner.style.background = '#FEF3C7';
+          autoBanner.style.borderColor = '#FDE68A';
+          autoBanner.style.color = '#92400E';
+          autoBanner.textContent = `⚠️ ${periodLabel} 인정 이벤트가 없어 자동 경고가 보류 중입니다. 인정 이벤트를 설정해주세요.`;
+        } else {
+          autoBanner.style.background = '#EEF6FF';
+          autoBanner.style.borderColor = '#B4D9FF';
+          autoBanner.style.color = '#0B2A5B';
+          autoBanner.textContent = `⚡ 신청 기간 마감됨 — 시스템 스케줄러가 ${periodLabel} 미신청 부원에게 자동 경고를 일괄 부여합니다.`;
+        }
+      } else {
+        autoBanner.style.display = 'none';
+      }
+    }
 
     const note = d.warnReason ? ` · <span style="color:#d97706;font-weight:500;">${_maEsc(d.warnReason)}</span>` : '';
     const exemptNote = d.exemptCount ? ` · 신규가입 면제 ${d.exemptCount}명` : '';
@@ -356,6 +468,8 @@ async function loadCandidateEvents() {
     const events = data.events || [];
     const curM = data.currentMonth || (new Date().getMonth() + 1);
     const nextM = data.nextMonth || ((curM % 12) + 1);
+    const curY = data.queryYear || new Date().getFullYear();
+    const nextY = (curM === 12) ? (curY + 1) : curY;
 
     const infoBox = document.getElementById('duty-events-modal-info');
     if (infoBox) {
@@ -398,9 +512,9 @@ async function loadCandidateEvents() {
           </div>
           <div style="display: flex; align-items: center; gap: 6px;">
             <select id="sel-duty-${ev.id}" style="padding: 6px 10px; border: 1.5px solid #0284c7; border-radius: 6px; font-size: 0.82rem; background: white; font-weight: 600; color: #0f172a;">
-              <option value="${curM}" ${(isCustom ? ev.dutyMonth === curM : ev.originalMonth === curM) ? 'selected' : ''}>⭐ 이번 주기(${curM}월) 인정으로 포함</option>
-              <option value="${nextM}" ${(isCustom ? ev.dutyMonth === nextM : ev.originalMonth === nextM) ? 'selected' : ''}>${nextM}월 이벤트로 분류 (다음 주기)</option>
-              <option value="default" ${!isCustom ? 'selected' : ''}>기본값 (${ev.originalMonth}월 행사일 기준)</option>
+              <option value="${curM}" data-year="${curY}" ${(isCustom ? ev.dutyMonth === curM : ev.originalMonth === curM) ? 'selected' : ''}>⭐ 이번 주기(${curM}월) 인정으로 포함</option>
+              <option value="${nextM}" data-year="${nextY}" ${(isCustom ? ev.dutyMonth === nextM : ev.originalMonth === nextM) ? 'selected' : ''}>${nextM}월 이벤트로 분류 (다음 주기)</option>
+              <option value="default" data-year="" ${!isCustom ? 'selected' : ''}>기본값 (${ev.originalMonth}월 행사일 기준)</option>
             </select>
             <button type="button" onclick="saveEventDutyMonth('${ev.id}')" style="background: #0284c7; color: white; border: none; padding: 6px 14px; border-radius: 6px; font-size: 0.82rem; cursor: pointer; font-weight: 600; transition: background 0.2s; white-space: nowrap;">
               적용
@@ -420,12 +534,14 @@ async function saveEventDutyMonth(eventId) {
   if (!sel) return;
 
   const dutyMonth = sel.value;
+  const selectedOpt = sel.options[sel.selectedIndex];
+  const dutyYear = selectedOpt && selectedOpt.dataset.year ? parseInt(selectedOpt.dataset.year) : undefined;
   try {
     const res = await fetch('/user/event-duty-month', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       credentials: 'include',
-      body: JSON.stringify({ eventId, dutyMonth })
+      body: JSON.stringify({ eventId, dutyMonth, dutyYear })
     });
     const result = await res.json();
     alert(result.message || '인정 월이 설정되었습니다.');
@@ -440,12 +556,24 @@ async function saveEventDutyMonth(eventId) {
 }
 
 async function savePeriodSettings() {
-  const startDay = parseInt(document.getElementById('period-start-day').value);
-  const endDay = parseInt(document.getElementById('period-end-day').value);
+  let payload;
+  if (state.is2027Reform) {
+    const startDate = document.getElementById('period-start-date')?.value;
+    const endDate = document.getElementById('period-end-date')?.value;
+    if (!startDate || !endDate || startDate > endDate) {
+      alert('올바른 시작 날짜와 마감 날짜를 입력해주세요. (시작일 <= 마감일)');
+      return;
+    }
+    payload = { startDate, endDate };
+  } else {
+    const startDay = parseInt(document.getElementById('period-start-day').value);
+    const endDay = parseInt(document.getElementById('period-end-day').value);
 
-  if (isNaN(startDay) || isNaN(endDay) || startDay < 1 || startDay > 31 || endDay < 1 || endDay > 31 || startDay > endDay) {
-    alert('올바른 시작일과 마감일을 입력해주세요. (1~31일, 시작일 <= 마감일)');
-    return;
+    if (isNaN(startDay) || isNaN(endDay) || startDay < 1 || startDay > 31 || endDay < 1 || endDay > 31 || startDay > endDay) {
+      alert('올바른 시작일과 마감일을 입력해주세요. (1~31일, 시작일 <= 마감일)');
+      return;
+    }
+    payload = { startDay, endDay };
   }
 
   try {
@@ -454,7 +582,7 @@ async function savePeriodSettings() {
       headers: {
         'Content-Type': 'application/json'
       },
-      body: JSON.stringify({ startDay, endDay })
+      body: JSON.stringify(payload)
     });
 
     const result = await res.json();
@@ -555,6 +683,7 @@ async function loadUsers() {
 
     updateStats();
     updateRoleCounts();
+    updateGenerationChips();
     applyFiltersAndRender();
   } catch (err) {
     console.error('loadUsers error:', err);
@@ -589,20 +718,47 @@ function updateRoleCounts() {
   });
 }
 
+function parseGenNum(gen) {
+  const m = String(gen || '').match(/(\d+(?:\.5)?)/);
+  return m ? parseFloat(m[1]) : 9999;
+}
+
+function updateGenerationChips() {
+  const group = document.getElementById('generation-chips');
+  if (!group) return;
+  const counts = {};
+  state.allUsers.forEach(u => {
+    const g = u.generation || '-';
+    counts[g] = (counts[g] || 0) + 1;
+  });
+  const sortedGens = Object.keys(counts)
+    .filter(g => g !== '-')
+    .sort((a, b) => parseGenNum(a) - parseGenNum(b));
+
+  const cur = state.filters.generation || 'all';
+  let html = `<button class="chip ${cur === 'all' ? 'is-active' : ''}" data-generation="all">전체 <span class="chip-count">${state.allUsers.length}</span></button>`;
+  sortedGens.forEach(g => {
+    html += `<button class="chip ${cur === g ? 'is-active' : ''}" data-generation="${escapeAttr(g)}">${escapeHTML(g)} <span class="chip-count">${counts[g]}</span></button>`;
+  });
+  group.innerHTML = html;
+}
+
 /* ───────── 3. 필터/검색 ───────── */
 function bindFilterChips() {
-  ['role-chips', 'active-chips', 'gender-chips', 'warning-chips'].forEach(groupId => {
+  ['role-chips', 'active-chips', 'gender-chips', 'generation-chips', 'warning-chips'].forEach(groupId => {
     const group = document.getElementById(groupId);
-    if (!group) return;
+    if (!group || group.dataset.chipBound === '1') return;
+    group.dataset.chipBound = '1';
     group.addEventListener('click', e => {
       const chip = e.target.closest('.chip');
       if (!chip) return;
       group.querySelectorAll('.chip').forEach(c => c.classList.remove('is-active'));
       chip.classList.add('is-active');
-      if (groupId === 'role-chips')     state.filters.role    = chip.dataset.role;
-      if (groupId === 'active-chips')   state.filters.active  = chip.dataset.active;
-      if (groupId === 'gender-chips')   state.filters.gender  = chip.dataset.gender;
-      if (groupId === 'warning-chips')  state.filters.warning = chip.dataset.warning;
+      if (groupId === 'role-chips')       state.filters.role       = chip.dataset.role;
+      if (groupId === 'active-chips')     state.filters.active     = chip.dataset.active;
+      if (groupId === 'gender-chips')     state.filters.gender     = chip.dataset.gender;
+      if (groupId === 'generation-chips') state.filters.generation = chip.dataset.generation;
+      if (groupId === 'warning-chips')    state.filters.warning    = chip.dataset.warning;
       state.page = 1;
       applyFiltersAndRender();
     });
@@ -633,7 +789,7 @@ function bindSortSelect() {
 }
 
 function resetAllFilters() {
-  state.filters = { search: '', role: 'all', active: 'all', gender: 'all', warning: 'all' };
+  state.filters = { search: '', role: 'all', active: 'all', gender: 'all', generation: 'all', warning: 'all' };
   document.getElementById('search-input').value = '';
   document.querySelectorAll('.chip-group').forEach(group => {
     const chips = group.querySelectorAll('.chip');
@@ -657,12 +813,14 @@ function getFilteredUsers() {
     if (f.active === 'inactive' && u.active) return false;
     // 성별
     if (f.gender !== 'all' && (u.gender || '') !== f.gender) return false;
+    // 기수
+    if (f.generation && f.generation !== 'all' && (u.generation || '-') !== f.generation) return false;
     // 경고
     const wc = u.warningCount || 0;
     if (f.warning === 'none' && wc !== 0) return false;
     if (f.warning === 'hasWarn' && wc < 1) return false;
     if (f.warning === 'high' && wc < 3) return false;
-    // 검색어 (이름/대학/전화 끝4자리)
+    // 검색어 (이름/대학/전화 끝4자리/기수)
     if (f.search) {
       const last4 = (u.phonenumber || '').slice(-4);
       const blob = [
@@ -670,6 +828,7 @@ function getFilteredUsers() {
         u.displayName || '',
         u.university || '',
         u.department || '',
+        u.generation || '',
         last4
       ].join(' ').toLowerCase();
       if (!blob.includes(f.search)) return false;
@@ -701,8 +860,10 @@ function sortUsers(arr) {
       case 'createdAt-asc':  return new Date(a.createdAt || 0) - new Date(b.createdAt || 0);
       case 'warning-desc':   return (b.warningCount || 0) - (a.warningCount || 0);
       case 'warning-asc':    return (a.warningCount || 0) - (b.warningCount || 0);
-      case 'regular-desc':   return b._participation - a._participation;
-      case 'regular-asc':    return a._participation - b._participation;
+      case 'regular-desc':    return b._participation - a._participation;
+      case 'regular-asc':     return a._participation - b._participation;
+      case 'generation-asc':  return parseGenNum(a.generation) - parseGenNum(b.generation);
+      case 'generation-desc': return parseGenNum(b.generation) - parseGenNum(a.generation);
       default: return 0;
     }
   });
@@ -742,7 +903,7 @@ function renderTable(users) {
   if (!tbody) return;
   if (!users.length) {
     tbody.innerHTML = `
-      <tr><td colspan="11">
+      <tr><td colspan="${state.is2027Reform ? 12 : 11}">
         <div class="empty-state">
           <div class="emoji">🔍</div>
           <h3>조건에 맞는 회원이 없어요</h3>
@@ -796,6 +957,17 @@ function userRowHTML(u) {
           ${u.displayName ? `<span style="font-size:0.75rem; color:var(--c-text-soft);">${escapeHTML(u.displayName)}</span>` : ''}
         </div>
       </td>
+      ${state.is2027Reform ? `
+      <td>
+        <div style="display:flex; flex-direction:column; align-items:center; gap:2px;">
+          <span class="gen-pill" data-id="${u.id}" data-action="generation"
+                title="${escapeAttr(u.cohortStatusLabel || '클릭하여 기수 수정')}"
+                style="display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;font-size:0.78rem;font-weight:700;cursor:pointer;background:${u.cohortEligible === false ? '#FEE2E2' : '#EEF6FF'};color:${u.cohortEligible === false ? '#B91C1C' : '#005EC4'};border:1px solid ${u.cohortEligible === false ? '#FCA5A5' : '#B4D9FF'};">
+            ${escapeHTML(u.generation || '-')}
+          </span>
+          ${u.cohortEligible === false ? `<span style="font-size:0.68rem;color:#DC2626;font-weight:600;">활동만료</span>` : ''}
+        </div>
+      </td>` : ''}
       <td>
         <span class="role-pill ${roleClass} ${u.role === 'admin' ? 'is-locked' : ''}" data-id="${u.id}" data-action="role" title="${u.role === 'admin' ? '관리자 역할은 변경 불가' : '클릭하여 역할 변경'}">
           ${ROLE_KOR[u.role] || '게스트'}${u.role === 'admin' ? ' 🔒' : ''}
@@ -867,6 +1039,7 @@ function userCardHTML(u) {
 
       <!-- Row 2: 역할/팀 pills + 경고/참가 numbers + 액션 -->
       <div class="card-row-meta">
+        ${state.is2027Reform ? `<span class="gen-pill" data-id="${u.id}" data-action="generation" style="display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;font-size:0.76rem;font-weight:700;cursor:pointer;background:${u.cohortEligible === false ? '#FEE2E2' : '#EEF6FF'};color:${u.cohortEligible === false ? '#B91C1C' : '#005EC4'};border:1px solid ${u.cohortEligible === false ? '#FCA5A5' : '#B4D9FF'};">${escapeHTML(u.generation || '-')}</span>` : ''}
         <span class="role-pill ${roleClass} ${u.role === 'admin' ? 'is-locked' : ''}" data-id="${u.id}" data-action="role">
           ${ROLE_KOR[u.role] || '게스트'}${u.role === 'admin' ? ' 🔒' : ''}
         </span>
@@ -906,6 +1079,10 @@ function bindRowEvents() {
 
   tbody.querySelectorAll('[data-action="role"]').forEach(el => {
     el.addEventListener('click', () => openRoleDialog(el.dataset.id));
+  });
+
+  tbody.querySelectorAll('[data-action="generation"]').forEach(el => {
+    el.addEventListener('click', () => editUserGeneration(el.dataset.id));
   });
 
   tbody.querySelectorAll('[data-action="team"]').forEach(el => {
@@ -968,6 +1145,9 @@ function bindCardEvents() {
 
   wrap.querySelectorAll('[data-action="role"]').forEach(el => {
     el.addEventListener('click', () => openRoleDialog(el.dataset.id));
+  });
+  wrap.querySelectorAll('[data-action="generation"]').forEach(el => {
+    el.addEventListener('click', () => editUserGeneration(el.dataset.id));
   });
   wrap.querySelectorAll('[data-action="team"]').forEach(el => {
     el.addEventListener('click', () => openTeamDialog(el.dataset.id));
@@ -1099,6 +1279,43 @@ function flashRow(userId) {
   });
 }
 
+async function editUserGeneration(userId) {
+  if (!state.canManage) {
+    toast('관리자 또는 인사팀 운영진만 사용할 수 있습니다', 'warn');
+    return;
+  }
+  const u = state.allUsers.find(x => x.id === userId);
+  if (!u) return;
+  const input = prompt(
+    `${u.name || u.displayName}님의 기수를 입력하세요 (예: 1기, 2기, 3기, 3.5기)\n비우고 확인하면 가입일 기준 자동 산정으로 복원됩니다.`,
+    u.generation && u.generation !== '-' ? u.generation : ''
+  );
+  if (input === null) return;
+  const val = input.trim();
+  if (val && !/^\d+(?:\.5)?기$/.test(val)) {
+    toast('형식이 올바르지 않습니다 (예: 1기, 2기, 3기, 3.5기)', 'warn');
+    return;
+  }
+  try {
+    const res = await fetch(`/user/update-generation/${userId}`, {
+      method: 'POST',
+      credentials: 'include',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ generation: val })
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.message || '기수 변경 실패');
+    u.generation = data.generation;
+    u.manualGeneration = data.manualGeneration;
+    updateGenerationChips();
+    applyFiltersAndRender();
+    toast(data.message || `기수: ${data.generation}`, 'success');
+  } catch (e) {
+    console.error(e);
+    toast(e.message || '기수 변경 실패', 'error');
+  }
+}
+
 /* ───────── 9. 역할 변경 ───────── */
 function bindRoleOptionGrid() {
   const grid = document.getElementById('role-option-grid');
@@ -1200,6 +1417,7 @@ async function updateUserRole() {
     closeDialog('roleChangeDialog');
     updateStats();
     updateRoleCounts();
+    updateGenerationChips();
     applyFiltersAndRender();
     let msg = `역할: ${ROLE_KOR[newRole]}로 변경됨`;
     if (data.autoActivated) msg += ' · 활성화됨';

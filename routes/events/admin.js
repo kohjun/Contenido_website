@@ -178,12 +178,16 @@ router.post('/:id/end',
    ========================================================================= */
 
 const { runMonthlyLightningTask } = require('../../utils/lightningMonthlyService');
+const { is2027ReformActive } = require('../../utils/reform2027');
 
 router.post('/lightning-monthly/trigger',
   authenticateToken,
   authorizeRoles('officer', 'admin'),
   async (req, res) => {
     try {
+      if (is2027ReformActive()) {
+        return res.status(400).json({ message: '2027년 1월 1일부터 월간 번개주최 이벤트 제도가 폐지되었습니다.' });
+      }
       await runMonthlyLightningTask();
       res.json({ message: '월간 번개주최 정산 및 신규 이벤트 생성이 성공적으로 완료되었습니다.' });
     } catch (error) {

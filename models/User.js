@@ -58,6 +58,8 @@ const userSchema = new mongoose.Schema({
     maxlength: 500
   },
   createdAt: { type: Date, default: Date.now }, // 회원가입 날짜 필드 추가
+  // 2027 기수제: 수동 지정 기수 (null이면 createdAt 기준 자동 산정: 1기, 2기, 3기, 3.5기 등)
+  generation: { type: String, default: null },
   displayName: { type: String, required: true },
   profileImage: { type: String },
   kakaoId: { type: String },

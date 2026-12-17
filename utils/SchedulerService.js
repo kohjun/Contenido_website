@@ -3,37 +3,48 @@
 const schedule = require('node-schedule');
 const User = require('../models/User');
 const { createManyNotifications } = require('./notify');
+const { is2027ReformActive } = require('./reform2027');
+const {
+  runAutoMonthlyWarnings,
+  runSemiAnnualCohortTransition
+} = require('./autoMonthlyWarningService');
 
 // ============== 기존 스케줄러들 ==============
 
-// 매년 1월 1일, 7월 1일 오전 1시에 실행되는 경고 초기화 스케줄러
+// 매년 1월 1일, 7월 1일 오전 1시에 실행되는 반기 초기화 스케줄러
+// - 2027-01-01 이후: 기수제 활동 만료 부원 전환(1기 만료, 2기 3.5기부터 만료, 3기+ 1년 만료) + 경고 초기화
+//   (퇴출은 경고 누적 우선순위 기반 선별 퇴출로 운영)
+// - 2027-01-01 이전: 기존 2회 이상 guest 전환 + 경고 초기화 유지
 const resetWarningCounts = schedule.scheduleJob('0 1 1 1,7 *', async () => {
   try {
-    console.log(`[${new Date()}] 경고 횟수 리셋 및 역할 변경 시작.`);
-    
-    // 경고가 2회 이상인 사용자들을 찾아서 처리
-    const usersWithHighWarnings = await User.find({ warningCount: { $gte: 2 } });
-    
+    const now = new Date();
+    console.log(`[${now}] 반기 경고 횟수 리셋 및 전환 작업 시작.`);
+
+    if (is2027ReformActive(now)) {
+      // 2027 기수제 반기 전환 (기수 자동 채움 + 활동 기간 만료 비예외 부원 비활성화)
+      await runSemiAnnualCohortTransition(now);
+    }
+
     let roleChangedCount = 0;
     let warningsResetCount = 0;
-    
+
     // 모든 사용자의 경고 초기화
     const allUsers = await User.find({});
-    
+
     for (const user of allUsers) {
-      // 경고가 2회 이상이면 role을 guest로 변경
-      if (user.warningCount >= 2) {
+      // 2026년까지는 경고 2회 이상 자동 guest 변경 유지 (2027년부터는 누적 경고 우선순위 선별 퇴출)
+      if (!is2027ReformActive(now) && user.warningCount >= 2) {
         user.role = 'guest';
         roleChangedCount++;
       }
-      
+
       // 경고 내역 초기화 (새로운 메서드 사용)
       if (user.warningCount > 0) {
         await user.resetWarnings();
         warningsResetCount++;
       }
     }
-    
+
     console.log(`Role changes completed. Modified ${roleChangedCount} users to guest.`);
     console.log(`Warning count reset completed. Modified ${warningsResetCount} users.`);
   } catch (error) {
@@ -212,7 +223,16 @@ const autoEndEventsJob = schedule.scheduleJob('* * * * *', async () => {
   await checkAndAutoEndEvents();
 });
 
-// 매달 1일 정각(00:00)에 실행되는 월간 번개주최 정산/삭제/생성 스케줄러
+// 매 15분마다 실행 — 2027년 1월 1일부터 월간 신청 기간 마감 후 미신청자 일괄 자동 경고 부여 (월 1회 멱등 실행)
+const autoMonthlyWarningJob = schedule.scheduleJob('*/15 * * * *', async () => {
+  try {
+    await runAutoMonthlyWarnings();
+  } catch (err) {
+    console.error('월간 미신청 자동 경고 스케줄러 실행 에러:', err);
+  }
+});
+
+// 매달 1일 정각(00:00)에 실행되는 월간 번개주최 정산/삭제/생성 스케줄러 (2027-01-01부터 신규 생성 폐지)
 const { runMonthlyLightningTask, createCurrentMonthLightningEvent } = require('./lightningMonthlyService');
 const monthlyLightningJob = schedule.scheduleJob('0 0 1 * *', async () => {
   try {
@@ -222,11 +242,23 @@ const monthlyLightningJob = schedule.scheduleJob('0 0 1 * *', async () => {
   }
 });
 
-// 서버 부팅 시 이번 달 번개주최 이벤트 존재 여부 점검 및 자동 생성 (비동기)
+// 서버 부팅 시 점검 (비동기):
+// - 2027-01-01 이전: 이번 달 번개주최 이벤트 존재 여부 점검 및 자동 생성
+// - 2027-01-01 이후: 현재 기수 전환 1회 보정 및 마감 경과 시 자동 경고 점검
 setTimeout(() => {
-  createCurrentMonthLightningEvent().catch(err => {
-    console.error('부팅 시 번개주최 이벤트 생성 실패:', err);
-  });
+  const now = new Date();
+  if (is2027ReformActive(now)) {
+    runSemiAnnualCohortTransition(now).catch(err => {
+      console.error('부팅 시 2027 기수 전환 점검 실패:', err);
+    });
+    runAutoMonthlyWarnings(now).catch(err => {
+      console.error('부팅 시 월간 자동 경고 점검 실패:', err);
+    });
+  } else {
+    createCurrentMonthLightningEvent(now).catch(err => {
+      console.error('부팅 시 번개주최 이벤트 생성 실패:', err);
+    });
+  }
 }, 3000);
 
 const getSchedulerStatus = () => {
@@ -234,7 +266,7 @@ const getSchedulerStatus = () => {
     schedulers: [
       {
         name: 'resetWarningCounts',
-        description: '경고 횟수 리셋 및 역할 변경 (매년 1·7월 1일 01:00)',
+        description: '반기 경고 횟수 리셋 및 2027 기수 전환 (매년 1·7월 1일 01:00)',
         schedule: '0 1 1 1,7 *',
         nextRun: resetWarningCounts.nextInvocation()
       },
@@ -257,12 +289,19 @@ const getSchedulerStatus = () => {
         nextRun: autoEndEventsJob.nextInvocation()
       },
       {
+        name: 'autoMonthlyWarningJob',
+        description: '2027년 월간 신청기간 마감 후 미신청자 일괄 자동 경고 부여',
+        schedule: '*/15 * * * *',
+        nextRun: autoMonthlyWarningJob.nextInvocation()
+      },
+      {
         name: 'monthlyLightningJob',
-        description: '매달 1일 번개주최 이벤트 정산/삭제 및 신규 생성',
+        description: '매달 1일 번개주최 이벤트 정산/삭제 (2027년부터 신규 생성 폐지)',
         schedule: '0 0 1 * *',
         nextRun: monthlyLightningJob.nextInvocation()
       }
     ],
+    is2027Reform: is2027ReformActive(),
     currentTime: new Date(),
     timezone: 'Asia/Seoul'
   };
@@ -279,5 +318,6 @@ module.exports = {
   // 이벤트 자동 확정 및 종료
   processEventAutoConfirmations,
   autoEndEventsJob,
+  autoMonthlyWarningJob,
   monthlyLightningJob
 };

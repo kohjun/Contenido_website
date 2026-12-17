@@ -6,6 +6,7 @@ const express = require('express');
 const router = express.Router();
 const authenticateToken = require('../../middleware/authMiddleware');
 const User = require('../../models/User');
+const { is2027ReformActive, getUserGeneration } = require('../../utils/reform2027');
 
 // 토큰을 사용해서 유저 정보 얻기
 router.get('/info', authenticateToken, (req, res) => {
@@ -50,7 +51,7 @@ router.get('/info_database', authenticateToken, async (req, res) => {
 
     // JWT 토큰에서 받은 userId를 사용하여 데이터베이스에서 전체 정보 조회
     const user = await User.findById(req.user.id)
-      .select('id name displayName email role active department team profileImage warningCount participationCount phonenumber gender birthDate preferredActivity university isDepartmentHead createdAt');
+      .select('id name displayName email role active department team profileImage warningCount participationCount phonenumber gender birthDate preferredActivity university isDepartmentHead createdAt generation');
 
     if (!user) {
       return res.status(404).json({ message: 'User not found' });
@@ -82,6 +83,8 @@ router.get('/info_database', authenticateToken, async (req, res) => {
       preferredActivity: user.preferredActivity,
       isDepartmentHead: user.isDepartmentHead, // 추가
       createdAt: user.createdAt,
+      generation: getUserGeneration(user),
+      is2027Reform: is2027ReformActive(),
     };
 
     res.json(userInfo);

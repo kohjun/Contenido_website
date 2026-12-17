@@ -433,7 +433,7 @@
     </div>
 
     <!-- 4) 팀 약어 -->
-    <div class="legend" aria-label="주관 팀 약어 안내">
+    <div class="legend" id="team-legend" aria-label="주관 팀 약어 안내">
       <span class="badge badge-team" data-team="P">P</span>
       <span class="chip">기획팀</span>
       <span class="badge badge-team" data-team="R">R</span>
@@ -441,8 +441,15 @@
       <span class="badge badge-team" data-team="A">A</span>
       <span class="badge badge-team" data-team="B">B</span>
       <span class="badge badge-team" data-team="C">C</span>
-      <span class="badge badge-team" data-team="D">D</span>
-      <span class="chip">스태프팀 (A~D)</span>
+      <span class="badge badge-team legacy-staff-d" data-team="D">D</span>
+      <span class="chip" id="staff-legend-label">스태프팀 (A~D)</span>
+    </div>
+
+    <!-- 2027 번개주최 지원금 안내 (2027-01-01부터 자동 노출) -->
+    <div class="notice-row" id="lightning-support-notice" style="display:none;">
+      <div class="notice">
+        <span>⚡ 번개주최 지원금 안내: 매월 번개 주최 시 <strong>지원금 5,000원 (선착순 4명)</strong> 지원 · 월간 신청 의무는 공식 이벤트 신청으로 이행됩니다.</span>
+      </div>
     </div>
 
     <!-- 5) 진행중인 이벤트 섹션 -->
@@ -530,8 +537,8 @@
 
   <script src="/js/utils/ui.js"></script>
   <script src="/js/utils/apply-confirm.js?v=20261119"></script>
-  <script src="/js/events.js?v=20260614"></script>
-  <script src="/js/events-kakao-share.js?v=20260605"></script>
+  <script src="/js/events.js?v=20261211"></script>
+  <script src="/js/events-kakao-share.js?v=20261204"></script>
   <script src="/js/utils/nav-injector.js?v=20261119"></script>
   <script src="/js/utils/promotion-modal.js?v=20261119" defer></script>
 </body>

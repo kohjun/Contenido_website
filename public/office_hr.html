@@ -12,7 +12,7 @@
         <!-- 헤더 -->
         <header class="hr-header">
             <h1>인사팀 관리</h1>
-            <p>경고 초기화 날짜는 매년 1·7월 1일입니다. 회원 검색, 필터, 일괄 처리를 한 곳에서 관리하세요.</p>
+            <p id="hr-header-desc">경고 초기화 날짜는 매년 1·7월 1일입니다. 회원 검색, 필터, 일괄 처리를 한 곳에서 관리하세요.</p>
         </header>
 
         <!-- 월간 신청 현황 (이번 달 이벤트 · 1~5일 신청) 드롭다운 -->
@@ -25,14 +25,27 @@
                 <!-- 신청 의무 기간 설정 -->
                 <div class="ma-period-settings">
                     <span class="ma-setting-label">의무 신청 기간 설정</span>
-                    <label class="ma-period-field">시작일
-                        <input type="number" id="period-start-day" min="1" max="31" value="1"> 일
-                    </label>
-                    <label class="ma-period-field">마감일
-                        <input type="number" id="period-end-day" min="1" max="31" value="5"> 일
-                    </label>
+                    <span id="ma-period-days" style="display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                        <label class="ma-period-field">시작일
+                            <input type="number" id="period-start-day" min="1" max="31" value="1"> 일
+                        </label>
+                        <label class="ma-period-field">마감일
+                            <input type="number" id="period-end-day" min="1" max="31" value="5"> 일
+                        </label>
+                    </span>
+                    <span id="ma-period-dates" style="display:none;align-items:center;gap:8px;flex-wrap:wrap;">
+                        <label class="ma-period-field">시작일
+                            <input type="date" id="period-start-date">
+                        </label>
+                        <label class="ma-period-field">마감일
+                            <input type="date" id="period-end-date">
+                        </label>
+                    </span>
                     <button type="button" class="ma-action-btn secondary" onclick="savePeriodSettings()">설정 저장</button>
                 </div>
+
+                <!-- 2027 자동 경고 부여 상태 배너 (2027-01-01부터 노출) -->
+                <div id="ma-auto-warn-banner" style="display:none;margin:8px 0;padding:10px 14px;border-radius:10px;background:#EEF6FF;border:1px solid #B4D9FF;color:#0B2A5B;font-size:0.84rem;font-weight:600;"></div>
 
                 <!-- 월간 의무 인정 이벤트 관리 섹션 -->
                 <div class="ma-events-settings">
@@ -145,6 +158,13 @@
                     </div>
                 </div>
 
+                <div class="filter-row" id="generation-filter-row" style="display:none;">
+                    <span class="filter-row-label">기수</span>
+                    <div class="chip-group" id="generation-chips">
+                        <button class="chip is-active" data-generation="all">전체</button>
+                    </div>
+                </div>
+
                 <div class="filter-row">
                     <span class="filter-row-label">경고</span>
                     <div class="chip-group" id="warning-chips">
@@ -183,6 +203,8 @@
                     <option value="warning-asc">경고 적은순</option>
                     <option value="regular-desc">정기 참여 많은순</option>
                     <option value="regular-asc">정기 참여 적은순</option>
+                    <option value="generation-asc" class="opt-generation-sort" style="display:none;">기수 낮은순</option>
+                    <option value="generation-desc" class="opt-generation-sort" style="display:none;">기수 높은순</option>
                 </select>
             </div>
         </div>
@@ -197,6 +219,7 @@
                             <th class="col-check"></th>
                             <th class="col-profile">프로필</th>
                             <th>이름</th>
+                            <th id="th-generation" style="display:none;">기수</th>
                             <th>역할</th>
                             <th>팀</th>
                             <th>성별</th>
@@ -425,6 +448,6 @@
     <!-- Toast -->
     <div id="toast" class="toast"></div>
 
-    <script src="/js/office/hr.js?v=20261014_4"></script>
+    <script src="/js/office/hr.js?v=20261204"></script>
 </body>
 </html>

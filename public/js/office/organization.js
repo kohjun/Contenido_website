@@ -2,6 +2,7 @@ class OrganizationChart {
     static isEditMode = false;
     static dragData = null;
     static pendingChanges = [];
+    static is2027Reform = new Date() >= new Date('2027-01-01T00:00:00+09:00');
 
     static getProfileImageHtml(user) {
         const secureProfileImage = user.profileImage?.replace('http://', 'https://') || '/images/basic_Image.png';
@@ -9,8 +10,69 @@ class OrganizationChart {
     }
 
     static async init() {
+        await this.syncSystemConfig();
+        this.apply2027Layout();
         await this.loadData();
         await this.setupEditModeButton();
+    }
+
+    static async syncSystemConfig() {
+        try {
+            const res = await fetch('/user/system-config');
+            if (res.ok) {
+                const cfg = await res.json();
+                if (typeof cfg.is2027Reform === 'boolean') {
+                    this.is2027Reform = cfg.is2027Reform;
+                }
+            }
+        } catch (e) {
+            console.warn('[OrganizationChart] system-config 조회 실패:', e);
+        }
+    }
+
+    static apply2027Layout() {
+        if (!this.is2027Reform) return;
+
+        // 회장단: 회장 1명, 부회장 1명 (정원 2명)
+        const presTag = document.querySelector('.department.president .dept-tag');
+        if (presTag) presTag.textContent = 'EXECUTIVE · 회장 1 · 부회장 1 (2명)';
+
+        // 운영부: 총무 1, 서기 1, 인사관리 2, 모집 1, 웹관리(미정) (5명+미정)
+        const opTag = document.querySelector('.dept-operation .dept-tag');
+        if (opTag) opTag.textContent = 'OPERATION · 정원 5명(+웹관리)';
+        const opTeamH3 = document.querySelector('#operationTeam')?.closest('.team')?.querySelector('h3');
+        if (opTeamH3) opTeamH3.innerHTML = '운영팀 <small style="font-weight:500;font-size:0.74rem;color:#64748b;">(총무·서기·모집·웹)</small> <span class="member-count"></span>';
+        const hrTeamH3 = document.querySelector('#HumanResourceTeam')?.closest('.team')?.querySelector('h3');
+        if (hrTeamH3) hrTeamH3.innerHTML = '인사팀 <small style="font-weight:500;font-size:0.74rem;color:#64748b;">(인사관리 2명)</small> <span class="member-count"></span>';
+
+        // 대외협력팀: 운영부 -> 홍보부 이관
+        const coopBox = document.getElementById('cooperationTeam')?.closest('.team');
+        const promoTeamsWrap = document.querySelector('.dept-promotion .teams');
+        if (coopBox && promoTeamsWrap) {
+            promoTeamsWrap.appendChild(coopBox);
+            const coopH3 = coopBox.querySelector('h3');
+            if (coopH3) coopH3.innerHTML = '대외협력팀 <small style="font-weight:500;font-size:0.74rem;color:#64748b;">(1명)</small> <span class="member-count"></span>';
+        }
+
+        // 홍보부: 디자인 1, 대외협력 1, 서포터즈 1~2 (3~4명) / 영상제작팀은 스태프팀 내 통합
+        const promoTag = document.querySelector('.dept-promotion .dept-tag');
+        if (promoTag) promoTag.textContent = 'PROMOTION · 정원 3~4명';
+        const mktH3 = document.querySelector('#marketingTeam')?.closest('.team')?.querySelector('h3');
+        if (mktH3) mktH3.innerHTML = '홍보·서포터즈 <small style="font-weight:500;font-size:0.74rem;color:#64748b;">(1~2명)</small> <span class="member-count"></span>';
+        const dsnH3 = document.querySelector('#designTeam')?.closest('.team')?.querySelector('h3');
+        if (dsnH3) dsnH3.innerHTML = '디자인팀 <small style="font-weight:500;font-size:0.74rem;color:#64748b;">(1명)</small> <span class="member-count"></span>';
+        const videoBox = document.getElementById('videoTeam')?.closest('.team');
+        if (videoBox) videoBox.style.display = 'none';
+
+        // 기획부: 스태프 A팀(8~10), 스태프 B팀(8~10), 기획팀(6), 정기모임팀(8) (총 30명)
+        const planTag = document.querySelector('.dept-planning .dept-tag');
+        if (planTag) planTag.textContent = 'PLANNING · 정원 30명';
+        const planH3 = document.querySelector('#PlanningTeam')?.closest('.team')?.querySelector('h3');
+        if (planH3) planH3.innerHTML = '기획팀 <small style="font-weight:500;font-size:0.74rem;color:#64748b;">(6명)</small> <span class="member-count"></span>';
+        const regH3 = document.querySelector('#regularTeam')?.closest('.team')?.querySelector('h3');
+        if (regH3) regH3.innerHTML = '정기모임팀 <small style="font-weight:500;font-size:0.74rem;color:#64748b;">(8명)</small> <span class="member-count"></span>';
+        const staffH3 = document.querySelector('#staffTeam')?.closest('.team')?.querySelector('h3');
+        if (staffH3) staffH3.innerHTML = '스태프팀 <small style="font-weight:500;font-size:0.74rem;color:#64748b;">(A·B팀 각 8~10명, 영상촬영 포함)</small> <span class="member-count"></span>';
     }
 
     static async setupEditModeButton() {
@@ -205,7 +267,7 @@ class OrganizationChart {
         // 드롭 위치의 부서/팀 정보 추출
         const teamMap = {
             operationTeam: { department: '운영부', team: 'operationTeam', role: 'officer' },
-            cooperationTeam: { department: '운영부', team: 'cooperationTeam', role: 'officer' },
+            cooperationTeam: { department: OrganizationChart.is2027Reform ? '홍보부' : '운영부', team: 'cooperationTeam', role: 'officer' },
             HumanResourceTeam: { department: '운영부', team: 'HumanResourceTeam', role: 'officer' },
             marketingTeam: { department: '홍보부', team: 'marketingTeam', role: 'officer' },
             designTeam: { department: '홍보부', team: 'designTeam', role: 'officer' },
@@ -396,26 +458,29 @@ class OrganizationChart {
                 });
             });
 
-            // 스태프팀 내 A-1, B-1, C-1, C-2 영역 생성 및 멤버 배치
+            // 스태프팀 소그룹 영역 생성 및 멤버 배치 (2027년부터 A·B·C팀, 기존 D팀 소속자가 남아있으면 호환 표시)
             const staffTeamContainer = document.getElementById('staffTeam');
             if (staffTeamContainer) {
+                const hasLegacyD = staffTeamUsers.some(u => u.staffSubteam === 'D');
+                const showD = !this.is2027Reform;
                 staffTeamContainer.innerHTML = `
                     <div class="staff-subteam" id="staff-A">
-                        <div class="staff-subteam-title">A팀</div>
+                        <div class="staff-subteam-title">${this.is2027Reform ? '스태프 A팀 (8~10명 · 영상촬영 포함)' : 'A팀'}</div>
                         <div class="staff-subteam-list"></div>
                     </div>
                     <div class="staff-subteam" id="staff-B">
-                        <div class="staff-subteam-title">B팀</div>
+                        <div class="staff-subteam-title">${this.is2027Reform ? '스태프 B팀 (8~10명 · 영상촬영 포함)' : 'B팀'}</div>
                         <div class="staff-subteam-list"></div>
                     </div>
                     <div class="staff-subteam" id="staff-C">
-                        <div class="staff-subteam-title">C팀</div>
+                        <div class="staff-subteam-title">${this.is2027Reform ? '스태프 C팀' : 'C팀'}</div>
                         <div class="staff-subteam-list"></div>
                     </div>
+                    ${(showD || hasLegacyD) ? `
                     <div class="staff-subteam" id="staff-D">
                         <div class="staff-subteam-title">D팀</div>
                         <div class="staff-subteam-list"></div>
-                    </div>
+                    </div>` : ''}
                     <div class="staff-subteam" id="staff-unknown">
                         <div class="staff-subteam-title">미지정</div>
                         <div class="staff-subteam-list"></div>

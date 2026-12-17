@@ -7,7 +7,7 @@ const router = express.Router();
 const authenticateToken = require('../../middleware/authMiddleware');
 const { authorizeRoles, requireHRPermission } = require('../../middleware/roleMiddleware');
 const User = require('../../models/User');
-const { TEAM_TO_DEPARTMENT } = require('./_constants');
+const { resolveDepartmentForTeam } = require('./_constants');
 
 //역할 변경 업데이트
 router.post('/update-role/:userId', authenticateToken, requireHRPermission, async (req, res) => {
@@ -35,7 +35,7 @@ router.post('/update-role/:userId', authenticateToken, requireHRPermission, asyn
       if (!team) {
         return res.status(400).json({ message: '운영진은 팀 선택이 필요합니다.' });
       }
-      const department = TEAM_TO_DEPARTMENT[team];
+      const department = resolveDepartmentForTeam(team);
       if (!department) {
         return res.status(400).json({ message: `알 수 없는 팀입니다: ${team}` });
       }
@@ -105,7 +105,7 @@ router.post('/update-team/:userId', authenticateToken, requireHRPermission, asyn
 
       // department가 누락되었으면 team에서 자동 도출
       if (!department) {
-          department = TEAM_TO_DEPARTMENT[team];
+          department = resolveDepartmentForTeam(team);
           if (!department) {
               return res.status(400).json({ message: `알 수 없는 팀입니다: ${team}` });
           }

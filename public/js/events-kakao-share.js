@@ -44,6 +44,17 @@
     const eventDate = new Date(event.date);
     if (Number.isNaN(eventDate.getTime())) return false;
 
+    const reform2027 = typeof window.__is2027Reform === 'boolean'
+      ? window.__is2027Reform
+      : (now >= new Date('2027-01-01T00:00:00+09:00'));
+
+    if (reform2027) {
+      if (event.isLightning) return false;
+      const effMonth = (event.dutyMonth != null) ? Number(event.dutyMonth) : (eventDate.getMonth() + 1);
+      const effYear = (event.dutyYear != null) ? Number(event.dutyYear) : eventDate.getFullYear();
+      return effYear === now.getFullYear() && effMonth === (now.getMonth() + 1);
+    }
+
     return eventDate.getFullYear() === now.getFullYear()
       && eventDate.getMonth() === now.getMonth();
   }

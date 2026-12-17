@@ -3,6 +3,7 @@
 
 const Event = require('../models/Event');
 const User = require('../models/User');
+const { is2027ReformActive } = require('./reform2027');
 
 const LIGHTNING_CONTENTS = `공식 이벤트에 참가가 어려운 부원분들은 '번개주최'를 통해 '월간 신청 의무'를 대체할 수 있습니다.
 
@@ -54,6 +55,12 @@ const LIGHTNING_CONTENTS = `공식 이벤트에 참가가 어려운 부원분들
  */
 async function createCurrentMonthLightningEvent(targetDate = new Date()) {
   try {
+    // 2027년 1월 1일부터 월간 의무신청 대체 번개주최 이벤트 폐지 (대신 월별 번개주최 지원금 5천원 선착순 4명)
+    if (is2027ReformActive(targetDate)) {
+      console.log('[LightningMonthly] 2027년 1월 1일 개편으로 번개주최 이벤트 자동 생성이 폐지되었습니다.');
+      return null;
+    }
+
     const year = targetDate.getFullYear();
     const month = targetDate.getMonth() + 1; // 1 ~ 12
     const title = `${month}월 번개주최[월간 신청 의무 대체]`;
@@ -220,8 +227,14 @@ async function processPrevMonthLightningEvents(currentDate = new Date()) {
  */
 async function runMonthlyLightningTask(currentDate = new Date()) {
   console.log(`[LightningMonthly] 월간 번개주최 작업 시작 (${currentDate.toISOString()})`);
+  // 전달(예: 2026년 12월) 번개주최 이벤트가 남아있다면 정산 및 삭제
   await processPrevMonthLightningEvents(currentDate);
-  await createCurrentMonthLightningEvent(currentDate);
+  // 2027년 1월 1일부터는 신규 번개주최 이벤트를 생성하지 않음
+  if (!is2027ReformActive(currentDate)) {
+    await createCurrentMonthLightningEvent(currentDate);
+  } else {
+    console.log('[LightningMonthly] 2027년 개편 적용 — 신규 번개주최 이벤트 생성 생략 (폐지)');
+  }
   console.log(`[LightningMonthly] 월간 번개주최 작업 완료`);
 }
 
