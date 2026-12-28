@@ -2,7 +2,7 @@ class OrganizationChart {
     static isEditMode = false;
     static dragData = null;
     static pendingChanges = [];
-    static is2027Reform = new Date() >= new Date('2027-01-01T00:00:00+09:00');
+    static is2027Reform = new Date() >= new Date('2026-12-28T00:00:00+09:00');
 
     static getProfileImageHtml(user) {
         const secureProfileImage = user.profileImage?.replace('http://', 'https://') || '/images/basic_Image.png';

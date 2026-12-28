@@ -675,7 +675,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   // (0-1) 2027년 1월 1일 개편 UI 반영 (번개주최 이벤트 폐지, 스태프 A/B팀 체제)
   try {
     const cfgRes = await fetch('/user/system-config');
-    const cfg = cfgRes.ok ? await cfgRes.json() : { is2027Reform: new Date() >= new Date('2027-01-01T00:00:00+09:00') };
+    const cfg = cfgRes.ok ? await cfgRes.json() : { is2027Reform: new Date() >= new Date('2026-12-28T00:00:00+09:00') };
     if (cfg.is2027Reform) {
       const lightningToggle = document.querySelector('.es-lightning-toggle');
       const lightningSection = document.getElementById('lightning-question-section');

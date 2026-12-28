@@ -23,7 +23,7 @@ const state = {
     generation: 'all',
     warning: 'all'
   },
-  is2027Reform: new Date() >= new Date('2027-01-01T00:00:00+09:00'),
+  is2027Reform: new Date() >= new Date('2026-12-28T00:00:00+09:00'),
   sortMode: 'name-asc',
   page: 1,
   perPage: 20,

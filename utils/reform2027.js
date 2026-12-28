@@ -3,7 +3,7 @@
 // - 2027-01-01 00:00:00 KST 이전: 기존 2026년 운영 규칙 유지
 // - 2027-01-01 00:00:00 KST 이후: 2027년 개편 규칙 자동 전면 적용
 
-const REFORM_2027_START_ISO = '2027-01-01T00:00:00+09:00';
+const REFORM_2027_START_ISO = '2026-12-28T00:00:00+09:00';
 const REFORM_2027_START = new Date(REFORM_2027_START_ISO);
 
 /**

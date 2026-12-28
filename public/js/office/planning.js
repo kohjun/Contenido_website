@@ -26,7 +26,7 @@
     // 2027년 1월 1일부터 스태프반(스타터-스태프) 제도 폐지 → 섹션 숨김
     try {
       const cfgRes = await fetch('/user/system-config', { credentials: 'include' });
-      const cfg = cfgRes.ok ? await cfgRes.json() : { is2027Reform: new Date() >= new Date('2027-01-01T00:00:00+09:00') };
+      const cfg = cfgRes.ok ? await cfgRes.json() : { is2027Reform: new Date() >= new Date('2026-12-28T00:00:00+09:00') };
       if (cfg.is2027Reform) {
         const starterSection = document.querySelector('.starter-staff-section');
         if (starterSection) starterSection.style.display = 'none';

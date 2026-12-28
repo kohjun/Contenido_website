@@ -6,7 +6,7 @@ let userId;
 let currentPage = 1;
 let eventsPerPage = 10;
 let allEvents = [];
-let is2027Reform = new Date() >= new Date('2027-01-01T00:00:00+09:00');
+let is2027Reform = new Date() >= new Date('2026-12-28T00:00:00+09:00');
 
 /* =========================================================================
    1) 데이터 로드

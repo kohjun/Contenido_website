@@ -131,7 +131,7 @@ const Sidebar = (function () {
     announcement: { url: '/office_announcement.html' }
   };
 
-  let is2027Reform = new Date() >= new Date('2027-01-01T00:00:00+09:00');
+  let is2027Reform = new Date() >= new Date('2026-12-28T00:00:00+09:00');
 
   function getDepartmentTeams() {
     if (is2027Reform) {

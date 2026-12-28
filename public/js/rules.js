@@ -6,7 +6,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     const bannerText = document.getElementById('rules-2027-banner-text');
     const toggleBtn = document.getElementById('toggle-2027-rules-btn');
 
-    let is2027Active = new Date() >= new Date('2027-01-01T00:00:00+09:00');
+    let is2027Active = new Date() >= new Date('2026-12-28T00:00:00+09:00');
     try {
         const res = await fetch('/user/system-config');
         if (res.ok) {

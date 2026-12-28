@@ -46,7 +46,7 @@
 
     const reform2027 = typeof window.__is2027Reform === 'boolean'
       ? window.__is2027Reform
-      : (now >= new Date('2027-01-01T00:00:00+09:00'));
+      : (now >= new Date('2026-12-28T00:00:00+09:00'));
 
     if (reform2027) {
       if (event.isLightning) return false;

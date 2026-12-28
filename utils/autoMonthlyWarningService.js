@@ -163,6 +163,12 @@ async function runAutoMonthlyWarnings(now = new Date()) {
 
   const year = now.getFullYear();
   const month = now.getMonth() + 1;
+
+  // 2026년 11~12월은 이미 처리 완료되었으므로 자동 경고는 2027년 1월분부터 실행
+  if (year < 2027) {
+    return { skipped: true, reason: 'pre-2027-cycle' };
+  }
+
   const cycle = getApplicationCycleBlock(year, month);
 
   // 학기 중 2개월 완화 주기의 첫 번째 달(3, 5, 9, 11월)은 경고 유예
