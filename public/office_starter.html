@@ -3,79 +3,60 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>스타터팀 페이지 · Contenido</title>
-  <link rel="stylesheet" href="/css/design-system.css?v=20261119">
+  <title>스타터팀 - Contenido</title>
+  <link rel="stylesheet" href="/css/design-system.css?v=20270102_3">
   <style>
+    body { background: var(--c-bg, #F6F8FB); color: var(--c-text, #0F172A); }
     .starter-hub {
-      max-width: 680px;
-      margin: 28px auto;
-      padding: 28px 24px;
-      background: var(--surface-card, #FFFFFF);
-      border-radius: 20px;
-      border: 1px solid var(--border-subtle, #E5EFFB);
-      box-shadow: 0 6px 22px rgba(10, 48, 102, 0.06);
-      font-family: 'GmarketSansMedium', system-ui, sans-serif;
-    }
-    .starter-hub-badge {
-      display: inline-flex;
-      padding: 4px 12px;
-      border-radius: 999px;
-      background: var(--brand-50, #EEF6FF);
-      color: var(--brand-700, #005EC4);
-      font-size: 0.76rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      margin-bottom: 10px;
+      max-width: var(--page-max, 960px);
+      margin: 24px auto;
+      padding: 28px;
+      background: var(--c-surface, #FFFFFF);
+      border-radius: var(--r-lg, 16px);
+      border: 1px solid var(--c-border, rgba(15, 23, 42, 0.09));
+      font-family: var(--ff-base, 'GmarketSansMedium', system-ui, sans-serif);
     }
     .starter-hub h2 {
-      margin: 0 0 8px;
-      font-size: 1.45rem;
-      color: var(--brand-900, #0B2A5B);
-    }
-    .starter-hub p {
-      margin: 0 0 22px;
-      font-size: 0.9rem;
-      color: var(--ink-600, #516278);
+      margin: 0 0 18px;
+      font-size: var(--fs-xl, 1.45rem);
+      color: var(--c-text);
+      letter-spacing: -0.025em;
     }
     .navigation-buttons {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
+      gap: 10px;
     }
     .navigation-buttons button {
-      padding: 15px 20px;
-      border-radius: 14px;
-      border: 1.5px solid var(--brand-200, #B4D9FF);
-      background: var(--brand-50, #EEF6FF);
-      color: var(--brand-800, #004799);
+      padding: 13px 18px;
+      border-radius: var(--r-md, 10px);
+      border: 1px solid rgba(15, 23, 42, 0.14);
+      background: var(--c-surface);
+      color: var(--c-text);
       font-family: inherit;
-      font-size: 0.96rem;
-      font-weight: 700;
+      font-size: 0.92rem;
+      font-weight: 600;
       cursor: pointer;
-      transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+      transition: background-color 140ms ease, border-color 140ms ease;
     }
     .navigation-buttons button:hover {
-      transform: translateY(-2px);
-      background: var(--brand-100, #D8ECFF);
-      box-shadow: 0 6px 16px rgba(10, 132, 254, 0.14);
+      background: var(--c-surface-2);
+      border-color: rgba(15, 23, 42, 0.25);
     }
     .navigation-buttons .event-manage-button {
-      background: linear-gradient(135deg, var(--brand-500, #0A84FE) 0%, var(--brand-600, #0068D6) 100%);
-      border-color: transparent;
+      background: var(--c-brand, #0A84FE);
+      border-color: var(--c-brand, #0A84FE);
       color: #FFFFFF;
-      box-shadow: 0 4px 12px rgba(10, 132, 254, 0.24);
     }
     .navigation-buttons .event-manage-button:hover {
-      background: linear-gradient(135deg, var(--brand-600, #0068D6) 0%, var(--brand-700, #005EC4) 100%);
-      box-shadow: 0 8px 18px rgba(10, 132, 254, 0.32);
+      background: var(--c-brand-hover, #006FE0);
+      border-color: var(--c-brand-hover, #006FE0);
     }
   </style>
 </head>
 <body>
   <div class="starter-hub">
-    <span class="starter-hub-badge">STARTER TEAM</span>
     <h2>스타터팀 바로가기</h2>
-    <p>진행 중인 이벤트를 확인하거나 스태프 이벤트 관리 페이지로 빠르게 이동하세요.</p>
     <div class="navigation-buttons">
       <button type="button" onclick="window.location.href='/events.html'">진행중인 이벤트</button>
       <button type="button" class="event-manage-button" style="display: block;" onclick="window.location.href='/event-staff.html'">이벤트 관리</button>

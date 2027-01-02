@@ -3,23 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>인사팀 관리 · Contenido</title>
-    <link rel="stylesheet" href="/css/design-system.css?v=20261119">
-    <link rel="stylesheet" href="/css/hr.css?v=20261119">
+    <title>인사팀 관리 - Contenido</title>
+    <link rel="stylesheet" href="/css/design-system.css?v=20270102_3">
+    <link rel="stylesheet" href="/css/hr.css?v=20270102_3">
 </head>
 <body>
     <div class="container">
         <!-- 헤더 -->
         <header class="hr-header">
             <h1>인사팀 관리</h1>
-            <p id="hr-header-desc">경고 초기화 날짜는 매년 1·7월 1일입니다. 회원 검색, 필터, 일괄 처리를 한 곳에서 관리하세요.</p>
+            <p id="hr-header-desc">경고 초기화: 매년 1월 1일, 7월 1일</p>
         </header>
 
-        <!-- 월간 신청 현황 (이번 달 이벤트 · 1~5일 신청) 드롭다운 -->
+        <!-- 월간 신청 현황 드롭다운 -->
         <section class="monthly-apply" id="monthly-apply">
             <button type="button" class="monthly-apply-toggle" id="monthly-apply-toggle">
                 <span class="mat-label">이번 달 신청 현황 <small id="mat-label-period">(1~5일 신청 기준)</small></span>
-                <span class="mat-chev" id="monthly-apply-chev">▾</span>
+                <span class="mat-chev" id="monthly-apply-chev" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                </span>
             </button>
             <div class="monthly-apply-panel" id="monthly-apply-panel" hidden>
                 <!-- 신청 의무 기간 설정 -->

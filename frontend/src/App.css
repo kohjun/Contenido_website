@@ -1,4 +1,4 @@
-/* App.css — Contenido SPA Shared Layout Helpers (Tone-on-Tone Azure #0A84FE) */
+/* App.css — Contenido SPA Shared Layout Helpers (Unified 960px, Flat) */
 
 #root {
   width: 100%;
@@ -7,42 +7,40 @@
 }
 
 .container {
-  max-width: 760px;
-  margin: 2rem auto;
-  padding: 2rem;
+  max-width: var(--page-max, 960px);
+  margin: 24px auto;
+  padding: 28px;
   background: var(--surface-card, #FFFFFF);
-  border: 1px solid var(--border-subtle, #E5EFFB);
-  border-radius: 20px;
-  box-shadow: 0 8px 24px rgba(10, 48, 102, 0.07);
+  border: 1px solid var(--border-default, rgba(15, 23, 42, 0.09));
+  border-radius: 16px;
   position: relative;
 }
 
 .dashboard {
   padding: 24px 20px;
-  max-width: 1200px;
+  max-width: var(--page-max, 960px);
   margin: 0 auto;
 }
 
 .dashboard-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 20px;
-  margin-top: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+  margin-top: 18px;
 }
 
 .chart-container,
 .stats-container {
   background: var(--surface-card, #FFFFFF);
-  padding: 20px;
-  border-radius: 16px;
-  border: 1px solid var(--border-subtle, #E5EFFB);
-  box-shadow: 0 4px 14px rgba(10, 48, 102, 0.05);
+  padding: 18px;
+  border-radius: 14px;
+  border: 1px solid var(--border-default, rgba(15, 23, 42, 0.09));
 }
 
 .chart-container h3,
 .stats-container h3 {
-  margin-bottom: 14px;
-  color: var(--brand-900, #0B2A5B);
+  margin-bottom: 12px;
+  color: var(--ink-900, #0F172A);
 }
 
 .content {

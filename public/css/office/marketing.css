@@ -9,76 +9,56 @@
   min-height: 100%;
 }
 
-/* ── 헤더 히어로 ── */
+/* ── 헤더 ── */
 .marketing-dashboard .promo-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 24px;
-  background: linear-gradient(135deg, var(--brand-50, #F0F7FF) 0%, #FFFFFF 100%);
-  border: 1px solid var(--brand-200, #BBDDFD);
-  border-radius: 22px;
-  padding: 24px 28px;
-  gap: 20px;
-  box-shadow: var(--sh-sm);
+  margin-bottom: 20px;
+  background: var(--c-surface, #FFFFFF);
+  border: 1px solid var(--c-border, rgba(15, 23, 42, 0.09));
+  border-radius: var(--r-lg, 16px);
+  padding: 20px 24px;
+  gap: 16px;
 }
 
 .marketing-dashboard .promo-header .header-text { flex: 1; min-width: 0; }
-
-.marketing-dashboard .promo-header-badge {
-  display: inline-block;
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  color: var(--brand-700, #0755B3);
-  background: var(--brand-100, #DEEEFF);
-  border: 1px solid var(--brand-200, #BBDDFD);
-  padding: 3px 11px;
-  border-radius: var(--r-pill);
-  margin-bottom: 8px;
-}
+.marketing-dashboard .promo-header-badge { display: none; }
 
 .marketing-dashboard .promo-header h2 {
-  font-size: 1.48rem;
-  margin: 0 0 6px;
+  font-size: var(--fs-xl, 1.45rem);
+  margin: 0;
   color: var(--c-text);
   font-weight: 700;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
   word-break: keep-all;
 }
 
 .marketing-dashboard .promo-header p {
-  margin: 0;
+  margin: 4px 0 0;
   color: var(--c-text-muted);
-  font-size: 0.88rem;
+  font-size: 0.86rem;
   line-height: 1.5;
-  word-break: keep-all;
 }
 
 .marketing-dashboard .btn-create-promo {
-  background: linear-gradient(135deg, var(--brand-500, #0A84FE) 0%, var(--brand-600, #056DE0) 100%);
+  background: var(--c-brand, #0A84FE);
   color: #FFFFFF;
   border: none;
-  border-radius: 14px;
-  padding: 13px 22px;
-  font-size: 0.9rem;
-  font-weight: 700;
+  border-radius: var(--r-sm, 8px);
+  padding: 10px 18px;
+  font-size: 0.88rem;
+  font-weight: 600;
   cursor: pointer;
-  box-shadow: var(--sh-brand);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 6px;
   white-space: nowrap;
   flex-shrink: 0;
-  transition: translate 160ms ease, box-shadow 160ms ease;
+  transition: background-color 140ms ease;
 }
-
-.marketing-dashboard .btn-create-promo .btn-icon { font-size: 1.08rem; font-weight: 700; line-height: 1; }
-.marketing-dashboard .btn-create-promo:hover {
-  translate: 0 -2px;
-  box-shadow: 0 12px 26px rgba(10, 132, 254, 0.4);
-}
+.marketing-dashboard .btn-create-promo:hover { background: var(--c-brand-hover, #006FE0); }
 
 /* ── 그리드 & 목록 ── */
 .marketing-dashboard .promo-list-section { margin-top: 8px; }
@@ -240,9 +220,9 @@
 }
 
 .promo-modal-header {
-  padding: 18px 24px;
+  padding: 16px 22px;
   border-bottom: 1px solid var(--c-border-subtle);
-  background: linear-gradient(180deg, var(--brand-50) 0%, #FFFFFF 100%);
+  background: var(--c-surface);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -346,17 +326,15 @@
 }
 .btn-cancel:hover { background: var(--c-surface-3); }
 .btn-submit {
-  background: linear-gradient(135deg, var(--brand-500) 0%, var(--brand-600) 100%);
+  background: var(--c-brand, #0A84FE);
   color: #FFFFFF;
   border: none;
-  border-radius: 12px;
-  padding: 11px 22px;
-  font-weight: 700;
+  border-radius: var(--r-sm, 8px);
+  padding: 10px 18px;
+  font-weight: 600;
   cursor: pointer;
-  box-shadow: var(--sh-brand);
-  transition: translate 150ms ease;
 }
-.btn-submit:hover { translate: 0 -1px; }
+.btn-submit:hover { background: var(--c-brand-hover, #006FE0); }
 
 /* ── 활성 부원 출신 대학 현황 (Azure Tone-on-Tone) ── */
 .univ-section { font-family: inherit; }

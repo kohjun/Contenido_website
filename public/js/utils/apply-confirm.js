@@ -1,5 +1,5 @@
 /* =====================================================================
-   apply-confirm.js — 이벤트 신청 약관 동의 모달 (Tone-on-Tone Azure)
+   apply-confirm.js — 이벤트 신청 약관 동의 모달
    ===================================================================== */
 (function () {
   if (window.confirmEventApplication) return;
@@ -15,16 +15,14 @@
       .ac-overlay {
         position: fixed;
         inset: 0;
-        background: rgba(8, 28, 59, 0.54);
+        background: rgba(15, 23, 42, 0.44);
         display: flex;
         align-items: center;
         justify-content: center;
         z-index: 9999;
-        backdrop-filter: blur(8px);
-        -webkit-backdrop-filter: blur(8px);
         opacity: 0;
         pointer-events: none;
-        transition: opacity 200ms var(--ease, ease);
+        transition: opacity 160ms ease;
         padding: 18px;
         overscroll-behavior: contain;
         font-family: var(--ff-base, 'GmarketSansMedium', system-ui, sans-serif);
@@ -32,91 +30,68 @@
       .ac-overlay.is-open { opacity: 1; pointer-events: auto; }
 
       .ac-modal {
-        background: var(--c-surface, #FFFFFF);
-        border: 1px solid var(--c-border, #DCE7F5);
-        border-radius: 24px;
+        background: #FFFFFF;
+        border: 1px solid rgba(15, 23, 42, 0.1);
+        border-radius: 20px;
         width: 100%;
-        max-width: 452px;
+        max-width: 440px;
         max-height: 90dvh;
         overflow: hidden;
         display: flex;
         flex-direction: column;
-        box-shadow: var(--sh-lg, 0 24px 52px rgba(8, 28, 59, 0.24));
-        translate: 0 14px;
-        scale: 0.97;
-        transition: translate 240ms var(--ease-spring, cubic-bezier(0.34, 1.56, 0.64, 1)),
-                    scale 240ms var(--ease-spring, cubic-bezier(0.34, 1.56, 0.64, 1));
+        box-shadow: 0 18px 40px rgba(15, 23, 42, 0.16);
       }
-      .ac-overlay.is-open .ac-modal { translate: 0 0; scale: 1; }
 
       .ac-head {
-        padding: 22px 24px 16px;
-        border-bottom: 1px solid var(--c-border-subtle, #EAF1FA);
-        background: linear-gradient(180deg, var(--brand-50, #F0F7FF) 0%, #FFFFFF 100%);
+        padding: 20px 22px 14px;
+        border-bottom: 1px solid rgba(15, 23, 42, 0.07);
+        background: #FFFFFF;
       }
       .ac-head h3 {
-        margin: 0 0 5px;
-        font-size: 1.08rem;
-        color: var(--c-text, #0C1E38);
+        margin: 0;
+        font-size: 1.05rem;
+        font-weight: 700;
+        color: #0F172A;
         display: flex;
         align-items: center;
-        gap: 9px;
+        gap: 8px;
       }
       .ac-head-ico {
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        width: 30px;
-        height: 30px;
-        border-radius: 10px;
-        background: var(--brand-100, #DEEEFF);
-        color: var(--c-brand, #0A84FE);
+        color: #0A84FE;
         flex-shrink: 0;
-      }
-      .ac-head p {
-        margin: 0;
-        font-size: 0.82rem;
-        color: var(--c-text-muted, #5A708D);
       }
 
       .ac-body {
-        padding: 18px 24px;
+        padding: 18px 22px;
         overflow-y: auto;
         overscroll-behavior: contain;
         flex: 1;
-        color: var(--c-text-soft, #304765);
+        color: #334155;
       }
       .ac-terms {
-        background: var(--brand-50, #F0F7FF);
-        border: 1px solid var(--brand-200, #BBDDFD);
-        border-left: 4px solid var(--c-brand, #0A84FE);
-        border-radius: 14px;
-        padding: 15px 16px;
-        margin-bottom: 16px;
-      }
-      .ac-terms h4 {
-        margin: 0 0 9px;
-        font-size: 0.9rem;
-        color: var(--brand-700, #0755B3);
-        display: flex;
-        align-items: center;
-        gap: 6px;
+        background: #F4F7FA;
+        border-radius: 12px;
+        padding: 14px 16px;
+        margin-bottom: 14px;
       }
       .ac-terms ul {
         margin: 0;
-        padding-left: 18px;
+        padding-left: 16px;
         font-size: 0.85rem;
-        color: var(--c-text-soft, #304765);
+        color: #334155;
         line-height: 1.65;
       }
       .ac-terms ul li { margin-bottom: 5px; }
       .ac-terms ul li:last-child { margin-bottom: 0; }
       .ac-terms ul li strong {
-        color: var(--c-text, #0C1E38);
+        color: #0F172A;
         font-weight: 700;
       }
       .ac-terms a {
-        color: var(--c-brand, #0A84FE);
+        color: #0A84FE;
         text-decoration: underline;
         text-underline-offset: 2px;
       }
@@ -124,91 +99,84 @@
       .ac-agree {
         display: flex;
         align-items: center;
-        gap: 11px;
-        padding: 13px 15px;
-        border: 1.5px solid var(--c-border, #DCE7F5);
-        border-radius: 14px;
+        gap: 10px;
+        padding: 12px 14px;
+        border: 1px solid rgba(15, 23, 42, 0.12);
+        border-radius: 12px;
         cursor: pointer;
-        transition: border-color 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
-        background: var(--c-surface, #FFFFFF);
+        transition: border-color 140ms ease, background-color 140ms ease;
+        background: #FFFFFF;
       }
       .ac-agree:hover {
-        border-color: var(--brand-300, #87C3FC);
-        background: var(--brand-50, #F0F7FF);
+        border-color: rgba(15, 23, 42, 0.24);
+        background: #F8FAFC;
       }
       .ac-agree.is-checked {
-        border-color: var(--c-brand, #0A84FE);
-        background: var(--brand-50, #F0F7FF);
-        box-shadow: 0 0 0 3px rgba(10, 132, 254, 0.12);
+        border-color: #0A84FE;
+        background: #F2F8FF;
       }
       .ac-agree input[type="checkbox"] {
-        width: 19px;
-        height: 19px;
+        width: 18px;
+        height: 18px;
         margin: 0;
-        accent-color: var(--c-brand, #0A84FE);
+        accent-color: #0A84FE;
         cursor: pointer;
         flex-shrink: 0;
       }
       .ac-agree label {
         flex: 1;
         font-size: 0.87rem;
-        color: var(--c-text, #0C1E38);
+        color: #0F172A;
         cursor: pointer;
-        line-height: 1.45;
+        line-height: 1.4;
         font-weight: 600;
       }
 
       .ac-foot {
         display: flex;
-        gap: 10px;
-        padding: 14px 24px 20px;
-        border-top: 1px solid var(--c-border-subtle, #EAF1FA);
-        background: var(--c-surface-2, #F2F6FC);
+        gap: 8px;
+        padding: 14px 22px 18px;
+        border-top: 1px solid rgba(15, 23, 42, 0.07);
+        background: #FFFFFF;
       }
       .ac-btn {
         flex: 1;
-        padding: 13px 14px;
+        padding: 11px 14px;
         border: 1px solid transparent;
-        border-radius: 14px;
-        font-size: 0.92rem;
-        font-weight: 700;
+        border-radius: 10px;
+        font-size: 0.9rem;
+        font-weight: 600;
         font-family: inherit;
         cursor: pointer;
-        transition: background-color 160ms ease, border-color 160ms ease, translate 160ms ease, box-shadow 160ms ease;
+        transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
       }
       .ac-btn.cancel {
-        background: var(--c-surface, #FFFFFF);
-        color: var(--c-text-soft, #304765);
-        border-color: var(--c-border, #DCE7F5);
+        background: #FFFFFF;
+        color: #334155;
+        border-color: rgba(15, 23, 42, 0.14);
       }
       .ac-btn.cancel:hover {
-        background: var(--brand-50, #F0F7FF);
-        border-color: var(--brand-200, #BBDDFD);
-        color: var(--c-brand-deep, #0755B3);
+        background: #F8FAFC;
+        border-color: rgba(15, 23, 42, 0.24);
+        color: #0F172A;
       }
       .ac-btn.confirm {
-        background: linear-gradient(135deg, var(--brand-500, #0A84FE) 0%, var(--brand-600, #056DE0) 100%);
+        background: #0A84FE;
         color: #FFFFFF;
-        box-shadow: var(--sh-brand, 0 6px 16px rgba(10, 132, 254, 0.3));
       }
       .ac-btn.confirm:hover:not(:disabled) {
-        translate: 0 -1px;
-        box-shadow: 0 8px 20px rgba(10, 132, 254, 0.38);
+        background: #006FE0;
       }
       .ac-btn.confirm:disabled {
-        background: var(--c-surface-3, #E5EFFB);
-        color: var(--c-text-faint, #8CA1BC);
+        background: #E2E8F0;
+        color: #94A3B8;
         cursor: not-allowed;
-        box-shadow: none;
       }
 
       @media (max-width: 480px) {
-        .ac-modal { border-radius: 20px; max-width: calc(100vw - 28px); }
+        .ac-modal { border-radius: 16px; max-width: calc(100vw - 28px); }
         .ac-head, .ac-body { padding-left: 18px; padding-right: 18px; }
-        .ac-foot { padding: 12px 18px 18px; }
-        .ac-head h3 { font-size: 1rem; }
-        .ac-terms { padding: 13px 14px; }
-        .ac-terms ul { font-size: 0.82rem; }
+        .ac-foot { padding: 12px 18px 16px; }
       }
     `;
     document.head.appendChild(style);
@@ -224,30 +192,28 @@
         <div class="ac-head">
           <h3 id="ac-title">
             <span class="ac-head-ico" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
             </span>
             <span>이벤트 신청 약관 동의</span>
           </h3>
-          <p>신청 전 아래 내용을 꼭 확인해주세요</p>
         </div>
         <div class="ac-body">
           <div class="ac-terms">
-            <h4>꼭 확인하세요</h4>
             <ul>
-              <li><strong>참가가 확정된 이후</strong>에는 참가비 환불이 <strong>불가능</strong>합니다.</li>
-              <li><strong>참가 확정 후 취소</strong>할 경우 운영규정에 따라 <strong>경고가 부여</strong>될 수 있습니다.</li>
-              <li>대타 섭외 또는 인사팀 승인이 있는 경우 경고가 면제될 수 있습니다.</li>
-              <li>자세한 내용은 <a href="/rules.html" target="_blank" rel="noopener">동아리 규칙</a>을 참고해주세요.</li>
+              <li><strong>참가 확정 후</strong>에는 참가비 환불이 불가능합니다.</li>
+              <li><strong>참가 확정 후 취소</strong> 시 운영규정에 따라 경고가 부여될 수 있습니다.</li>
+              <li>대타 섭외 또는 인사팀 승인 시 경고가 면제됩니다.</li>
+              <li>자세한 기준은 <a href="/rules.html" target="_blank" rel="noopener">동아리 규칙</a>을 확인하세요.</li>
             </ul>
           </div>
           <div class="ac-agree" id="ac-agree-wrap">
             <input type="checkbox" id="ac-agree-cb">
-            <label for="ac-agree-cb">위 내용을 모두 확인하였으며 동의합니다.</label>
+            <label for="ac-agree-cb">위 내용을 확인했으며 동의합니다.</label>
           </div>
         </div>
         <div class="ac-foot">
           <button type="button" class="ac-btn cancel" id="ac-cancel">취소</button>
-          <button type="button" class="ac-btn confirm" id="ac-confirm" disabled>신청하기</button>
+          <button type="button" class="ac-btn confirm" id="ac-confirm" disabled>이벤트 신청</button>
         </div>
       </div>
     `;
@@ -306,7 +272,7 @@
       document.addEventListener('keydown', onKey);
 
       overlay.classList.add('is-open');
-      setTimeout(() => cb.focus(), 200);
+      setTimeout(() => cb.focus(), 140);
     });
   };
 })();

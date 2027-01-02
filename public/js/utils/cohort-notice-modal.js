@@ -1,5 +1,5 @@
 // public/js/utils/cohort-notice-modal.js
-// 2027년 3기 기수별 활동 가능/불가 안내 모달 (웹페이지 방문 시 자동 노출)
+// 2027년 3기 기수별 활동 가능/불가 안내 모달
 (function () {
   if (window.__cohortNoticeModalLoaded) return;
   window.__cohortNoticeModalLoaded = true;
@@ -7,9 +7,9 @@
   const NOTICE_CONFIG = {
     seasonId: '2027_q1_3rd',
     cohortLabel: '3기',
-    activityPeriod: '2027년 1월 ~ 6월 (1분기)',
+    activityPeriod: '2027.01 - 2027.06 (1분기)',
     feeText: '20,000원',
-    depositPeriod: '1월 2일 ~ 1월 9일',
+    depositPeriod: '2027.01.02 - 2027.01.09',
     bankName: '카카오뱅크',
     accountNumber: '79423468471'
   };
@@ -40,7 +40,6 @@
         overflow-wrap: break-word;
       }
 
-      /* 페이지 전역 button/h2/p/ul 스타일 오염 완전 차단 */
       .cn-overlay button {
         width: auto;
         min-width: 0;
@@ -53,7 +52,7 @@
         border: none;
         box-shadow: none;
         transform: none;
-        line-height: 1.2;
+        line-height: 1.25;
       }
 
       .cn-overlay h2,
@@ -71,9 +70,7 @@
       .cn-overlay {
         position: fixed;
         inset: 0;
-        background: rgba(8, 28, 59, 0.58);
-        backdrop-filter: blur(8px);
-        -webkit-backdrop-filter: blur(8px);
+        background: rgba(15, 23, 42, 0.44);
         display: flex;
         align-items: center;
         justify-content: center;
@@ -81,137 +78,98 @@
         padding: 16px;
         opacity: 0;
         overscroll-behavior: contain;
-        transition: opacity 220ms ease;
+        transition: opacity 160ms ease;
       }
-
-      .cn-overlay.show {
-        opacity: 1;
-      }
+      .cn-overlay.show { opacity: 1; }
 
       .cn-overlay .cn-card {
         width: 100%;
         max-width: 400px;
-        background: var(--c-surface, #FFFFFF);
-        border: 1px solid var(--c-border, #DCE7F5);
-        border-radius: 24px;
-        box-shadow: 0 24px 54px rgba(8, 28, 59, 0.28);
+        background: #FFFFFF;
+        border: 1px solid rgba(15, 23, 42, 0.1);
+        border-radius: 20px;
+        box-shadow: 0 18px 40px rgba(15, 23, 42, 0.16);
         overflow: hidden;
         display: flex;
         flex-direction: column;
-        translate: 0 18px;
-        scale: 0.96;
-        transition: translate 280ms var(--ease-spring, cubic-bezier(0.34, 1.56, 0.64, 1)),
-                    scale 280ms var(--ease-spring, cubic-bezier(0.34, 1.56, 0.64, 1));
-      }
-
-      .cn-overlay.show .cn-card {
-        translate: 0 0;
-        scale: 1;
       }
 
       .cn-overlay .cn-header {
         position: relative;
-        padding: 22px 54px 20px 22px;
-        background: linear-gradient(135deg, #0A84FE 0%, #0068D6 100%);
-        color: #FFFFFF;
-        text-align: left;
-      }
-
-      .cn-overlay .cn-header.is-expired {
-        background: linear-gradient(135deg, #1E3A5F 0%, #0B2A5B 100%);
-      }
-
-      .cn-overlay .cn-badge-row {
+        padding: 20px 52px 12px 20px;
         display: flex;
         align-items: center;
-        flex-wrap: wrap;
-        gap: 6px;
-        margin-bottom: 12px;
-      }
-
-      .cn-overlay .cn-badge {
-        display: inline-flex;
-        align-items: center;
-        padding: 4px 10px;
-        border-radius: 999px;
-        font-size: 0.72rem;
-        font-weight: 700;
-        background: rgba(255, 255, 255, 0.2);
-        color: #FFFFFF;
-        letter-spacing: 0.01em;
-        line-height: 1.2;
+        gap: 8px;
       }
 
       .cn-overlay .cn-title {
-        margin: 0;
-        padding: 0;
-        border: none;
-        font-size: 1.15rem;
+        font-size: 1.1rem;
         font-weight: 700;
-        line-height: 1.42;
-        color: #FFFFFF;
-        text-align: left;
-        text-wrap: balance;
+        line-height: 1.35;
+        color: #0F172A;
+        letter-spacing: -0.02em;
+      }
+
+      .cn-overlay .cn-status-exc {
+        display: inline-flex;
+        align-items: center;
+        padding: 3px 8px;
+        border-radius: 6px;
+        font-size: 0.72rem;
+        font-weight: 700;
+        background: #FEF2F2;
+        color: #B91C1C;
+        white-space: nowrap;
+        flex-shrink: 0;
       }
 
       .cn-overlay .cn-close {
         position: absolute;
         top: 16px;
         right: 16px;
-        width: 32px;
-        height: 32px;
-        padding: 0;
-        border: none;
-        border-radius: 50%;
-        background: rgba(255, 255, 255, 0.2);
-        color: #FFFFFF;
+        width: 30px;
+        height: 30px;
+        border-radius: 8px;
+        background: transparent;
+        color: #64748B;
         cursor: pointer;
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        transition: background-color 150ms ease, scale 150ms ease;
+        transition: background-color 140ms ease, color 140ms ease;
       }
-
       .cn-overlay .cn-close:hover {
-        background: rgba(255, 255, 255, 0.34);
-        scale: 1.05;
+        background: #F1F5F9;
+        color: #0F172A;
       }
 
       .cn-overlay .cn-body {
-        padding: 20px 22px 18px;
+        padding: 4px 20px 18px;
         display: flex;
         flex-direction: column;
         gap: 14px;
         max-height: min(64vh, 480px);
         overflow-y: auto;
-        text-align: left;
       }
 
       .cn-overlay .cn-desc {
-        margin: 0;
-        font-size: 0.88rem;
-        line-height: 1.65;
-        color: var(--ink-700, #2E3F54);
-        text-align: left;
+        font-size: 0.875rem;
+        line-height: 1.55;
+        color: #475569;
       }
-
       .cn-overlay .cn-desc strong {
-        color: var(--brand-900, #0B2A5B);
+        color: #0F172A;
+        font-weight: 700;
       }
 
+      /* Matched nested corner: card 20px - padding 8px => 12px, no nested border */
       .cn-overlay .cn-info-box {
-        background: var(--brand-50, #EEF6FF);
-        border: 1px solid var(--brand-200, #B4D9FF);
-        border-radius: 16px;
-        padding: 15px 16px;
+        background: #F4F7FA;
+        border-radius: 12px;
+        padding: 14px 16px;
         display: flex;
         flex-direction: column;
         gap: 10px;
-      }
-
-      .cn-overlay .cn-info-box.is-expired {
-        background: #F4F7FB;
-        border-color: #D6E2F0;
       }
 
       .cn-overlay .cn-info-row {
@@ -223,30 +181,35 @@
       }
 
       .cn-overlay .cn-info-label {
-        color: var(--ink-600, #516278);
-        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        color: #64748B;
+        font-weight: 500;
+        flex-shrink: 0;
+      }
+      .cn-overlay .cn-info-label svg {
+        color: #64748B;
         flex-shrink: 0;
       }
 
       .cn-overlay .cn-info-value {
-        color: var(--brand-900, #0B2A5B);
+        color: #0F172A;
         font-weight: 700;
         text-align: right;
         font-variant-numeric: tabular-nums;
       }
-
       .cn-overlay .cn-info-value.is-accent {
-        color: var(--brand-600, #0068D6);
+        color: #0A84FE;
       }
-
       .cn-overlay .cn-info-value.is-expired-text {
-        color: #B91C1C;
+        color: #DC2626;
       }
 
       .cn-overlay .cn-account-box {
         margin-top: 2px;
         padding-top: 12px;
-        border-top: 1px dashed var(--brand-200, #B4D9FF);
+        border-top: 1px solid rgba(15, 23, 42, 0.08);
         display: flex;
         align-items: center;
         justify-content: space-between;
@@ -256,22 +219,21 @@
       .cn-overlay .cn-account-meta {
         display: flex;
         flex-direction: column;
-        gap: 3px;
+        gap: 2px;
         flex: 1;
         min-width: 0;
       }
 
       .cn-overlay .cn-account-bank {
-        font-size: 0.76rem;
-        color: var(--ink-600, #516278);
-        font-weight: 600;
-        white-space: nowrap;
+        font-size: 0.75rem;
+        color: #64748B;
+        font-weight: 500;
       }
 
       .cn-overlay .cn-account-num {
-        font-size: 1rem;
+        font-size: 0.98rem;
         font-weight: 700;
-        color: var(--brand-900, #0B2A5B);
+        color: #0F172A;
         letter-spacing: 0.02em;
         font-variant-numeric: tabular-nums;
         white-space: nowrap;
@@ -279,41 +241,39 @@
 
       .cn-overlay .cn-copy-btn {
         flex-shrink: 0;
-        width: auto;
-        padding: 8px 13px;
-        border-radius: 10px;
-        border: 1.5px solid var(--brand-300, #80BEFF);
+        padding: 7px 12px;
+        border-radius: 8px;
+        border: 1px solid rgba(15, 23, 42, 0.14);
         background: #FFFFFF;
-        color: var(--brand-600, #0068D6);
+        color: #0F172A;
         font-size: 0.78rem;
-        font-weight: 700;
+        font-weight: 600;
         white-space: nowrap;
         cursor: pointer;
-        transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+        transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
       }
-
       .cn-overlay .cn-copy-btn:hover {
-        background: var(--brand-500, #0A84FE);
-        border-color: var(--brand-500, #0A84FE);
-        color: #FFFFFF;
+        background: #F8FAFC;
+        border-color: rgba(15, 23, 42, 0.24);
       }
-
       .cn-overlay .cn-copy-btn.copied {
-        background: #0E9F6E;
-        border-color: #0E9F6E;
+        background: #0F172A;
+        border-color: #0F172A;
         color: #FFFFFF;
       }
 
       .cn-overlay .cn-notes {
-        margin: 0;
-        padding: 0;
         list-style: none;
         display: flex;
         flex-direction: column;
-        gap: 5px;
+        gap: 4px;
         font-size: 0.78rem;
-        line-height: 1.55;
-        color: var(--ink-500, #64748B);
+        line-height: 1.5;
+        color: #64748B;
+      }
+      .cn-overlay .cn-notes strong {
+        color: #334155;
+        font-weight: 600;
       }
 
       .cn-overlay .cn-footer {
@@ -321,58 +281,45 @@
         align-items: center;
         justify-content: space-between;
         gap: 12px;
-        padding: 12px 20px 16px;
-        border-top: 1px solid var(--c-border-subtle, #EAF1FA);
-        background: #FAFDFE;
+        padding: 12px 20px 18px;
+        border-top: 1px solid rgba(15, 23, 42, 0.07);
+        background: #FFFFFF;
       }
 
       .cn-overlay .cn-dismiss-today {
-        width: auto;
-        border: none;
-        background: transparent;
-        color: var(--ink-500, #64748B);
+        color: #64748B;
         font-size: 0.82rem;
-        font-weight: 600;
+        font-weight: 500;
         padding: 8px 4px;
         white-space: nowrap;
         cursor: pointer;
-        transition: color 150ms ease;
+        transition: color 140ms ease;
       }
-
-      .cn-overlay .cn-dismiss-today:hover {
-        color: var(--brand-900, #0B2A5B);
-      }
+      .cn-overlay .cn-dismiss-today:hover { color: #0F172A; }
 
       .cn-overlay .cn-confirm-btn {
-        width: auto;
-        min-width: 92px;
-        padding: 10px 22px;
-        border: none;
-        border-radius: 12px;
-        background: linear-gradient(135deg, #2B9BFF 0%, #0A84FE 100%);
+        min-width: 88px;
+        padding: 10px 20px;
+        border-radius: 10px;
+        background: #0A84FE;
         color: #FFFFFF;
-        font-size: 0.88rem;
-        font-weight: 700;
+        font-size: 0.875rem;
+        font-weight: 600;
         white-space: nowrap;
         cursor: pointer;
-        box-shadow: 0 6px 14px rgba(10, 132, 254, 0.24);
-        transition: transform 150ms ease, box-shadow 150ms ease;
+        transition: background-color 140ms ease;
       }
-
-      .cn-overlay .cn-confirm-btn:hover {
-        transform: translateY(-1px);
-        box-shadow: 0 8px 18px rgba(10, 132, 254, 0.32);
-      }
+      .cn-overlay .cn-confirm-btn:hover { background: #006FE0; }
 
       .cn-overlay .cn-confirm-btn.is-expired {
-        background: var(--brand-900, #0B2A5B);
-        box-shadow: 0 6px 14px rgba(11, 42, 91, 0.22);
+        background: #0F172A;
+      }
+      .cn-overlay .cn-confirm-btn.is-expired:hover {
+        background: #1E293B;
       }
 
       @media (prefers-reduced-motion: reduce) {
-        .cn-overlay, .cn-card, .cn-close, .cn-confirm-btn {
-          transition: none !important;
-        }
+        .cn-overlay { transition: none !important; }
       }
     `;
     document.head.appendChild(style);
@@ -381,12 +328,12 @@
   function copyToClipboard(text, btn) {
     const done = () => {
       const prev = btn.textContent;
-      btn.textContent = '복사됨 ✓';
+      btn.textContent = '복사됨';
       btn.classList.add('copied');
       setTimeout(() => {
         btn.textContent = prev;
         btn.classList.remove('copied');
-      }, 1800);
+      }, 1600);
     };
 
     if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -411,6 +358,10 @@
   }
 
   function renderModal(user, { sessionKey, todayDismissKey }) {
+    if (window.ContenidoModalGuard && !window.ContenidoModalGuard.acquire('cohort-notice')) {
+      return;
+    }
+
     injectStyles();
 
     const existing = document.getElementById('cohort-notice-overlay');
@@ -428,44 +379,43 @@
     overlay.setAttribute('aria-modal', 'true');
     overlay.setAttribute('aria-labelledby', 'cn-modal-title');
 
-    const closeSvg = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>';
+    const closeSvg = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>';
+    const calSvg = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>';
+    const cardSvg = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>';
+    const clockSvg = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>';
+    const userSvg = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>';
 
     if (isEligible) {
       const extraNote = user.cohortStatusCode === 'final_term'
-        ? '<li>• 2기 부원은 이번 3기(2027년 1월 ~ 6월)까지 활동이 가능합니다.</li>'
+        ? '<li>2기 부원은 3기(2027년 6월)까지 활동합니다.</li>'
         : '';
 
       overlay.innerHTML = `
         <div class="cn-card">
           <div class="cn-header">
-            <div class="cn-badge-row">
-              <span class="cn-badge">2027 ${NOTICE_CONFIG.cohortLabel} 활동 안내</span>
-              <span class="cn-badge">${generation} · 활동 가능</span>
-            </div>
-            <h2 class="cn-title" id="cn-modal-title">${displayName}님, 다음 기수(${NOTICE_CONFIG.cohortLabel}) 활동이 가능합니다!</h2>
+            <h2 class="cn-title" id="cn-modal-title">2027 ${NOTICE_CONFIG.cohortLabel} 활동 및 회비 안내</h2>
             <button type="button" class="cn-close" id="cn-close-btn" aria-label="닫기">${closeSvg}</button>
           </div>
           <div class="cn-body">
             <p class="cn-desc">
-              안녕하세요, 콘테니도입니다.<br>
-              <strong>${displayName}</strong>님은 이번 <strong>${NOTICE_CONFIG.cohortLabel} 활동 가능 대상자</strong>입니다. 아래 활동 기간과 회비 입금 안내를 확인해 주세요.
+              <strong>${displayName}</strong>님(${generation})은 ${NOTICE_CONFIG.cohortLabel} 활동 대상입니다. 기간 내 회비를 입금해 주세요.
             </p>
             <div class="cn-info-box">
               <div class="cn-info-row">
-                <span class="cn-info-label">활동 기간</span>
+                <span class="cn-info-label">${calSvg}<span>활동 기간</span></span>
                 <span class="cn-info-value">${NOTICE_CONFIG.activityPeriod}</span>
               </div>
               <div class="cn-info-row">
-                <span class="cn-info-label">회비</span>
+                <span class="cn-info-label">${cardSvg}<span>회비</span></span>
                 <span class="cn-info-value is-accent">${NOTICE_CONFIG.feeText}</span>
               </div>
               <div class="cn-info-row">
-                <span class="cn-info-label">입금 기간</span>
+                <span class="cn-info-label">${clockSvg}<span>입금 기간</span></span>
                 <span class="cn-info-value">${NOTICE_CONFIG.depositPeriod}</span>
               </div>
               <div class="cn-account-box">
                 <div class="cn-account-meta">
-                  <span class="cn-account-bank">입금 계좌 (${NOTICE_CONFIG.bankName})</span>
+                  <span class="cn-account-bank">${NOTICE_CONFIG.bankName}</span>
                   <span class="cn-account-num">${NOTICE_CONFIG.accountNumber}</span>
                 </div>
                 <button type="button" class="cn-copy-btn" id="cn-copy-account">계좌 복사</button>
@@ -473,50 +423,45 @@
             </div>
             <ul class="cn-notes">
               ${extraNote}
-              <li>• 본인 확인을 위해 반드시 <strong>본인 실명</strong>으로 입금해 주세요.</li>
-              <li>• 입금 기간(${NOTICE_CONFIG.depositPeriod}) 내 미입금 시 활동이 제한될 수 있습니다.</li>
+              <li>본인 확인을 위해 <strong>본인 실명</strong>으로 입금해 주세요.</li>
+              <li>입금 기간 내 미입금 시 활동이 제한됩니다.</li>
             </ul>
           </div>
           <div class="cn-footer">
             <button type="button" class="cn-dismiss-today" id="cn-dismiss-today">오늘 하루 보지 않기</button>
-            <button type="button" class="cn-confirm-btn" id="cn-confirm-btn">확인</button>
+            <button type="button" class="cn-confirm-btn" id="cn-confirm-btn">닫기</button>
           </div>
         </div>
       `;
     } else {
       overlay.innerHTML = `
         <div class="cn-card">
-          <div class="cn-header is-expired">
-            <div class="cn-badge-row">
-              <span class="cn-badge">2027 ${NOTICE_CONFIG.cohortLabel} 활동 안내</span>
-              <span class="cn-badge">${generation} · 활동 만료</span>
-            </div>
-            <h2 class="cn-title" id="cn-modal-title">${displayName}님, 활동 기간이 만료되었습니다</h2>
+          <div class="cn-header">
+            <h2 class="cn-title" id="cn-modal-title">활동 기간 만료 안내</h2>
+            <span class="cn-status-exc">만료</span>
             <button type="button" class="cn-close" id="cn-close-btn" aria-label="닫기">${closeSvg}</button>
           </div>
           <div class="cn-body">
             <p class="cn-desc">
-              그동안 콘테니도와 함께해 주셔서 진심으로 감사합니다.<br>
-              2027년 기수제 운영 기준에 따라 <strong>${displayName}</strong>님(${generation})은 활동 가능 기간이 종료되어 <strong>이번 ${NOTICE_CONFIG.cohortLabel}(${NOTICE_CONFIG.activityPeriod}) 일반 활동 참여가 어렵습니다.</strong>
+              <strong>${displayName}</strong>님(${generation})은 활동 기간이 종료되어 ${NOTICE_CONFIG.cohortLabel} 일반 활동 참여가 어렵습니다.
             </p>
-            <div class="cn-info-box is-expired">
+            <div class="cn-info-box">
               <div class="cn-info-row">
-                <span class="cn-info-label">현재 기수</span>
+                <span class="cn-info-label">${userSvg}<span>현재 기수</span></span>
                 <span class="cn-info-value">${generation}</span>
               </div>
               <div class="cn-info-row">
-                <span class="cn-info-label">활동 상태</span>
+                <span class="cn-info-label">${clockSvg}<span>활동 상태</span></span>
                 <span class="cn-info-value is-expired-text">${statusLabel}</span>
               </div>
             </div>
             <ul class="cn-notes">
-              <li>• 그동안 함께 만들어 주신 소중한 시간에 깊이 감사드립니다.</li>
-              <li>• 기수 정보 오류 또는 문의 사항이 있으시면 운영진에게 연락해 주세요.</li>
+              <li>기수 정보 오류나 문의는 운영진에게 연락해 주세요.</li>
             </ul>
           </div>
           <div class="cn-footer">
             <button type="button" class="cn-dismiss-today" id="cn-dismiss-today">오늘 하루 보지 않기</button>
-            <button type="button" class="cn-confirm-btn is-expired" id="cn-confirm-btn">확인</button>
+            <button type="button" class="cn-confirm-btn is-expired" id="cn-confirm-btn">닫기</button>
           </div>
         </div>
       `;
@@ -532,7 +477,10 @@
       try { sessionStorage.setItem(sessionKey, '1'); } catch (_) {}
       overlay.classList.remove('show');
       document.removeEventListener('keydown', onKeyDown);
-      setTimeout(() => overlay.remove(), 220);
+      if (window.ContenidoModalGuard) {
+        window.ContenidoModalGuard.release('cohort-notice');
+      }
+      setTimeout(() => overlay.remove(), 170);
     };
 
     const onKeyDown = (e) => {
@@ -598,7 +546,6 @@
       if (!user || !user.id) return;
       if (!user.is2027Reform) return;
 
-      // 운영진/관리자/서포터즈(예외 대상)는 활동 만료·회비 안내 모달 제외
       if (user.cohortIsExempt && !force) return;
 
       const uid = String(user.id);

@@ -44,41 +44,40 @@
 }
 
 .staff-dashboard .progress-summary-card {
-  background: linear-gradient(135deg, var(--brand-800, #0B4087) 0%, var(--brand-600, #056DE0) 100%);
-  color: #FFFFFF;
-  border-radius: 18px;
-  padding: 18px 22px;
-  min-width: 270px;
-  box-shadow: var(--sh-brand);
+  background: var(--c-surface-2);
+  color: var(--c-text);
+  border-radius: var(--r-md, 10px);
+  padding: 16px 20px;
+  min-width: 260px;
 }
 
 .staff-dashboard .progress-info {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 
-.staff-dashboard .progress-label { font-size: 0.82rem; color: rgba(255, 255, 255, 0.8); font-weight: 600; }
-.staff-dashboard .progress-percent { font-size: 1.7rem; font-weight: 700; color: #FFFFFF; font-variant-numeric: tabular-nums; }
+.staff-dashboard .progress-label { font-size: 0.8rem; color: var(--c-text-muted); font-weight: 600; }
+.staff-dashboard .progress-percent { font-size: 1.5rem; font-weight: 700; color: var(--c-brand); font-variant-numeric: tabular-nums; }
 
 .staff-dashboard .progress-bar-bg {
-  height: 9px;
-  background: rgba(255, 255, 255, 0.2);
+  height: 8px;
+  background: rgba(15, 23, 42, 0.08);
   border-radius: var(--r-pill);
   overflow: hidden;
-  margin-bottom: 8px;
+  margin-bottom: 6px;
 }
 
 .staff-dashboard .progress-bar-fill {
   height: 100%;
-  background: linear-gradient(90deg, var(--brand-200) 0%, #FFFFFF 100%);
+  background: var(--c-brand);
   border-radius: var(--r-pill);
-  transition: width 280ms var(--ease);
+  transition: width 220ms ease;
 }
 
-.staff-dashboard .progress-details { font-size: 0.78rem; color: rgba(255, 255, 255, 0.85); text-align: right; font-variant-numeric: tabular-nums; }
-.staff-dashboard .progress-details b { color: #FFFFFF; }
+.staff-dashboard .progress-details { font-size: 0.78rem; color: var(--c-text-muted); text-align: right; font-variant-numeric: tabular-nums; }
+.staff-dashboard .progress-details b { color: var(--c-text); }
 
 /* ── Stage Nav Pills ── */
 .staff-dashboard .stage-nav-pills {
@@ -207,18 +206,16 @@
 
 .staff-dashboard .starter-staff-footer { margin-top: 16px; display: flex; justify-content: flex-end; }
 .staff-dashboard .btn-save-starter {
-  background: linear-gradient(135deg, var(--brand-500) 0%, var(--brand-600) 100%);
+  background: var(--c-brand, #0A84FE);
   color: #FFFFFF;
   border: none;
-  padding: 12px 24px;
-  border-radius: 12px;
-  font-weight: 700;
-  font-size: 0.9rem;
+  padding: 10px 20px;
+  border-radius: var(--r-sm, 8px);
+  font-weight: 600;
+  font-size: 0.88rem;
   cursor: pointer;
-  box-shadow: var(--sh-brand);
-  transition: translate 150ms ease;
 }
-.staff-dashboard .btn-save-starter:hover { translate: 0 -1px; }
+.staff-dashboard .btn-save-starter:hover { background: var(--c-brand-hover, #006FE0); }
 
 /* ── Stage Cards & Checklist Grid ── */
 .staff-dashboard .stage-card {
@@ -263,29 +260,25 @@
 
 .staff-dashboard .guide-subcard {
   background: var(--c-surface-2);
-  border-radius: 16px;
-  padding: 18px;
-  border: 1px solid var(--c-border);
+  border-radius: var(--r-md, 10px);
+  padding: 16px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 12px;
 }
 
-.staff-dashboard .subcard-title { margin: 0; font-size: 1rem; font-weight: 700; color: var(--c-text); }
+.staff-dashboard .subcard-title { margin: 0; font-size: 0.95rem; font-weight: 700; color: var(--c-text); }
 .staff-dashboard .box-label {
   margin: 0 0 8px;
-  font-size: 0.75rem;
+  font-size: 0.74rem;
   font-weight: 700;
-  text-transform: uppercase;
-  color: var(--brand-700);
-  letter-spacing: 0.05em;
+  color: var(--c-text-muted);
 }
 
 .staff-dashboard .checklist-box {
   background: var(--c-surface);
-  border-radius: 12px;
-  padding: 14px;
-  border: 1px solid var(--c-border);
+  border-radius: var(--r-sm, 8px);
+  padding: 13px;
 }
 
 .staff-dashboard .chk-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 9px; }

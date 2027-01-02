@@ -3,163 +3,161 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>추가 정보 입력 · Contenido</title>
+  <title>추가 정보 입력 - Contenido</title>
   <link rel="icon" href="/images/Contenido_Logo.ico" type="image/x-icon">
-  <link rel="stylesheet" href="/css/design-system.css?v=20261119">
-  <script src="/js/utils/nav-injector.js?v=20261119" defer></script>
+  <link rel="stylesheet" href="/css/design-system.css?v=20270102_3">
+  <script src="/js/utils/nav-injector.js?v=20270102_3" defer></script>
   <style>
     body {
-      background:
-        radial-gradient(640px 380px at 8% 0%, var(--brand-100) 0%, transparent 65%),
-        var(--c-bg);
-      color: var(--c-text);
+      background: var(--c-bg, #F6F8FB);
+      color: var(--c-text, #0F172A);
       font-size: 16px;
       min-height: 100dvh;
     }
-    input, select, textarea, button { font-family: inherit; font-size: 16px; }
+    input, select, textarea, button { font-family: inherit; font-size: 15px; }
     button { cursor: pointer; }
 
     .container {
-      max-width: 600px;
+      max-width: 560px;
       margin: 0 auto;
-      padding: calc(var(--nav-top-h, 64px) + 26px) 20px calc(var(--nav-bottom-h, 66px) + 40px);
+      padding: calc(var(--nav-top-h, 60px) + 24px) 16px calc(var(--nav-bottom-h, 64px) + 36px);
       background: transparent;
       box-shadow: none;
     }
 
-    .form-hero { text-align: center; margin-bottom: 22px; }
-    .form-hero .emoji {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 58px;
-      height: 58px;
-      background: linear-gradient(135deg, var(--brand-400) 0%, var(--brand-600) 100%);
-      color: #FFFFFF;
-      border-radius: 18px;
-      font-size: 1.45rem;
-      margin-bottom: 12px;
-      box-shadow: var(--sh-brand);
-    }
-    .form-hero h1 { margin: 0 0 6px; font-size: 1.5rem; color: var(--c-text); letter-spacing: -0.02em; }
-    .form-hero p { margin: 0; color: var(--c-text-muted); font-size: 0.88rem; }
-
-    .progress { display: flex; justify-content: center; gap: 6px; margin-top: 14px; }
-    .progress span { width: 8px; height: 8px; border-radius: 50%; background: var(--brand-200); }
-    .progress span.is-active { background: var(--c-brand); width: 28px; border-radius: var(--r-pill); }
-
     .form-card {
-      background: var(--c-surface);
-      border: 1px solid var(--c-border);
-      border-radius: var(--r-xl);
+      background: var(--c-surface, #FFFFFF);
+      border: 1px solid var(--c-border, rgba(15, 23, 42, 0.09));
+      border-radius: var(--r-lg, 16px);
       padding: 28px 24px;
-      box-shadow: var(--sh-md);
     }
 
-    .form-section { margin-bottom: 18px; }
+    .form-hero {
+      margin-bottom: 22px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--c-border-subtle);
+    }
+    .form-hero h1 {
+      margin: 0 0 4px;
+      font-size: var(--fs-xl, 1.4rem);
+      font-weight: 700;
+      color: var(--c-text);
+      letter-spacing: -0.025em;
+    }
+    .form-hero p {
+      margin: 0;
+      color: var(--c-text-muted);
+      font-size: 0.85rem;
+    }
+
+    .form-section { margin-bottom: 16px; }
     .form-section:last-of-type { margin-bottom: 0; }
 
     .field-label {
       display: flex;
       align-items: center;
-      gap: 5px;
-      font-size: 0.84rem;
+      gap: 4px;
+      font-size: 0.82rem;
       color: var(--c-text-soft);
-      font-weight: 700;
-      margin-bottom: 7px;
+      font-weight: 600;
+      margin-bottom: 6px;
     }
-    .field-label .req { color: var(--c-danger); font-weight: 700; }
+    .field-label .req { color: var(--c-danger); }
 
     .input, .select {
       width: 100%;
-      padding: 13px 14px;
-      border: 1.5px solid var(--c-border);
-      border-radius: var(--r-md);
-      background: var(--c-surface-2);
+      padding: 11px 13px;
+      border: 1px solid rgba(15, 23, 42, 0.14);
+      border-radius: var(--r-md, 10px);
+      background: var(--c-surface);
       color: var(--c-text);
       outline: none;
-      transition: border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
+      transition: border-color 140ms ease, box-shadow 140ms ease;
       appearance: none;
       -webkit-appearance: none;
     }
     .input:focus, .select:focus {
       border-color: var(--c-brand);
-      background: var(--c-surface);
-      box-shadow: 0 0 0 3.5px var(--c-focus-ring);
+      box-shadow: 0 0 0 3px var(--c-focus-ring);
     }
     .input::placeholder { color: var(--c-text-faint); }
 
     .select {
-      background-image: url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%230A84FE' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='1 1.5 6 6.5 11 1.5'/%3E%3C/svg%3E");
-      background-position: right 14px center;
+      background-image: url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%2364748B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='1 1.5 6 6.5 11 1.5'/%3E%3C/svg%3E");
+      background-position: right 12px center;
       background-repeat: no-repeat;
-      padding-right: 36px;
+      padding-right: 34px;
     }
-
-    .hint { font-size: 0.78rem; color: var(--c-text-faint); margin-top: 5px; }
 
     .chip-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
     .gender-chip {
-      padding: 13px 8px;
-      border: 1.5px solid var(--c-border);
-      border-radius: var(--r-md);
-      background: var(--c-surface-2);
+      padding: 11px 8px;
+      border: 1px solid rgba(15, 23, 42, 0.14);
+      border-radius: var(--r-md, 10px);
+      background: var(--c-surface);
       color: var(--c-text-soft);
-      font-weight: 700;
-      font-size: 0.94rem;
-      transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
       text-align: center;
     }
-    .gender-chip:hover { border-color: var(--brand-300); background: var(--brand-50); color: var(--brand-700); }
-    .gender-chip.is-active { background: var(--c-brand); border-color: var(--c-brand); color: #FFFFFF; box-shadow: var(--sh-brand); }
+    .gender-chip:hover { border-color: rgba(15, 23, 42, 0.28); color: var(--c-text); }
+    .gender-chip.is-active {
+      background: var(--c-brand);
+      border-color: var(--c-brand);
+      color: #FFFFFF;
+    }
 
-    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 
-    .btn-row { display: flex; gap: 8px; margin-top: 14px; }
+    .btn-row { display: flex; gap: 8px; margin-top: 20px; }
     .submit-btn {
       flex: 1;
-      padding: 15px;
+      padding: 12px 16px;
       border: none;
-      border-radius: var(--r-md);
-      background: linear-gradient(135deg, var(--brand-500) 0%, var(--brand-600) 100%);
+      border-radius: var(--r-md, 10px);
+      background: var(--c-brand, #0A84FE);
       color: #FFFFFF;
-      font-size: 0.98rem;
-      font-weight: 700;
-      box-shadow: var(--sh-brand);
-      transition: translate 160ms ease, box-shadow 160ms ease;
+      font-size: 0.94rem;
+      font-weight: 600;
+      transition: background-color 140ms ease;
     }
-    .submit-btn:hover:not(:disabled) { translate: 0 -1px; box-shadow: 0 12px 24px rgba(10, 132, 254, 0.36); }
-    .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .submit-btn:hover:not(:disabled) { background: var(--c-brand-hover, #006FE0); }
+    .submit-btn:disabled { opacity: 0.55; cursor: not-allowed; }
 
     .cancel-btn {
       flex: 1;
-      padding: 15px;
-      border: 1.5px solid var(--c-border);
-      border-radius: var(--r-md);
+      padding: 12px 16px;
+      border: 1px solid rgba(15, 23, 42, 0.14);
+      border-radius: var(--r-md, 10px);
       background: var(--c-surface);
       color: var(--c-text-soft);
-      font-size: 0.98rem;
-      font-weight: 700;
-      transition: background-color 150ms ease, border-color 150ms ease;
+      font-size: 0.94rem;
+      font-weight: 600;
+      transition: background-color 140ms ease, border-color 140ms ease;
     }
-    .cancel-btn:hover { background: var(--brand-50); border-color: var(--brand-200); color: var(--brand-700); }
+    .cancel-btn:hover { background: var(--c-surface-2); border-color: rgba(15, 23, 42, 0.24); }
 
-    .form-note { margin-top: 16px; font-size: 0.78rem; color: var(--c-text-faint); text-align: center; }
+    .form-note {
+      margin-top: 14px;
+      font-size: 0.78rem;
+      color: var(--c-text-muted);
+      text-align: center;
+    }
 
     .toast {
       position: fixed;
-      bottom: calc(var(--nav-bottom-h, 66px) + 18px);
+      bottom: calc(var(--nav-bottom-h, 64px) + 16px);
       left: 50%;
-      translate: -50% 18px;
-      background: var(--brand-950);
+      translate: -50% 10px;
+      background: #0F172A;
       color: #FFFFFF;
-      padding: 12px 20px;
-      border-radius: var(--r-pill);
-      font-size: 0.88rem;
-      box-shadow: var(--sh-lg);
+      padding: 11px 18px;
+      border-radius: var(--r-md, 10px);
+      font-size: 0.86rem;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 200ms ease, translate 200ms var(--ease-spring);
+      transition: opacity 160ms ease, translate 160ms ease;
       z-index: 1100;
       max-width: 90vw;
     }
@@ -167,90 +165,67 @@
     .toast.success { background: var(--c-ok); }
     .toast.error   { background: var(--c-danger); }
 
-    @media (max-width: 480px) {
-      .container { padding: calc(var(--nav-top-h, 60px) + 18px) 14px calc(var(--nav-bottom-h, 62px) + 32px); }
-      .form-card { padding: 22px 16px; }
-      .form-hero h1 { font-size: 1.35rem; }
-      .row-2 { grid-template-columns: 1fr; gap: 0; }
-      .row-2 > .form-section { margin-bottom: 18px; }
-    }
-
     .modal-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(8, 28, 59, 0.56);
-      backdrop-filter: blur(8px);
+      background: rgba(15, 23, 42, 0.44);
       display: flex;
       align-items: center;
       justify-content: center;
       z-index: 1200;
       opacity: 0;
       overscroll-behavior: contain;
-      transition: opacity 220ms ease;
+      transition: opacity 160ms ease;
+      padding: 16px;
     }
     .modal-overlay.is-open { opacity: 1; }
     .modal-card {
       background: var(--c-surface);
       border: 1px solid var(--c-border);
-      border-radius: var(--r-xl);
-      padding: 32px 26px;
-      width: min(92vw, 430px);
-      text-align: center;
-      box-shadow: var(--sh-lg);
-      translate: 0 18px;
-      transition: translate 240ms var(--ease-spring);
+      border-radius: var(--r-xl, 20px);
+      padding: 24px 22px;
+      width: min(92vw, 400px);
+      text-align: left;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.16);
     }
-    .modal-overlay.is-open .modal-card { translate: 0 0; }
-    .modal-icon {
-      width: 52px;
-      height: 52px;
-      margin: 0 auto 14px;
-      border-radius: 16px;
-      background: var(--c-kakao-bg);
-      color: var(--c-kakao-ink);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.4rem;
-    }
-    .modal-card h2 { margin: 0 0 10px; font-size: 1.32rem; color: var(--c-text); font-weight: 700; }
-    .modal-card p { margin: 0 0 22px; font-size: 0.88rem; color: var(--c-text-muted); line-height: 1.6; word-break: keep-all; }
-    .modal-buttons { display: flex; flex-direction: column; gap: 10px; }
+    .modal-card h2 { margin: 0 0 8px; font-size: 1.15rem; color: var(--c-text); font-weight: 700; }
+    .modal-card p { margin: 0 0 18px; font-size: 0.86rem; color: var(--c-text-muted); line-height: 1.55; word-break: keep-all; }
+    .modal-buttons { display: flex; flex-direction: column; gap: 8px; }
     .kakao-btn {
       display: flex; align-items: center; justify-content: center; gap: 8px;
       background: var(--c-kakao-bg); color: var(--c-kakao-ink);
-      border: none; padding: 14px; border-radius: var(--r-md);
-      font-weight: 700; font-size: 0.94rem;
-      transition: background-color 150ms ease;
+      border: none; padding: 12px; border-radius: var(--r-md, 10px);
+      font-weight: 700; font-size: 0.9rem;
     }
     .kakao-btn:hover { background: var(--c-kakao-hover); }
-    .kakao-logo { width: 18px; height: 18px; }
+    .kakao-logo { width: 17px; height: 17px; }
     .later-btn {
-      background: var(--c-surface-2); color: var(--c-text-soft);
-      border: 1px solid var(--c-border); padding: 13px; border-radius: var(--r-md);
-      font-weight: 600; font-size: 0.92rem;
+      background: var(--c-surface); color: var(--c-text-soft);
+      border: 1px solid rgba(15, 23, 42, 0.14); padding: 11px; border-radius: var(--r-md, 10px);
+      font-weight: 600; font-size: 0.88rem;
     }
-    .later-btn:hover { background: var(--brand-50); color: var(--brand-700); border-color: var(--brand-200); }
+    .later-btn:hover { background: var(--c-surface-2); }
+
+    @media (max-width: 480px) {
+      .container { padding: calc(var(--nav-top-h, 60px) + 14px) 12px calc(var(--nav-bottom-h, 64px) + 28px); }
+      .form-card { padding: 22px 16px; }
+      .row-2 { grid-template-columns: 1fr; gap: 0; }
+      .row-2 > .form-section { margin-bottom: 16px; }
+      .input, .select { font-size: 16px; }
+    }
   </style>
 </head>
 <body>
-  <div class="container">
-    <!-- 헤로 -->
-    <div class="form-hero">
-      <div class="emoji">👋</div>
-      <h1>반가워요!</h1>
-      <p>Contenido 활동을 위해 몇 가지만 더 알려주세요</p>
-      <div class="progress">
-        <span></span>
-        <span class="is-active"></span>
-      </div>
-    </div>
-
-    <!-- 카드 -->
+  <main class="container">
     <form id="additional-info-form" class="form-card" autocomplete="on">
+      <div class="form-hero">
+        <h1>추가 정보 입력</h1>
+        <p>활동 매칭과 모임 운영에 필요한 기본 정보입니다.</p>
+      </div>
+
       <div class="form-section">
         <label class="field-label" for="name">이름 <span class="req">*</span></label>
-        <input class="input" type="text" id="name" name="name" placeholder="실명을 입력해주세요" required>
+        <input class="input" type="text" id="name" name="name" placeholder="실명 입력" required>
       </div>
 
       <div class="form-section">
@@ -283,7 +258,7 @@
       <div class="form-section">
         <label class="field-label" for="preferredActivity">활동 희망 지역 <span class="req">*</span></label>
         <select class="select" id="preferredActivity" name="preferredActivity" required>
-          <option value="">활동희망지역 선택</option>
+          <option value="">지역 선택</option>
           <option value="강남구">강남구</option>
           <option value="강동구">강동구</option>
           <option value="강북구">강북구</option>
@@ -310,47 +285,37 @@
           <option value="중구">중구</option>
           <option value="중랑구">중랑구</option>
         </select>
-        <p class="hint">자주 활동할 수 있는 지역을 선택해주세요</p>
       </div>
 
       <div class="btn-row" id="btn-row">
-        <button type="button" class="cancel-btn" id="cancel-btn" style="display:none;">
-          취소
-        </button>
-        <button type="submit" class="submit-btn" id="submit-btn">
-          시작하기 →
-        </button>
+        <button type="button" class="cancel-btn" id="cancel-btn" style="display:none;">취소</button>
+        <button type="submit" class="submit-btn" id="submit-btn">정보 저장</button>
       </div>
-
-      <p class="form-note">입력하신 정보는 활동 매칭과 안전한 모임 운영에만 사용돼요</p>
     </form>
-  </div>
+  </main>
 
   <div id="toast" class="toast"></div>
 
   <!-- 카카오 연동 유도 모달 -->
   <div id="kakao-link-modal" class="modal-overlay" style="display: none;">
     <div class="modal-card">
-      <div class="modal-icon">💛</div>
       <h2>카카오 계정 연동</h2>
-      <p>카카오 계정을 연동하면 다음 로그인부터 비밀번호 입력 없이 1초 만에 편리하게 로그인할 수 있고, 모임 안내 알림톡을 받아보실 수 있어요!</p>
+      <p>카카오 계정을 연동하면 비밀번호 입력 없이 로그인하고 모임 안내 알림을 받을 수 있습니다.</p>
       <div class="modal-buttons">
         <button type="button" class="kakao-btn" onclick="window.location.href='/auth/link-kakao'">
-          <img src="/images/kakao-icon.png" alt="" class="kakao-logo"> 카카오 계정 연동하기
+          <img src="/images/kakao-icon.png" alt="" class="kakao-logo"> 카카오 계정 연동
         </button>
         <button type="button" class="later-btn" onclick="window.location.href='/events.html'">
-          다음에 하기 (홈으로)
+          나중에 연동
         </button>
       </div>
     </div>
   </div>
 
   <script>
-    /* ───────── edit mode 감지 ───────── */
     const isEditMode = new URLSearchParams(window.location.search).get('edit') === '1';
-    const submitDefaultText = isEditMode ? '확인' : '시작하기 →';
+    const submitDefaultText = isEditMode ? '저장' : '정보 저장';
 
-    /* ───────── gender chips ───────── */
     document.getElementById('gender-chips').addEventListener('click', (e) => {
       const chip = e.target.closest('.gender-chip');
       if (!chip) return;
@@ -359,7 +324,6 @@
       document.getElementById('gender').value = chip.dataset.value;
     });
 
-    /* ───────── toast ───────── */
     let toastTimer;
     function toast(msg, type = '') {
       const el = document.getElementById('toast');
@@ -370,23 +334,16 @@
       toastTimer = setTimeout(() => { el.classList.remove('is-show'); }, 2400);
     }
 
-    /* ───────── auth check ───────── */
     async function checkUserAuth() {
       try {
         if (typeof AuthModule !== 'undefined' && AuthModule.checkAuthentication) {
-          const isAuthenticated = await AuthModule.checkAuthentication();
-          if (!isAuthenticated) {
-            console.log('인증되지 않은 사용자');
-            return;
-          }
-          console.log('사용자 인증 완료, 폼 제출 기능 활성화');
+          await AuthModule.checkAuthentication();
         }
       } catch (error) {
         console.error('인증 확인 중 오류:', error);
       }
     }
 
-    /* ───────── edit 모드 — 기존 정보 prefill ───────── */
     async function prefillForm() {
       try {
         const res = await fetch('/user/info_database', { credentials: 'include' });
@@ -397,11 +354,8 @@
         if (u.phonenumber) document.getElementById('phonenumber').value = u.phonenumber;
         if (u.university) document.getElementById('university').value = u.university;
         if (u.preferredActivity) {
-          const sel = document.getElementById('preferredActivity');
-          sel.value = u.preferredActivity;
+          document.getElementById('preferredActivity').value = u.preferredActivity;
         }
-
-        // 생년월일 — ISO → YYYY-MM-DD
         if (u.birthDate) {
           const d = new Date(u.birthDate);
           if (!isNaN(d.getTime())) {
@@ -411,8 +365,6 @@
             document.getElementById('birthDate').value = `${yyyy}-${mm}-${dd}`;
           }
         }
-
-        // 성별 — chip 활성화 (남/여만 / "other"는 무시)
         if (u.gender === 'male' || u.gender === 'female') {
           const chip = document.querySelector(`.gender-chip[data-value="${u.gender}"]`);
           if (chip) {
@@ -422,31 +374,21 @@
         }
       } catch (e) {
         console.error('prefill 실패:', e);
-        toast('기존 정보를 불러오지 못했습니다', 'error');
+        toast('기존 정보를 불러오지 못했습니다.', 'error');
       }
     }
 
-    /* ───────── edit 모드 UI 전환 ───────── */
     function applyEditModeUI() {
-      // 헤더
-      document.querySelector('.form-hero .emoji').textContent = '✏️';
-      document.querySelector('.form-hero h1').textContent = '추가정보 수정';
-      document.querySelector('.form-hero p').textContent = '필요한 항목을 수정한 뒤 확인을 눌러주세요';
-      // 진행 점 숨김
-      const prog = document.querySelector('.progress');
-      if (prog) prog.style.display = 'none';
-      // 제출 버튼 텍스트
-      document.getElementById('submit-btn').textContent = '확인';
-      // 취소 버튼 표시
+      document.querySelector('.form-hero h1').textContent = '추가 정보 수정';
+      document.querySelector('.form-hero p').textContent = '수정 후 저장을 누르면 즉시 반영됩니다.';
+      document.getElementById('submit-btn').textContent = '저장';
       document.getElementById('cancel-btn').style.display = '';
     }
 
-    /* ───────── 카카오 연동 유도 모달 노출 ───────── */
     function showKakaoLinkModal() {
       const modal = document.getElementById('kakao-link-modal');
       if (modal) {
         modal.style.display = 'flex';
-        // 강제 리플로우
         modal.offsetHeight;
         modal.classList.add('is-open');
       }
@@ -460,7 +402,6 @@
         prefillForm();
       }
 
-      // 취소 버튼 → mypage 로 복귀
       document.getElementById('cancel-btn').addEventListener('click', () => {
         window.location.href = '/mypage.html';
       });
@@ -470,7 +411,7 @@
 
         const gender = document.getElementById('gender').value;
         if (!gender) {
-          toast('성별을 선택해주세요', 'error');
+          toast('성별을 선택해 주세요.', 'error');
           return;
         }
 
@@ -497,23 +438,19 @@
           const result = await response.json();
 
           if (response.ok) {
-            toast(isEditMode ? '수정되었습니다' : (result.message || '저장되었습니다!'), 'success');
-            setTimeout(() => {
-              if (isEditMode) {
-                window.location.href = '/mypage.html';
-              } else {
-                // 신규 회원가입 추가정보 입력 완료 시, 카카오 연동 모달을 열어 연동 유도
-                showKakaoLinkModal();
-              }
-            }, 800);
+            if (isEditMode) {
+              window.location.href = '/mypage.html';
+            } else {
+              showKakaoLinkModal();
+            }
           } else {
-            toast(result.message || '저장에 실패했습니다', 'error');
+            toast(result.message || '정보를 저장하지 못했습니다.', 'error');
             submitBtn.disabled = false;
             submitBtn.textContent = submitDefaultText;
           }
         } catch (error) {
           console.error('추가 정보 제출 중 오류:', error);
-          toast('네트워크 오류가 발생했습니다', 'error');
+          toast('서버 연결에 실패했습니다.', 'error');
           submitBtn.disabled = false;
           submitBtn.textContent = submitDefaultText;
         }

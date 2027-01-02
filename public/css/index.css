@@ -1,36 +1,39 @@
 /* =========================================================================
-   index.css — Contenido 홈 페이지 (Tone-on-Tone Signature Azure)
+   index.css — Contenido 홈 페이지
    ========================================================================= */
 
 body.home-page {
   min-height: 100dvh;
-  background:
-    radial-gradient(640px 420px at 14% 6%, var(--brand-100, #DEEEFF) 0%, transparent 65%),
-    radial-gradient(560px 380px at 88% 12%, var(--brand-50, #F0F7FF) 0%, transparent 65%),
-    var(--c-bg, #F3F7FD);
-  color: var(--c-text, #0C1E38);
-  padding-top: var(--nav-top-h, 64px);
-  padding-bottom: calc(var(--nav-bottom-h, 66px) + 12px);
+  background: var(--c-bg, #F6F8FB);
+  color: var(--c-text, #0F172A);
+  padding-top: var(--nav-top-h, 60px);
+  padding-bottom: calc(var(--nav-bottom-h, 64px) + 12px);
 }
 
 a { text-decoration: none; color: inherit; }
 img { max-width: 100%; height: auto; }
 
-/* ========= 1) Hero Container ========= */
+.home-shell {
+  width: min(calc(100% - 32px), var(--page-max, 960px));
+  max-width: var(--page-max, 960px);
+  margin: 24px auto 20px;
+}
+
+/* ========= 1) Hero Anchor ========= */
 body.home-page .container {
   background-image: url('/images/Home_Background.jpg');
   background-size: 100% 100%;
   background-position: center;
   background-repeat: no-repeat;
-  box-shadow: var(--sh-lg);
-  border: 1px solid var(--c-border);
-  border-radius: var(--r-2xl, 30px);
-  width: min(calc(100% - 32px), 760px);
-  max-width: 760px;
+  border: 1px solid var(--c-border, rgba(15, 23, 42, 0.09));
+  border-radius: var(--r-xl, 20px);
+  box-shadow: var(--sh-sm);
+  width: 100%;
+  max-width: 720px;
   aspect-ratio: 3.2 / 4;
   min-height: auto;
-  margin: 24px auto 28px;
-  padding: 31% clamp(20px, 4vw, 36px) 28px;
+  margin: 0 auto;
+  padding: 39% clamp(20px, 4vw, 36px) 28px;
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
@@ -39,14 +42,14 @@ body.home-page .container {
   overflow: hidden;
 }
 
-/* ========= 2) Action Buttons (Balanced 2×2 Tone-on-Tone Grid) ========= */
+/* ========= 2) Action Buttons (1 Primary + 3 Quiet Outlined) ========= */
 .action-buttons {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
+  gap: 10px;
   margin: 20px auto 0;
   width: 100%;
-  max-width: 400px;
+  max-width: 392px;
 }
 
 .action-buttons button {
@@ -55,159 +58,114 @@ body.home-page .container {
   justify-content: center;
   gap: 8px;
   width: 100%;
-  min-height: 52px;
-  padding: 13px 16px;
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  color: var(--brand-700, #0755B3);
-  border: 1.5px solid var(--brand-200, #BBDDFD);
-  border-radius: var(--r-pill, 999px);
+  min-height: 48px;
+  padding: 12px 16px;
+  background: rgba(255, 255, 255, 0.96);
+  color: var(--c-text, #0F172A);
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  border-radius: var(--r-md, 10px);
   font-family: var(--ff-base);
-  font-size: 0.94rem;
-  font-weight: 700;
+  font-size: var(--fs-sm, 0.875rem);
+  font-weight: 600;
   letter-spacing: -0.01em;
   white-space: nowrap;
   cursor: pointer;
-  box-shadow: 0 6px 18px rgba(12, 30, 56, 0.08);
-  transition: translate var(--t-fast) var(--ease-spring),
-              background-color var(--t-base) var(--ease),
-              border-color var(--t-base) var(--ease),
-              color var(--t-base) var(--ease),
-              box-shadow var(--t-base) var(--ease);
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
 }
 
-.action-buttons button .btn-ico {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  background: var(--brand-50, #F0F7FF);
-  color: var(--c-brand, #0A84FE);
+.action-buttons button svg {
+  color: var(--c-text-muted, #64748B);
   flex-shrink: 0;
-  transition: background-color var(--t-base) var(--ease), color var(--t-base) var(--ease);
+  transition: color 140ms ease;
 }
 
 .action-buttons button:hover {
+  background: #FFFFFF;
+  border-color: rgba(15, 23, 42, 0.28);
+  color: var(--c-text, #0F172A);
+}
+.action-buttons button:hover svg {
+  color: var(--c-text, #0F172A);
+}
+
+/* Single Primary CTA — 이벤트 신청 */
+.action-buttons .btn-primary-home {
   background: var(--c-brand, #0A84FE);
   color: #FFFFFF;
   border-color: var(--c-brand, #0A84FE);
-  translate: 0 -2px;
-  box-shadow: var(--sh-brand);
 }
-
-.action-buttons button:hover .btn-ico {
-  background: rgba(255, 255, 255, 0.2);
+.action-buttons .btn-primary-home svg {
   color: #FFFFFF;
 }
-
-.action-buttons button:active {
-  translate: 0 0;
-}
-
-/* Primary CTA Highlight — 이벤트 신청 */
-.action-buttons .btn-primary-home {
-  background: linear-gradient(135deg, var(--brand-500, #0A84FE) 0%, var(--brand-600, #056DE0) 100%);
-  color: #FFFFFF;
-  border-color: transparent;
-  box-shadow: var(--sh-brand);
-}
-
-.action-buttons .btn-primary-home .btn-ico {
-  background: rgba(255, 255, 255, 0.22);
-  color: #FFFFFF;
-}
-
 .action-buttons .btn-primary-home:hover {
-  background: linear-gradient(135deg, var(--brand-600, #056DE0) 0%, var(--brand-700, #0755B3) 100%);
-  box-shadow: 0 12px 26px rgba(10, 132, 254, 0.42);
+  background: var(--c-brand-hover, #006FE0);
+  border-color: var(--c-brand-hover, #006FE0);
+  color: #FFFFFF;
 }
-
-.action-buttons .btn-archive {
-  background: rgba(240, 247, 255, 0.92);
-  border-color: var(--brand-200, #BBDDFD);
-  color: var(--brand-700, #0755B3);
+.action-buttons .btn-primary-home:hover svg {
+  color: #FFFFFF;
 }
 
 /* ========= 3) Social Links ========= */
 .social-links {
   display: flex;
   justify-content: center;
-  gap: 16px;
-  margin: 26px 0 6px;
+  gap: 12px;
+  margin: 22px 0 6px;
 }
 
 .social-links a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 52px;
-  height: 52px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.94);
-  border: 1px solid var(--c-border);
-  box-shadow: var(--sh-sm);
-  transition: translate var(--t-base) var(--ease-spring),
-              scale var(--t-base) var(--ease-spring),
-              box-shadow var(--t-base) var(--ease),
-              border-color var(--t-base) var(--ease);
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  transition: border-color 140ms ease, background-color 140ms ease;
 }
 
 .social-links a:hover {
-  translate: 0 -3px;
-  scale: 1.06;
-  border-color: var(--brand-300);
-  box-shadow: var(--sh-md);
+  background: #FFFFFF;
+  border-color: rgba(15, 23, 42, 0.28);
 }
 
 .social-links img {
-  width: 26px;
-  height: 26px;
+  width: 22px;
+  height: 22px;
   object-fit: contain;
 }
 
-/* ========= 4) Footer ========= */
+/* ========= 4) Footer (Unified 960px width) ========= */
 footer {
-  width: min(calc(100% - 32px), 980px);
-  margin: 28px auto 32px;
-  padding: 28px clamp(20px, 3.5vw, 36px) 22px;
-  background: var(--c-surface);
-  border: 1px solid var(--c-border);
-  border-radius: var(--r-xl, 24px);
-  box-shadow: var(--sh-sm);
+  width: min(calc(100% - 32px), var(--page-max, 960px));
+  max-width: var(--page-max, 960px);
+  margin: 24px auto 32px;
+  padding: 28px clamp(20px, 3.5vw, 32px) 20px;
+  background: var(--c-surface, #FFFFFF);
+  border: 1px solid var(--c-border, rgba(15, 23, 42, 0.09));
+  border-radius: var(--r-lg, 16px);
 }
 
 .footer-container {
   display: grid;
-  grid-template-columns: 1.35fr 0.85fr 1fr;
+  grid-template-columns: 1.25fr 0.9fr 1fr;
   gap: 28px;
 }
 
 .footer-section h4 {
-  font-size: 0.92rem;
+  font-size: var(--fs-sm, 0.875rem);
   font-weight: 700;
-  color: var(--brand-700, #0755B3);
+  color: var(--c-text, #0F172A);
   margin: 0 0 12px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
   letter-spacing: -0.01em;
 }
 
-.footer-section h4::before {
-  content: '';
-  width: 3.5px;
-  height: 14px;
-  background: var(--c-brand, #0A84FE);
-  border-radius: 2px;
-}
-
 .footer-section p {
-  font-size: 0.86rem;
-  color: var(--c-text-muted);
-  line-height: 1.65;
+  font-size: var(--fs-sm, 0.875rem);
+  color: var(--c-text-muted, #64748B);
+  line-height: 1.6;
   margin: 0;
 }
 
@@ -221,17 +179,15 @@ footer {
 }
 
 .footer-section ul li a {
-  color: var(--c-text-soft);
-  font-size: 0.88rem;
+  color: var(--c-text-soft, #334155);
+  font-size: var(--fs-sm, 0.875rem);
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  transition: color var(--t-fast) var(--ease), translate var(--t-fast) var(--ease);
+  transition: color 140ms ease;
 }
 
 .footer-section ul li a:hover {
-  color: var(--c-brand);
-  translate: 2px 0;
+  color: var(--c-brand, #0A84FE);
 }
 
 .footer-section .contact-list li {
@@ -240,33 +196,37 @@ footer {
   justify-content: space-between;
   gap: 12px;
   padding: 6px 10px;
-  border-radius: var(--r-sm);
-  background: var(--c-surface-2);
-  font-size: 0.84rem;
-  color: var(--c-text-soft);
+  border-radius: var(--r-sm, 8px);
+  background: var(--c-surface-2, #F4F7FA);
+  font-size: var(--fs-xs, 0.8rem);
+  color: var(--c-text-soft, #334155);
 }
 
 .footer-section .contact-list li span:first-child {
-  font-weight: 700;
-  color: var(--brand-700);
+  font-weight: 600;
+  color: var(--c-text, #0F172A);
 }
 
 .footer-bottom {
   text-align: center;
-  margin-top: 24px;
-  padding-top: 18px;
-  border-top: 1px dashed var(--c-border);
-  font-size: 0.8rem;
-  color: var(--c-text-faint);
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid var(--c-border-subtle, rgba(15, 23, 42, 0.06));
+  font-size: var(--fs-xs, 0.78rem);
+  color: var(--c-text-faint, #94A3B8);
 }
 
 /* ========= 5) Responsive ========= */
 @media (max-width: 768px) {
+  .home-shell {
+    width: 100%;
+    margin: 0 auto;
+  }
+
   body.home-page .container {
     width: 100%;
     max-width: 100%;
-    margin: 0 auto;
-    padding: 58vh 18px 28px;
+    padding: 56vh 18px 28px;
     border-radius: 0;
     border-left: none;
     border-right: none;
@@ -277,32 +237,15 @@ footer {
   }
 
   .action-buttons {
-    max-width: 360px;
-    gap: 10px;
+    max-width: 344px;
+    gap: 8px;
     margin-top: 16px;
-  }
-
-  .action-buttons button {
-    min-height: 48px;
-    padding: 11px 12px;
-    font-size: 0.88rem;
-  }
-
-  .social-links a {
-    width: 48px;
-    height: 48px;
-  }
-
-  .social-links img {
-    width: 24px;
-    height: 24px;
   }
 
   footer {
     width: calc(100% - 24px);
-    margin: 20px auto 24px;
+    margin: 18px auto 24px;
     padding: 22px 18px 18px;
-    border-radius: var(--r-lg);
   }
 
   .footer-container {

@@ -1,12 +1,9 @@
 <div class="marketing-dashboard">
   <header class="promo-header">
     <div class="header-text">
-      <span class="promo-header-badge">PROMOTION & BENEFIT OFFICE</span>
-      <h2>홍보 모달 및 혜택 이벤트 관리</h2>
-      <p>웹사이트 방문객에게 노출되는 홍보 팝업 모달과 전용 혜택 페이지를 기획하고 제어합니다.</p>
+      <h2>홍보 및 혜택 관리</h2>
     </div>
     <button type="button" class="btn-create-promo" onclick="window.MarketingDashboard.openCreateModal()">
-      <span class="btn-icon">+</span>
       <span>신규 홍보 등록</span>
     </button>
   </header>
@@ -20,16 +17,16 @@
   </section>
 
   <!-- 월별 서포터즈 관리 섹션 -->
-  <section class="supporter-section" style="margin-top: 28px; background: #FFFFFF; border-radius: 20px; padding: 24px; border: 1px solid #D2E3F7; box-shadow: 0 6px 20px rgba(10, 48, 102, 0.06);">
-    <div class="section-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 12px;">
+  <section class="supporter-section" style="margin-top: 24px; background: #FFFFFF; border-radius: 16px; padding: 22px; border: 1px solid rgba(15, 23, 42, 0.09);">
+    <div class="section-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 12px;">
       <div>
-        <h3 style="margin: 0 0 6px; font-size: 1.15rem; color: #0B2A5B; display: flex; align-items: center; gap: 8px; font-weight: 700;">
-          <span id="supporter-title-month">8월</span> 서포터즈 명단 확정
+        <h3 style="margin: 0 0 4px; font-size: 1.08rem; color: #0F172A; display: flex; align-items: center; gap: 6px; font-weight: 700;">
+          <span id="supporter-title-month">8월</span> 서포터즈 명단
         </h3>
-        <p id="supporter-next-month-note" style="margin: 0; font-size: 0.86rem; color: #516278;">해당 월의 서포터즈 인원을 선택하고 저장하면 다음 달 인사팀 페이지에서 '서포터즈' 표시 및 의무 신청 경고가 자동으로 면제됩니다.</p>
+        <p id="supporter-next-month-note" style="margin: 0; font-size: 0.84rem; color: #64748B;">저장 시 다음 달 인사팀 페이지에서 의무 신청 경고가 자동 면제됩니다.</p>
       </div>
       <div class="supporter-month-picker" style="display: flex; align-items: center; gap: 8px;">
-        <select id="supporter-year" onchange="window.MarketingDashboard.loadSupporters()" style="padding: 8px 12px; border-radius: 10px; border: 1.5px solid #B4D9FF; font-weight: 600; color: #0B2A5B; background: #FFFFFF;">
+        <select id="supporter-year" onchange="window.MarketingDashboard.loadSupporters()" style="padding: 8px 12px; border-radius: 8px; border: 1px solid rgba(15, 23, 42, 0.14); font-weight: 600; color: #0F172A; background: #FFFFFF;">
           <option value="2028">2028년</option>
           <option value="2027">2027년</option>
           <option value="2026">2026년</option>
@@ -53,63 +50,60 @@
     </div>
 
     <!-- 상단: 선택/저장된 확정 서포터즈 명단 요약 박스 -->
-    <div id="confirmed-supporters-box" style="margin-bottom: 18px; background: #EEF6FF; border-radius: 14px; padding: 16px 18px; border: 1px solid #B4D9FF;">
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
-        <h4 style="margin: 0; font-size: 0.96rem; color: #0B2A5B; font-weight: 700;">
-          <span id="confirmed-month-label">8월</span> 확정된 서포터즈 명단 (<b id="confirmed-supporters-count" style="color: #0A84FE;">0</b>명)
+    <div id="confirmed-supporters-box" style="margin-bottom: 16px; background: #F4F7FA; border-radius: 10px; padding: 14px 16px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+        <h4 style="margin: 0; font-size: 0.92rem; color: #0F172A; font-weight: 700;">
+          <span id="confirmed-month-label">8월</span> 확정 서포터즈 (<b id="confirmed-supporters-count" style="color: #0A84FE;">0</b>명)
         </h4>
       </div>
       <div id="confirmed-supporters-list" style="display: flex; flex-wrap: wrap; gap: 8px;">
-        <span style="font-size: 0.86rem; color: #8A9BB0;">확정된 서포터즈가 없습니다.</span>
+        <span style="font-size: 0.84rem; color: #64748B;">확정된 서포터즈가 없습니다.</span>
       </div>
     </div>
 
     <!-- 검색 및 명단 영역 -->
-    <div class="supporter-card-body" style="background: #FFFFFF; border-radius: 14px; padding: 18px; border: 1px solid #E5EFFB;">
-      <div style="display: flex; gap: 12px; margin-bottom: 16px; align-items: center; flex-wrap: wrap;">
-        <input type="text" id="supporter-search" placeholder="회원 이름 또는 전화번호 뒷자리로 검색..." oninput="window.MarketingDashboard.filterSupporterMembers()" style="flex: 1; min-width: 220px; padding: 10px 14px; border: 1.5px solid #D2E3F7; border-radius: 10px; font-size: 0.9rem; outline: none;">
-        <span style="font-size: 0.86rem; color: #516278; font-weight: 600;">선택 중인 인원: <b id="supporter-selected-count" style="color: #0A84FE;">0</b>명</span>
+    <div class="supporter-card-body">
+      <div style="display: flex; gap: 10px; margin-bottom: 14px; align-items: center; flex-wrap: wrap;">
+        <input type="text" id="supporter-search" placeholder="이름 또는 전화번호 뒷자리 검색" oninput="window.MarketingDashboard.filterSupporterMembers()" style="flex: 1; min-width: 220px; padding: 9px 12px; border: 1px solid rgba(15, 23, 42, 0.14); border-radius: 8px; font-size: 0.88rem; outline: none;">
+        <span style="font-size: 0.84rem; color: #64748B; font-weight: 600;">선택 <b id="supporter-selected-count" style="color: #0A84FE;">0</b>명</span>
       </div>
 
-      <div id="supporter-member-list" class="supporter-member-grid" style="max-height: 280px; overflow-y: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; padding: 4px;">
+      <div id="supporter-member-list" class="supporter-member-grid" style="max-height: 280px; overflow-y: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; padding: 2px;">
         <div class="loading-placeholder">회원 목록을 불러오는 중...</div>
       </div>
 
-      <div style="margin-top: 18px; display: flex; justify-content: flex-end;">
-        <button type="button" class="btn-submit" onclick="window.MarketingDashboard.saveSupporters()" style="background: linear-gradient(135deg, #0A84FE 0%, #0068D6 100%); color: #FFFFFF; border: none; padding: 11px 22px; border-radius: 12px; font-weight: 700; cursor: pointer; box-shadow: 0 4px 12px rgba(10, 132, 254, 0.26);">
-          서포터즈 명단 확정/저장
+      <div style="margin-top: 16px; display: flex; justify-content: flex-end;">
+        <button type="button" class="btn-submit" onclick="window.MarketingDashboard.saveSupporters()" style="background: #0A84FE; color: #FFFFFF; border: none; padding: 10px 18px; border-radius: 8px; font-weight: 600; cursor: pointer;">
+          서포터즈 명단 저장
         </button>
       </div>
     </div>
   </section>
 
   <!-- 활성 부원 출신 대학 현황 섹션 -->
-  <section class="univ-section" style="margin-top: 28px; background: #FFFFFF; border-radius: 20px; padding: 24px; border: 1px solid #D2E3F7; box-shadow: 0 6px 20px rgba(10, 48, 102, 0.06);">
-    <div class="section-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 12px;">
+  <section class="univ-section" style="margin-top: 24px; background: #FFFFFF; border-radius: 16px; padding: 22px; border: 1px solid rgba(15, 23, 42, 0.09);">
+    <div class="section-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 12px;">
       <div>
-        <h3 style="margin: 0 0 6px; font-size: 1.15rem; color: #0B2A5B; display: flex; align-items: center; gap: 8px; font-weight: 700;">
+        <h3 style="margin: 0; font-size: 1.08rem; color: #0F172A; font-weight: 700;">
           활성 부원 출신 대학 현황
         </h3>
-        <p style="margin: 0; font-size: 0.86rem; color: #516278;">현재 활동 중인 활성 부원들의 대학 분포를 한눈에 조회하고 동명이인을 명확히 구분할 수 있습니다.</p>
       </div>
-      <div style="display: flex; align-items: center; gap: 10px;">
-        <span style="font-size: 0.86rem; font-weight: 700; color: #0B2A5B; background: #EEF6FF; padding: 6px 14px; border-radius: 999px; border: 1px solid #B4D9FF;">
-          총 활성 부원: <b id="univ-active-total-count" style="color: #0A84FE;">0</b>명 / <b id="univ-total-count" style="color: #0A84FE;">0</b>개교
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <span style="font-size: 0.84rem; font-weight: 600; color: #334155; background: #F4F7FA; padding: 5px 12px; border-radius: 8px;">
+          활성 <b id="univ-active-total-count" style="color: #0A84FE;">0</b>명 / <b id="univ-total-count" style="color: #0A84FE;">0</b>개교
         </span>
       </div>
     </div>
 
-    <!-- 대학별 현황 요약 태그 리스트 -->
-    <div id="univ-summary-pills" style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; background: #EEF6FF; padding: 14px 16px; border-radius: 14px; border: 1px solid #D2E3F7;">
-      <span style="font-size: 0.86rem; color: #8A9BB0;">대학 정보를 불러오는 중...</span>
+    <div id="univ-summary-pills" style="display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; background: #F4F7FA; padding: 12px 14px; border-radius: 10px;">
+      <span style="font-size: 0.84rem; color: #64748B;">대학 정보를 불러오는 중...</span>
     </div>
 
-    <!-- 검색 및 필터 컨트롤 -->
-    <div class="univ-card-body" style="background: #FFFFFF; border-radius: 14px; padding: 18px; border: 1px solid #E5EFFB;">
-      <div style="display: flex; gap: 12px; margin-bottom: 16px; align-items: center; flex-wrap: wrap;">
-        <input type="text" id="univ-search-input" placeholder="이름, 프로필 이름, 대학명 또는 전화번호 뒷자리로 검색..." oninput="window.MarketingDashboard.filterUnivMembers()" style="flex: 1; min-width: 240px; padding: 10px 14px; border: 1.5px solid #D2E3F7; border-radius: 10px; font-size: 0.9rem; outline: none;">
-        <select id="univ-filter-select" onchange="window.MarketingDashboard.filterUnivMembers()" style="padding: 10px 14px; border: 1.5px solid #D2E3F7; border-radius: 10px; font-size: 0.9rem; font-weight: 600; color: #0B2A5B; background: #FFFFFF; outline: none; cursor: pointer;">
-          <option value="all">전체 대학 보기</option>
+    <div class="univ-card-body">
+      <div style="display: flex; gap: 10px; margin-bottom: 14px; align-items: center; flex-wrap: wrap;">
+        <input type="text" id="univ-search-input" placeholder="이름, 대학명 또는 전화번호 뒷자리 검색" oninput="window.MarketingDashboard.filterUnivMembers()" style="flex: 1; min-width: 240px; padding: 9px 12px; border: 1px solid rgba(15, 23, 42, 0.14); border-radius: 8px; font-size: 0.88rem; outline: none;">
+        <select id="univ-filter-select" onchange="window.MarketingDashboard.filterUnivMembers()" style="padding: 9px 12px; border: 1px solid rgba(15, 23, 42, 0.14); border-radius: 8px; font-size: 0.88rem; font-weight: 600; color: #0F172A; background: #FFFFFF; outline: none; cursor: pointer;">
+          <option value="all">전체 대학</option>
         </select>
       </div>
 

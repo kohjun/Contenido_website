@@ -12,11 +12,9 @@ const Sidebar = (function () {
   const template = `
     <div class="org-sidebar" id="org-sidebar">
       <div class="org-header">
-        <a href="/office.html" class="org-header-brand">
-          <span class="org-header-dot" aria-hidden="true"></span>
-          <h1>CONTENIDO</h1>
+        <a href="/office.html" class="org-header-brand" aria-label="Contenido Office">
+          <img src="/images/HomeLogo.png" alt="CONTENIDO" class="org-header-logo" />
         </a>
-        <span class="org-header-sub">OFFICE WORKSPACE</span>
       </div>
 
       <div class="org-quick-links">

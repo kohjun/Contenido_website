@@ -48,12 +48,28 @@ const Archives = () => {
   const [hasMore, setHasMore] = useState(true);
   const [loadingInitial, setLoadingInitial] = useState(true);
   const [loadingMore, setLoadingMore] = useState(false);
-  const [searchInput, setSearchInput] = useState('');
-  const [searchQuery, setSearchQuery] = useState('');
-  const [activeFilter, setFilter] = useState('전체');
+  const [searchInput, setSearchInput] = useState(() => new URLSearchParams(window.location.search).get('q') || '');
+  const [searchQuery, setSearchQuery] = useState(() => new URLSearchParams(window.location.search).get('q') || '');
+  const [activeFilter, setFilter] = useState(() => {
+    const s = new URLSearchParams(window.location.search).get('status');
+    return s === 'archived' ? '완료' : s === 'pending' ? '대기중' : '전체';
+  });
   const searchInputRef = useRef(null);
 
   const filters = ['전체', '완료', '대기중'];
+
+  useEffect(() => {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      if (searchQuery) params.set('q', searchQuery);
+      else params.delete('q');
+      if (activeFilter === '완료') params.set('status', 'archived');
+      else if (activeFilter === '대기중') params.set('status', 'pending');
+      else params.delete('status');
+      const qs = params.toString();
+      window.history.replaceState(null, '', `${window.location.pathname}${qs ? `?${qs}` : ''}`);
+    } catch (_) {}
+  }, [searchQuery, activeFilter]);
 
   useEffect(() => {
     if (isAuthorized) {
@@ -197,33 +213,23 @@ const Archives = () => {
   return (
     <div className="archives-container">
       <div className="archives-hero">
-        <div className="hero-content animate-fade-up">
-          <div className="hero-badge">
-            <span className="badge-dot"></span>
-            이벤트 아카이브
-          </div>
-          <h1 className="hero-title">
-            모든 이벤트를<br />
-            <span className="highlight">체계적으로</span><br />
-            보존하세요
-          </h1>
+        <div className="hero-content">
+          <h1 className="hero-title">이벤트 아카이브</h1>
           <p className="hero-description">
-            종료된 이벤트를 포트폴리오 형식으로 아카이빙.<br />
-            언제든 다시 꺼내볼 수 있는 지식의 도서관입니다.
+            종료된 이벤트의 기획·정산·후기 기록을 보관합니다.
           </p>
           <div className="hero-actions">
-            <button className="btn-primary" onClick={() => navigate('/archives/new')}>
-              새 아카이브 만들기(외부 이벤트 전용)
+            <button type="button" className="btn-primary" onClick={() => navigate('/archives/new')}>
+              외부 이벤트 아카이브 작성
             </button>
-            <button className="btn-secondary" onClick={openGuide}>
-              가이드 보기 →
+            <button type="button" className="btn-secondary" onClick={openGuide}>
+              가이드 보기
             </button>
           </div>
           <div className="hero-stats">
             {[
-              [summary.total + '+', '등록 이벤트'],
-              [summary.archived + '+', '아카이브 완료'],
-              ['4+', '활동 팀']
+              [String(summary.total), '등록 이벤트'],
+              [String(summary.archived), '아카이브 완료']
             ].map(([value, label], i) => (
               <div key={i} className="stat-item">
                 {i > 0 && <div className="stat-divider" />}
@@ -236,10 +242,9 @@ const Archives = () => {
           </div>
         </div>
 
-        <div className="hero-card animate-fade-up-delay">
+        <div className="hero-card">
           <div className="card-header">
-            <span>최근 아카이빙</span>
-            <span className="badge-today">TODAY</span>
+            <span>최근 기록</span>
           </div>
           {loadingInitial && recentEvents.length === 0 ? (
             <div style={{ padding: '20px', color: C.soft, fontSize: '13px', textAlign: 'center' }}>
@@ -253,7 +258,7 @@ const Archives = () => {
                   <FileIcon type="event" size={28} />
                   <div className="card-item-content">
                     <div className="card-item-title">{event.title}</div>
-                    <div className="card-item-meta">{event.place} · {getTimeAgo(event.date)}</div>
+                    <div className="card-item-meta">{event.place} {getTimeAgo(event.date)}</div>
                   </div>
                   <Tag c={status.color}>{status.label}</Tag>
                 </div>
@@ -380,7 +385,7 @@ const Archives = () => {
                 return (
                   <div
                     key={event._id}
-                    className={`event-card animate-fade-up-${(i % 4) + 1}`}
+                    className="event-card"
                     onClick={() => navigate(`/archives/${event._id}`)}
                   >
                     {thumbnail && (
@@ -466,13 +471,13 @@ const Archives = () => {
                   )}
                 </button>
                 <p style={{ marginTop: '10px', fontSize: '12px', color: C.soft }}>
-                  {events.length}개 표시 중 · 전체 {summary.total}개
+                  {events.length}개 표시 / 전체 {summary.total}개
                 </p>
               </div>
             ) : (
               events.length > PAGE_SIZE && (
-                <div style={{ textAlign: 'center', padding: '28px 0', fontSize: '13px', color: C.soft }}>
-                  ✓ 전체 {events.length}개를 모두 불러왔습니다.
+                <div style={{ textAlign: 'center', padding: '24px 0', fontSize: '13px', color: C.soft }}>
+                  전체 {events.length}건을 모두 불러왔습니다.
                 </div>
               )
             )}

@@ -3,12 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>이벤트 관리 · Contenido</title>
+  <title>이벤트 관리 - Contenido</title>
   <link rel="icon" href="/images/Contenido_Logo.ico" type="image/x-icon">
-  <link rel="stylesheet" href="/css/design-system.css?v=20261119" />
-  <link rel="stylesheet" href="/css/styles.css" />
-  <link rel="stylesheet" href="/css/modern.css?v=20261119" />
-  <link rel="stylesheet" href="/css/event-staff.css?v=20261119" />
+  <link rel="stylesheet" href="/css/design-system.css?v=20270102_3" />
+  <link rel="stylesheet" href="/css/modern.css?v=20270102_3" />
+  <link rel="stylesheet" href="/css/event-staff.css?v=20270102_3" />
 </head>
 <body class="modern">
   <div class="container modern">
@@ -72,7 +71,7 @@
 
           <!-- 행사 날짜/시간 -->
           <div class="es-fieldset">
-            <span class="legend">📅 행사 일정</span>
+            <span class="legend">행사 일정</span>
             <div class="es-row cols-3">
               <div class="field">
                 <label class="field-label" for="event-date">행사 날짜</label>
@@ -91,7 +90,7 @@
 
           <!-- 신청 기간 -->
           <div class="es-fieldset">
-            <span class="legend">📝 신청 기간 (추천)</span>
+            <span class="legend">신청 기간 (선택)</span>
             <div class="es-row cols-2">
               <div class="datetime-pair">
                 <label class="field-label">신청 시작</label>
@@ -113,7 +112,7 @@
 
           <!-- 참가자 확정 마감 -->
           <div class="es-fieldset" id="field-confirmation-deadline-fieldset">
-            <span class="legend">✅ 참가자 확정 마감 (필수)</span>
+            <span class="legend">참가자 확정 마감 (필수)</span>
             <div class="datetime-pair">
               <div class="es-row cols-2">
                 <input type="date" id="confirmation-deadline-date" class="input" required>
@@ -341,7 +340,7 @@
           <div class="field">
             <label class="field-label">이벤트 이미지</label>
             <label class="es-file-zone" for="event-images">
-              <span class="plus">📷</span>
+              <span class="plus" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></span>
               <span>이미지를 선택하거나 드래그하세요</span>
               <small class="field-hint">최대 3장, 각 10MB 이하 (자동 압축 저장)</small>
               <input type="file" id="event-images" multiple accept="image/*">
@@ -354,7 +353,7 @@
             <input type="password" id="event-access-code" class="input"
                    pattern="\d{4}" maxlength="4"
                    placeholder="0000" required>
-            <span class="field-hint">⚠️ 참가자 현황 확인용 — 저장 후 다시 볼 수 없으니 꼭 기억해두세요</span>
+            <span class="field-hint">참가자 현황 확인용 코드입니다. 저장 후 다시 볼 수 없으니 기록해두세요.</span>
           </div>
 
           <!-- 액션 -->
@@ -460,6 +459,6 @@
 
   <script src="/js/utils/ui.js"></script>
   <script src="/js/event-staff.js?v=20261204"></script>
-  <script src="/js/utils/nav-injector.js?v=20261119"></script>
+  <script src="/js/utils/nav-injector.js?v=20270102_3"></script>
 </body>
 </html>

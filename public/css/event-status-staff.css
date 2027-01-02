@@ -18,10 +18,8 @@
 
 body {
   font-family: var(--ff-base, 'GmarketSansMedium', sans-serif);
-  background:
-    radial-gradient(640px 380px at 8% 0%, var(--brand-100, #DEEEFF) 0%, transparent 65%),
-    var(--c-bg, #F3F7FD);
-  color: var(--c-text, #0C1E38);
+  background: var(--c-bg, #F6F8FB);
+  color: var(--c-text, #0F172A);
   margin: 0;
   padding: 0;
   line-height: 1.55;
@@ -30,17 +28,16 @@ body {
 
 button { font-family: inherit; }
 
-/* ========= Container ========= */
+/* ========= Container (Unified 960px) ========= */
 
 .container {
-  width: min(calc(100% - 28px), 900px);
-  max-width: 900px;
-  margin: calc(var(--nav-top-h, 64px) + 20px) auto calc(var(--nav-bottom-h, 66px) + 28px);
-  padding: clamp(18px, 3vw, 30px);
-  background: var(--c-surface);
-  border: 1px solid var(--c-border);
-  border-radius: var(--r-xl, 24px);
-  box-shadow: var(--sh-md);
+  width: min(calc(100% - 32px), var(--page-max, 960px));
+  max-width: var(--page-max, 960px);
+  margin: calc(var(--nav-top-h, 60px) + 20px) auto calc(var(--nav-bottom-h, 64px) + 28px);
+  padding: clamp(18px, 3vw, 32px);
+  background: var(--c-surface, #FFFFFF);
+  border: 1px solid var(--c-border, rgba(15, 23, 42, 0.09));
+  border-radius: var(--r-lg, 16px);
   min-height: auto;
 }
 
@@ -51,9 +48,9 @@ button { font-family: inherit; }
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 24px;
+  margin-bottom: 20px;
   padding-bottom: 16px;
-  border-bottom: 1px dashed var(--c-border);
+  border-bottom: 1px solid var(--c-border-subtle);
 }
 .ess-header h1 {
   font-size: clamp(1.25rem, 1.5vw + 0.8rem, 1.6rem);
@@ -296,9 +293,9 @@ button { font-family: inherit; }
 }
 .dist-fill {
   height: 100%;
-  background: linear-gradient(90deg, var(--c-brand) 0%, var(--c-brand-strong) 100%);
+  background: var(--c-brand, #0A84FE);
   border-radius: var(--r-pill);
-  transition: width 0.3s var(--ease);
+  transition: width 0.3s ease;
 }
 .dist-count {
   text-align: right;
@@ -411,19 +408,17 @@ button { font-family: inherit; }
   align-items: center;
   gap: 6px;
   padding: 8px 14px;
-  background: var(--c-brand);
+  background: var(--c-brand, #0A84FE);
   color: #fff;
   border: none;
-  border-radius: var(--r-sm);
-  font-size: 0.85rem;
+  border-radius: var(--r-sm, 8px);
+  font-size: 0.84rem;
   font-weight: 600;
   cursor: pointer;
-  transition: all var(--t-base) var(--ease);
-  box-shadow: var(--sh-brand);
+  transition: background-color 140ms ease;
 }
 .download-btn:hover {
-  background: var(--c-brand-strong);
-  transform: translateY(-1px);
+  background: var(--c-brand-hover, #006FE0);
 }
 .download-btn svg { width: 16px; height: 16px; fill: currentColor; }
 
@@ -446,25 +441,23 @@ button { font-family: inherit; }
 
 .participant-card {
   background: #fff;
-  border: 1px solid var(--c-border);
-  border-radius: var(--r-md);
+  border: 1px solid var(--c-border-subtle);
+  border-radius: var(--r-md, 10px);
   padding: 14px 16px;
   display: flex;
   flex-direction: column;
   gap: 10px;
-  transition: transform var(--t-base) var(--ease),
-              box-shadow var(--t-base) var(--ease),
-              border-color var(--t-base) var(--ease);
+  transition: background-color 140ms ease, border-color 140ms ease;
 }
 .participant-card:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--sh-2);
-  border-color: var(--c-brand-soft);
+  background: #F8FAFC;
+  border-color: rgba(15, 23, 42, 0.16);
 }
-.participant-card.is-approved  { border-left: 4px solid var(--c-success); }
-.participant-card.is-rejected  { border-left: 4px solid var(--c-danger); opacity: 0.75; }
-.participant-card.is-pending   { border-left: 4px solid var(--c-warning); }
-.participant-card.is-cancelled { border-left: 4px solid var(--c-text-faint); opacity: 0.7; background: var(--c-surface-2); }
+/* Semantic status left accents only (Part 1 #1) */
+.participant-card.is-approved  { border-left: 3px solid var(--c-success); }
+.participant-card.is-rejected  { border-left: 3px solid var(--c-danger); opacity: 0.78; }
+.participant-card.is-pending   { border-left: 3px solid var(--c-warning); }
+.participant-card.is-cancelled { border-left: 3px solid var(--c-text-faint); opacity: 0.72; background: var(--c-surface-2); }
 
 .pc-header {
   display: flex;

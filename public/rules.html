@@ -3,26 +3,27 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>콘테니도 동아리 회칙 및 수칙 · Contenido</title>
+    <title>동아리 회칙 및 수칙 - Contenido</title>
     <link rel="icon" href="/images/Contenido_Logo.ico" type="image/x-icon">
-    <link rel="stylesheet" href="/css/design-system.css?v=20261119">
-    <link rel="stylesheet" href="/css/rules.css?v=20261119">
-    <script src="/js/utils/nav-injector.js?v=20261119" defer></script>
+    <link rel="stylesheet" href="/css/design-system.css?v=20270102_3">
+    <link rel="stylesheet" href="/css/rules.css?v=20270102_3">
+    <script src="/js/utils/nav-injector.js?v=20270102_3" defer></script>
 </head>
 <body>
     <div class="container">
-        <h1>콘테니도 동아리 회칙 및 수칙</h1>
+        <header class="rules-header">
+            <h1>동아리 회칙 및 수칙</h1>
+            <div class="rules-nav" role="tablist" aria-label="회칙 분류">
+                <button type="button" class="rules-button active" data-target="club-rules" role="tab" aria-selected="true">동아리 회칙</button>
+                <button type="button" class="rules-button" data-target="participant-rules" role="tab" aria-selected="false">참가자 수칙</button>
+                <button type="button" class="rules-button" data-target="officer-rules" role="tab" aria-selected="false">운영진 수칙</button>
+            </div>
+        </header>
 
-        <!-- 2027 개편 사전 안내 및 미리보기 배너 (2027-01-01 이전만 표시, 2027-01-01부터 자동 전환) -->
-        <div id="rules-2027-banner" style="display:none;margin:14px 0 18px;padding:12px 16px;border-radius:14px;background:#EEF6FF;border:1px solid #B4D9FF;color:#0B2A5B;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:0.9rem;">
-            <span id="rules-2027-banner-text">📢 <strong>2027년 1월 1일</strong>부터 2027 시스템 개편 회칙 및 수칙이 자동 적용됩니다.</span>
-            <button type="button" id="toggle-2027-rules-btn" style="padding:7px 14px;border-radius:999px;border:none;background:#0A84FE;color:#fff;font-weight:700;cursor:pointer;font-size:0.84rem;">2027 개편 회칙 미리보기</button>
-        </div>
-
-        <div class="rules-nav">
-            <button class="rules-button active" data-target="club-rules">동아리 회칙</button>
-            <button class="rules-button" data-target="participant-rules">참가자 수칙</button>
-            <button class="rules-button" data-target="officer-rules">운영진 수칙</button>
+        <!-- 2027 개편 사전 안내 및 미리보기 배너 (2027-01-01 이전만 표시) -->
+        <div id="rules-2027-banner" class="rules-version-banner" style="display:none;">
+            <span id="rules-2027-banner-text"><strong>2027년 1월 1일</strong>부터 개편 회칙 및 수칙이 적용됩니다.</span>
+            <button type="button" id="toggle-2027-rules-btn" class="rules-banner-btn">2027 개편 회칙 미리보기</button>
         </div>
 
         <div class="rules-content" id="rules-version-2026">
@@ -30,8 +31,10 @@
             <div id="club-rules" class="rules-section active">
                 <h2>동아리 회칙</h2>
                 <div class="rule-card">
-                    <a href="./콘테니도 동아리 회칙(2024-06-09 개정).pdf" download>동아리 회칙(2024-06-09 개정) PDF 다운로드</a>
-                    <a href="./콘테니도_동아리_회칙(2026-01-09 개정).pdf" download>동아리 회칙(2026-01-09 개정) PDF 다운로드</a>
+                    <div class="rule-downloads">
+                        <a href="./콘테니도 동아리 회칙(2024-06-09 개정).pdf" download>동아리 회칙 (2024-06-09 개정) PDF</a>
+                        <a href="./콘테니도_동아리_회칙(2026-01-09 개정).pdf" download>동아리 회칙 (2026-01-09 개정) PDF</a>
+                    </div>
                     <div class="rule-text">
                         <h1>콘테니도 동아리 회칙 (2026년 7월 1일 적용)</h1>
                         <div class="subtitle">by contenido 운영부 고준</div>
@@ -756,8 +759,10 @@
             <div id="club-rules-2027" class="rules-section active">
                 <h2>동아리 회칙 (2027년 1월 1일 적용)</h2>
                 <div class="rule-card">
-                    <a href="./콘테니도 동아리 회칙(2024-06-09 개정).pdf" download>동아리 회칙(2024-06-09 개정) PDF 다운로드</a>
-                    <a href="./콘테니도_동아리_회칙(2026-01-09 개정).pdf" download>동아리 회칙(2026-01-09 개정) PDF 다운로드</a>
+                    <div class="rule-downloads">
+                        <a href="./콘테니도 동아리 회칙(2024-06-09 개정).pdf" download>동아리 회칙 (2024-06-09 개정) PDF</a>
+                        <a href="./콘테니도_동아리_회칙(2026-01-09 개정).pdf" download>동아리 회칙 (2026-01-09 개정) PDF</a>
+                    </div>
                     <div class="rule-text">
                         <h1>콘테니도 동아리 회칙 (2027년 1월 1일 적용)</h1>
                         <div class="subtitle">by contenido 운영부 고준</div>

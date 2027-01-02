@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>콘테니도 이벤트 초대장 · Contenido</title>
+  <title>이벤트 초대장 - Contenido</title>
   <link rel="icon" href="/images/Contenido_Logo.ico" type="image/x-icon">
 
   <meta property="og:type" content="website">
   <meta property="og:title" content="콘테니도 이벤트 초대장">
-  <meta property="og:description" content="콘테니도 이벤트 지인 동반 초대장입니다. 링크를 눌러 참가 신청을 완료해 주세요!">
+  <meta property="og:description" content="콘테니도 이벤트 지인 동반 초대장입니다. 링크를 눌러 참가 신청을 완료해 주세요.">
   <meta property="og:image" content="https://contenido.kr/images/invitation_cover.png">
   <meta property="og:image:secure_url" content="https://contenido.kr/images/invitation_cover.png">
   <meta property="og:image:width" content="1200">
@@ -20,12 +20,11 @@
   <meta name="twitter:description" content="콘테니도 이벤트 지인 동반 초대장입니다.">
   <meta name="twitter:image" content="https://contenido.kr/images/invitation_cover.png">
 
-  <link rel="stylesheet" href="/css/design-system.css?v=20261119">
+  <link rel="stylesheet" href="/css/design-system.css?v=20270102_3">
   <style>
     body {
-      background:
-        radial-gradient(760px 440px at 50% -10%, var(--brand-100) 0%, var(--c-bg) 55%, #FFFFFF 100%);
-      color: var(--c-text);
+      background: var(--c-bg, #F6F8FB);
+      color: var(--c-text, #0F172A);
       min-height: 100dvh;
       display: flex;
       flex-direction: column;
@@ -36,116 +35,92 @@
 
     .invite-card-frame {
       width: 100%;
-      max-width: 504px;
-      background: var(--c-surface);
-      border-radius: 28px;
-      border: 2px solid var(--c-brand);
-      box-shadow: var(--sh-lg), inset 0 0 0 6px var(--brand-50);
-      padding: 10px;
-      position: relative;
-    }
-
-    .invite-card-inner {
-      border: 1px solid var(--brand-200);
-      border-radius: 20px;
+      max-width: 520px;
+      background: var(--c-surface, #FFFFFF);
+      border-radius: var(--r-lg, 16px);
+      border: 1px solid var(--c-border, rgba(15, 23, 42, 0.09));
       overflow: hidden;
-      background: var(--c-surface);
     }
 
     .invite-banner {
-      background: linear-gradient(135deg, var(--brand-500) 0%, var(--brand-700) 100%);
-      color: #FFFFFF;
-      padding: 32px 24px 24px;
-      text-align: center;
+      padding: 24px 24px 18px;
+      border-bottom: 1px solid var(--c-border-subtle);
+      text-align: left;
     }
 
-    .invite-badge {
-      display: inline-block;
-      background: rgba(255, 255, 255, 0.18);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      color: #FFFFFF;
-      padding: 5px 14px;
-      border-radius: var(--r-pill);
-      font-size: 0.72rem;
-      letter-spacing: 0.12em;
-      font-weight: 700;
-      margin-bottom: 10px;
-      text-transform: uppercase;
+    .invite-logo {
+      height: 22px;
+      width: auto;
+      display: block;
+      margin-bottom: 12px;
     }
 
     .invite-title {
-      font-size: 1.35rem;
+      font-size: var(--fs-xl, 1.4rem);
       font-weight: 700;
       margin: 0;
       line-height: 1.35;
-      letter-spacing: -0.02em;
-      color: #FFFFFF;
-    }
-
-    .invitation-divider {
-      width: 56px;
-      height: 2px;
-      background: rgba(255, 255, 255, 0.35);
-      margin: 14px auto 0;
-      border-radius: 2px;
+      letter-spacing: -0.025em;
+      color: var(--c-text);
     }
 
     .inviter-badge-box {
-      margin: 18px 20px 0;
-      background: var(--brand-50);
-      border: 1px solid var(--brand-200);
-      border-radius: var(--r-md);
-      padding: 13px 16px;
-      text-align: center;
+      margin: 16px 24px 0;
+      background: var(--c-surface-2, #F4F7FA);
+      border-radius: var(--r-md, 10px);
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
     }
 
     .inviter-badge-label {
-      font-size: 0.76rem;
-      color: var(--c-brand);
-      font-weight: 700;
-      margin-bottom: 3px;
+      font-size: 0.8rem;
+      color: var(--c-text-muted);
+      font-weight: 500;
     }
 
     .inviter-badge-name {
       color: var(--c-text);
-      font-size: 1.04rem;
+      font-size: 0.92rem;
       font-weight: 700;
     }
 
-    .invite-body { padding: 22px 20px 24px; }
+    .invite-body { padding: 20px 24px 24px; }
 
     .section-heading {
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       font-weight: 700;
       color: var(--c-text);
       margin: 0 0 10px;
     }
 
     .info-card {
-      background: var(--c-surface-2);
-      border: 1px solid var(--c-border);
-      border-radius: var(--r-md);
-      padding: 15px 16px;
+      background: var(--c-surface-2, #F4F7FA);
+      border-radius: var(--r-md, 10px);
+      padding: 14px 16px;
       margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
 
     .info-row {
       display: flex;
       align-items: baseline;
+      justify-content: space-between;
       gap: 12px;
-      margin-bottom: 9px;
-      font-size: 0.87rem;
+      font-size: 0.86rem;
     }
-    .info-row:last-child { margin-bottom: 0; }
-    .info-label { color: var(--brand-700); font-weight: 700; min-width: 52px; flex-shrink: 0; }
-    .info-val { color: var(--c-text-soft); flex: 1; font-weight: 500; word-break: break-word; font-variant-numeric: tabular-nums; }
+    .info-label { color: var(--c-text-muted); font-weight: 500; flex-shrink: 0; }
+    .info-val { color: var(--c-text); font-weight: 600; text-align: right; word-break: keep-all; font-variant-numeric: tabular-nums; }
 
     .contents-card {
-      background: var(--c-surface);
-      border: 1px solid var(--c-border);
-      border-radius: var(--r-md);
-      padding: 15px 16px;
-      margin-bottom: 22px;
+      background: var(--c-surface-2, #F4F7FA);
+      border-radius: var(--r-md, 10px);
+      padding: 12px 14px;
+      margin-bottom: 20px;
     }
 
     .contents-header-row {
@@ -157,91 +132,86 @@
     }
 
     .contents-toggle-btn {
-      background: var(--brand-50);
-      color: var(--brand-700);
-      border: 1px solid var(--brand-200);
-      border-radius: var(--r-pill);
-      padding: 5px 12px;
+      background: var(--c-surface);
+      color: var(--c-text-soft);
+      border: 1px solid rgba(15, 23, 42, 0.13);
+      border-radius: var(--r-xs, 6px);
+      padding: 5px 10px;
       font-size: 0.78rem;
-      font-weight: 700;
+      font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      transition: background-color 150ms ease;
     }
-    .contents-toggle-btn:hover { background: var(--brand-100); }
+    .contents-toggle-btn:hover { background: #FFFFFF; color: var(--c-text); }
 
     .contents-body {
       display: none;
-      font-size: 0.87rem;
+      font-size: 0.86rem;
       color: var(--c-text-soft);
       line-height: 1.65;
       word-break: break-word;
       white-space: pre-wrap;
-      margin-top: 14px;
-      padding-top: 14px;
+      margin-top: 12px;
+      padding-top: 12px;
       border-top: 1px solid var(--c-border-subtle);
     }
     .contents-body.is-open { display: block; }
     .contents-body img { max-width: 100%; height: auto; border-radius: var(--r-sm); margin: 10px 0; }
 
     .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .form-group { margin-bottom: 14px; }
-    .form-group label { display: block; font-size: 0.82rem; font-weight: 700; color: var(--c-text-soft); margin-bottom: 6px; }
+    .form-group { margin-bottom: 13px; }
+    .form-group label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--c-text-soft); margin-bottom: 5px; }
     .form-control {
       width: 100%;
-      padding: 12px 14px;
-      border-radius: var(--r-md);
-      border: 1.5px solid var(--c-border);
+      padding: 10px 12px;
+      border-radius: var(--r-md, 10px);
+      border: 1px solid rgba(15, 23, 42, 0.14);
       font-size: 0.9rem;
-      background: var(--c-surface-2);
+      background: var(--c-surface);
       color: var(--c-text);
-      transition: border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
+      transition: border-color 140ms ease, box-shadow 140ms ease;
     }
     .form-control:focus {
       outline: none;
-      background: var(--c-surface);
       border-color: var(--c-brand);
-      box-shadow: 0 0 0 3.5px var(--c-focus-ring);
+      box-shadow: 0 0 0 3px var(--c-focus-ring);
     }
 
-    /* 약관 동의 박스 */
     .terms-container {
       margin-top: 16px;
-      padding: 16px;
-      background: var(--c-surface-2);
-      border: 1px solid var(--c-border);
-      border-radius: var(--r-md);
+      padding: 14px;
+      background: var(--c-surface-2, #F4F7FA);
+      border-radius: var(--r-md, 10px);
       text-align: left;
     }
     .terms-top-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
-    .terms-heading { font-size: 0.9rem; color: var(--c-text); font-weight: 700; }
+    .terms-heading { font-size: 0.88rem; color: var(--c-text); font-weight: 700; }
     .terms-all-label {
       font-size: 0.8rem;
       color: var(--c-brand);
       cursor: pointer;
-      font-weight: 700;
+      font-weight: 600;
       display: inline-flex;
       align-items: center;
       gap: 5px;
     }
     .terms-item {
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       background: var(--c-surface);
-      border: 1px solid var(--c-border-subtle);
-      border-radius: var(--r-sm);
-      padding: 12px;
+      border-radius: var(--r-sm, 8px);
+      padding: 11px 12px;
     }
     .terms-item:last-child { margin-bottom: 0; }
     .terms-item-title { font-size: 0.8rem; font-weight: 700; color: var(--c-text); margin-bottom: 5px; }
     .terms-scroll-box {
-      font-size: 0.77rem;
+      font-size: 0.76rem;
       color: var(--c-text-muted);
       line-height: 1.5;
       max-height: 76px;
@@ -261,171 +231,166 @@
       font-weight: 600;
       cursor: pointer;
     }
-    .terms-chk-label input { width: 16px; height: 16px; accent-color: var(--c-brand); cursor: pointer; }
+    .terms-chk-label input { width: 15px; height: 15px; accent-color: var(--c-brand); cursor: pointer; }
 
     .submit-btn {
       width: 100%;
-      background: linear-gradient(135deg, var(--brand-500) 0%, var(--brand-600) 100%);
+      background: var(--c-brand, #0A84FE);
       color: #FFFFFF;
       border: none;
-      border-radius: var(--r-md);
-      padding: 15px;
-      font-size: 0.96rem;
-      font-weight: 700;
+      border-radius: var(--r-md, 10px);
+      padding: 13px;
+      font-size: 0.94rem;
+      font-weight: 600;
       cursor: pointer;
-      box-shadow: var(--sh-brand);
-      transition: translate 150ms ease, box-shadow 150ms ease;
+      transition: background-color 140ms ease;
       margin-top: 16px;
     }
-    .submit-btn:hover:not(:disabled) { translate: 0 -1px; box-shadow: 0 12px 24px rgba(10, 132, 254, 0.36); }
-    .submit-btn:disabled { background: var(--c-surface-3); color: var(--c-text-faint); box-shadow: none; cursor: not-allowed; }
+    .submit-btn:hover:not(:disabled) { background: var(--c-brand-hover, #006FE0); }
+    .submit-btn:disabled { background: var(--c-surface-3); color: var(--c-text-faint); cursor: not-allowed; }
 
-    .success-container { text-align: center; padding: 32px 18px; }
-    .success-title { font-size: 1.24rem; font-weight: 700; color: var(--brand-700); margin: 0 0 10px; }
-    .success-text { color: var(--c-text-soft); font-size: 0.9rem; line-height: 1.6; margin: 0; }
-    .loading-spinner { text-align: center; padding: 40px 20px; color: var(--c-text-muted); font-size: 0.9rem; }
-    .error-box { text-align: center; color: var(--c-danger); padding: 24px; font-weight: 700; font-size: 0.92rem; }
+    .success-container { text-align: center; padding: 28px 12px; }
+    .success-title { font-size: 1.15rem; font-weight: 700; color: var(--c-text); margin: 0 0 8px; }
+    .success-text { color: var(--c-text-muted); font-size: 0.88rem; line-height: 1.6; margin: 0; }
+    .loading-spinner { text-align: center; padding: 36px 20px; color: var(--c-text-muted); font-size: 0.88rem; }
+    .error-box { text-align: center; color: var(--c-danger); padding: 20px; font-weight: 600; font-size: 0.9rem; }
 
     @media (max-width: 480px) {
+      .invite-banner, .invite-body { padding-left: 18px; padding-right: 18px; }
+      .inviter-badge-box { margin-left: 18px; margin-right: 18px; }
       .form-control { font-size: 16px; }
     }
   </style>
 </head>
 <body>
   <main class="invite-card-frame">
-    <div class="invite-card-inner">
-      <div class="invite-banner">
-        <span class="invite-badge">CONTENIDO INVITATION</span>
-        <h1 class="invite-title" id="inv-event-title">초대장 로딩 중...</h1>
-        <div class="invitation-divider"></div>
+    <div class="invite-banner">
+      <img src="/images/HomeLogo.png" alt="Contenido" class="invite-logo">
+      <h1 class="invite-title" id="inv-event-title">초대장 불러오는 중...</h1>
+    </div>
+
+    <div class="inviter-badge-box" id="inviter-box" style="display: none;">
+      <span class="inviter-badge-label">초대한 부원</span>
+      <span class="inviter-badge-name" id="inviter-name">-</span>
+    </div>
+
+    <div class="invite-body">
+      <div id="loading-view" class="loading-spinner">초대장 정보를 불러오고 있습니다...</div>
+
+      <div id="error-view" class="error-box" style="display: none;">
+        <p id="error-msg">유효하지 않은 초대장 링크입니다.</p>
       </div>
 
-      <div class="inviter-badge-box" id="inviter-box" style="display: none;">
-        <div class="inviter-badge-label">초대한 부원</div>
-        <div class="inviter-badge-name" id="inviter-name">-</div>
-      </div>
-
-      <div class="invite-body">
-        <div id="loading-view" class="loading-spinner">초대장 정보를 불러오고 있습니다...</div>
-
-        <div id="error-view" class="error-box" style="display: none;">
-          <p id="error-msg">초대장 링크를 확인해 주세요.</p>
+      <div id="content-view" style="display: none;">
+        <h2 class="section-heading">이벤트 정보</h2>
+        <div class="info-card">
+          <div class="info-row">
+            <span class="info-label">일시</span>
+            <span class="info-val" id="inv-date-time">-</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">장소</span>
+            <span class="info-val" id="inv-place">-</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">참가비</span>
+            <span class="info-val" id="inv-fee">-</span>
+          </div>
         </div>
 
-        <div id="content-view" style="display: none;">
-          <h2 class="section-heading">이벤트 정보</h2>
-          <div class="info-card">
-            <div class="info-row">
-              <span class="info-label">일시</span>
-              <span class="info-val" id="inv-date-time">-</span>
+        <div class="contents-card" id="inv-contents-card" style="display: none;">
+          <div class="contents-header-row" id="inv-contents-toggle">
+            <h2 class="section-heading" style="margin-bottom: 0;">상세 안내</h2>
+            <button type="button" class="contents-toggle-btn">
+              <span id="toggle-btn-text">펼치기</span>
+              <span id="toggle-btn-icon" aria-hidden="true"></span>
+            </button>
+          </div>
+          <div class="contents-body" id="inv-contents"></div>
+        </div>
+
+        <h2 class="section-heading">지인 참가 신청</h2>
+        <form id="invite-form" autocomplete="on">
+          <div class="form-group">
+            <label for="ga-name">성함</label>
+            <input type="text" id="ga-name" class="form-control" placeholder="실명 입력" autocomplete="name" required>
+          </div>
+
+          <div class="form-group">
+            <label for="ga-phone">연락처</label>
+            <input type="tel" id="ga-phone" class="form-control" placeholder="010-0000-0000" autocomplete="tel" inputmode="tel" required>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="ga-gender">성별</label>
+              <select id="ga-gender" class="form-control">
+                <option value="male">남성</option>
+                <option value="female">여성</option>
+              </select>
             </div>
-            <div class="info-row">
-              <span class="info-label">장소</span>
-              <span class="info-val" id="inv-place">-</span>
-            </div>
-            <div class="info-row">
-              <span class="info-label">참가비</span>
-              <span class="info-val" id="inv-fee">-</span>
+            <div class="form-group">
+              <label for="ga-age">나이</label>
+              <input type="number" id="ga-age" class="form-control" placeholder="나이(세)" inputmode="numeric" min="10" max="100" required>
             </div>
           </div>
 
-          <div class="contents-card" id="inv-contents-card" style="display: none;">
-            <div class="contents-header-row" id="inv-contents-toggle">
-              <h2 class="section-heading" style="margin-bottom: 0;">이벤트 상세 안내</h2>
-              <button type="button" class="contents-toggle-btn">
-                <span id="toggle-btn-text">펼치기</span>
-                <span id="toggle-btn-icon">▼</span>
-              </button>
+          <div id="questions-container"></div>
+
+          <div class="terms-container">
+            <div class="terms-top-row">
+              <span class="terms-heading">약관 및 참가 동의</span>
+              <label class="terms-all-label">
+                <input type="checkbox" id="chk-agree-all" onchange="const chks = document.querySelectorAll('.guest-term-chk'); chks.forEach(c => c.checked = this.checked);">
+                <span>전체 동의</span>
+              </label>
             </div>
-            <div class="contents-body" id="inv-contents"></div>
+
+            <div class="terms-item">
+              <div class="terms-item-title">개인정보 수집 및 이용 동의 (필수)</div>
+              <div class="terms-scroll-box">
+                수집 항목: 성함, 연락처, 성별, 나이<br>
+                이용 목적: 참가자 본인 확인, 안전 및 비상 연락망 운용, 행사 안내<br>
+                보유 기간: 이벤트 종료 후 30일 이내 파기
+              </div>
+              <label class="terms-chk-label">
+                <input type="checkbox" id="chk-privacy" class="guest-term-chk" required>
+                <span>동의합니다.</span>
+              </label>
+            </div>
+
+            <div class="terms-item">
+              <div class="terms-item-title">행동 수칙 동의 (필수)</div>
+              <div class="terms-scroll-box">
+                불쾌감·위협·성적 수치심을 주는 언행, 과도한 음주 강권, 시비 및 비신사적 행동을 금지합니다.<br>
+                위반 시 즉시 퇴장 조치되며 향후 콘테니도 행사 참가가 제한됩니다.
+              </div>
+              <label class="terms-chk-label">
+                <input type="checkbox" id="chk-conduct" class="guest-term-chk" required>
+                <span>동의합니다.</span>
+              </label>
+            </div>
+
+            <div class="terms-item">
+              <div class="terms-item-title">참가 규칙 및 환불 규정 동의 (필수)</div>
+              <div class="terms-scroll-box">
+                행사 진행 및 안전을 위해 운영진과 스태프 안내에 협조해야 합니다.<br>
+                당일 무단 불참 및 임박 취소 시 참가비 환불이 불가하며 지인 동반 신청이 제한될 수 있습니다.
+              </div>
+              <label class="terms-chk-label">
+                <input type="checkbox" id="chk-rules" class="guest-term-chk" required>
+                <span>동의합니다.</span>
+              </label>
+            </div>
           </div>
 
-          <h2 class="section-heading">지인 참가 신청서</h2>
-          <form id="invite-form" autocomplete="on">
-            <div class="form-group">
-              <label for="ga-name">성함</label>
-              <input type="text" id="ga-name" class="form-control" placeholder="성함 입력" autocomplete="name" required>
-            </div>
+          <button type="submit" id="submit-btn" class="submit-btn">지인 참가 신청</button>
+        </form>
+      </div>
 
-            <div class="form-group">
-              <label for="ga-phone">연락처</label>
-              <input type="tel" id="ga-phone" class="form-control" placeholder="010-XXXX-XXXX" autocomplete="tel" inputmode="tel" required>
-            </div>
-
-            <div class="form-row-2">
-              <div class="form-group">
-                <label for="ga-gender">성별</label>
-                <select id="ga-gender" class="form-control">
-                  <option value="male">남성</option>
-                  <option value="female">여성</option>
-                </select>
-              </div>
-              <div class="form-group">
-                <label for="ga-age">나이</label>
-                <input type="number" id="ga-age" class="form-control" placeholder="나이(세)" inputmode="numeric" min="10" max="100" required>
-              </div>
-            </div>
-
-            <div id="questions-container"></div>
-
-            <div class="terms-container">
-              <div class="terms-top-row">
-                <span class="terms-heading">약관 및 참가 동의서</span>
-                <label class="terms-all-label">
-                  <input type="checkbox" id="chk-agree-all" onchange="const chks = document.querySelectorAll('.guest-term-chk'); chks.forEach(c => c.checked = this.checked);">
-                  <span>전체 동의</span>
-                </label>
-              </div>
-
-              <div class="terms-item">
-                <div class="terms-item-title">1. 개인정보 수집 및 이용 동의 [필수]</div>
-                <div class="terms-scroll-box">
-                  • 수집 항목: 성함, 연락처, 성별, 나이<br>
-                  • 이용 목적: 이벤트 참가자 본인 확인, 안전 및 비상 연락망 운용, 행사 진행 안내<br>
-                  • 보유 및 이용 기간: 이벤트 종료 후 30일 이내 안전하게 파기
-                </div>
-                <label class="terms-chk-label">
-                  <input type="checkbox" id="chk-privacy" class="guest-term-chk" required>
-                  <span>개인정보 수집 및 이용에 동의합니다.</span>
-                </label>
-              </div>
-
-              <div class="terms-item">
-                <div class="terms-item-title">2. 풍기문란 방지 및 행동 수칙 동의 [필수]</div>
-                <div class="terms-scroll-box">
-                  • 불쾌감, 위협, 성적 수치심을 주는 언행(성희롱, 강요, 과도한 스킨십 등) 엄금<br>
-                  • 과도한 음주 강권, 시비 및 비신사적인 행동 절대 금지<br>
-                  • 수칙 위반 시 현장에서 즉시 퇴장 조치되며, 향후 콘테니도 모임 및 행사에 영구 참가 제한 조치가 취해집니다.
-                </div>
-                <label class="terms-chk-label">
-                  <input type="checkbox" id="chk-conduct" class="guest-term-chk" required>
-                  <span>풍기문란 방지 및 행동 수칙을 확인하였으며 동의합니다.</span>
-                </label>
-              </div>
-
-              <div class="terms-item">
-                <div class="terms-item-title">3. 이벤트 참가 규칙 및 환불·노쇼 규정 동의 [필수]</div>
-                <div class="terms-scroll-box">
-                  • 참가 규칙: 행사 진행 및 안전을 위해 담당 운영진 및 스태프의 안내에 협조해야 합니다.<br>
-                  • 환불 &amp; 노쇼(No-Show) 규정: 당일 무단 불참 및 일정 임박 취소 시 참가비 환불이 불가합니다. 무단 불참 시 타 참가자에게 피해를 주므로 영구 지인 동반 신청이 제한될 수 있습니다.
-                </div>
-                <label class="terms-chk-label">
-                  <input type="checkbox" id="chk-rules" class="guest-term-chk" required>
-                  <span>이벤트 참가 규칙 및 환불·노쇼 규정에 동의합니다.</span>
-                </label>
-              </div>
-            </div>
-
-            <button type="submit" id="submit-btn" class="submit-btn">지인 참가 신청 완료하기</button>
-          </form>
-        </div>
-
-        <div id="success-view" class="success-container" style="display: none;">
-          <h2 class="success-title">신청이 성공적으로 접수되었습니다</h2>
-          <p class="success-text">
-            지인 동반 신청이 완료되었습니다.<br>행사 당일 뵙겠습니다. 감사합니다.
-          </p>
-        </div>
+      <div id="success-view" class="success-container" style="display: none;">
+        <h2 class="success-title">참가 신청이 접수되었습니다</h2>
+        <p class="success-text">행사 당일 안내에 따라 참석해 주세요.</p>
       </div>
     </div>
   </main>

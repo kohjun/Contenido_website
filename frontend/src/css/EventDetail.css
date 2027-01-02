@@ -1,4 +1,4 @@
-/* EventDetail.css — Contenido Event Detail (Tone-on-Tone Azure #0A84FE) */
+/* EventDetail.css — Contenido Event Detail (Unified 960px, Flat) */
 
 @font-face {
   font-family: 'GmarketSansMedium';
@@ -11,64 +11,51 @@
 .event-detail-page {
   font-family: 'GmarketSansMedium', system-ui, -apple-system, sans-serif;
   min-height: 100vh;
-  background: radial-gradient(1100px 560px at 50% -10%, #DCEBFF 0%, #EEF5FE 42%, #F7FAFF 100%);
-  padding: 20px 14px 68px;
-  color: #0B192C;
+  background: #F6F8FB;
+  padding: 20px 16px 64px;
+  color: #0F172A;
 }
 
-.event-detail-page * {
-  font-family: inherit;
-}
+.event-detail-page * { font-family: inherit; }
 
-/* 가운데 카드 */
 .event-detail-page > .ed-card {
+  max-width: 960px;
+  margin: 0 auto;
   background: #FFFFFF;
-  border-radius: 24px;
-  box-shadow: 0 14px 36px rgba(10, 48, 102, 0.09);
-  border: 1px solid #E5EFFB;
+  border-radius: 16px;
+  border: 1px solid rgba(15, 23, 42, 0.09);
   overflow: hidden;
   min-height: 0;
 }
 
 .event-detail-page .ed-card .rounded-t-xl {
-  border-top-left-radius: 24px;
-  border-top-right-radius: 24px;
+  border-top-left-radius: 16px;
+  border-top-right-radius: 16px;
 }
 
-/* 브랜드 그라데이션 버튼 */
 .event-detail-page button.ed-primary {
-  background: linear-gradient(135deg, #2B9BFF, #0A84FE);
+  background: #0A84FE;
   color: #FFFFFF;
   border: none;
-  border-radius: 12px;
-  font-weight: 700;
-  box-shadow: 0 6px 16px rgba(10, 132, 254, 0.26);
-  transition: transform 0.16s ease, box-shadow 0.16s ease;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: background-color 140ms ease;
 }
+.event-detail-page button.ed-primary:hover { background: #006FE0; }
 
-.event-detail-page button.ed-primary:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 22px rgba(10, 132, 254, 0.34);
-}
-
-/* 입력 — 라운드 + 포커스 글로우 */
 .event-detail-page textarea,
 .event-detail-page input[type="text"] {
-  border-radius: 12px;
-  border: 1.5px solid #D2E3F7;
-  background: #FAFDFE;
-  color: #0B192C;
-  transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+  border-radius: 10px;
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  background: #FFFFFF;
+  color: #0F172A;
 }
 
 .event-detail-page textarea:focus,
 .event-detail-page input[type="text"]:focus {
   border-color: #0A84FE;
-  background: #FFFFFF;
-  box-shadow: 0 0 0 4px rgba(10, 132, 254, 0.12);
+  box-shadow: 0 0 0 3px rgba(10, 132, 254, 0.18);
   outline: none;
 }
 
-.event-detail-page .ed-card img {
-  border-radius: 16px;
-}
+.event-detail-page .ed-card img { border-radius: 12px; }

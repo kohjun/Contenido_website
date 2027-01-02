@@ -1,6 +1,7 @@
 /* =====================================================================
-   Contenido Design System — Tone-on-Tone Signature Azure (#0A84FE)
-   Aligned with Google Chrome modern-web-guidance (progressive enhancement)
+   Contenido Design System — Flat, Quiet, High-Precision UI (#0A84FE)
+   Principles: No glows/gradients, fewer translucent borders, matched nested
+   corners, 5-step type scale, unified 960px page width, color for meaning.
    ===================================================================== */
 
 @font-face {
@@ -11,36 +12,13 @@
   font-display: swap;
 }
 
-/* Cross-document smooth view transitions (progressive enhancement) */
-@view-transition {
-  navigation: auto;
-}
-
-::view-transition-old(root) {
-  animation: c-vt-fade-out 160ms cubic-bezier(0.4, 0, 1, 1) both;
-}
-
-::view-transition-new(root) {
-  animation: c-vt-fade-in 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-@keyframes c-vt-fade-out {
-  from { opacity: 1; }
-  to   { opacity: 0; }
-}
-
-@keyframes c-vt-fade-in {
-  from { opacity: 0; }
-  to   { opacity: 1; }
-}
-
 :root {
   color-scheme: light;
 
-  /* ── Signature Azure Tone-on-Tone Scale (#0A84FE) ── */
+  /* ── Signature Brand Scale (#0A84FE — Used for Primary Action & Meaning Only) ── */
   --brand-50:  #F0F7FF;
-  --brand-100: #DEEEFF;
-  --brand-200: #BBDDFD;
+  --brand-100: #E0EFFF;
+  --brand-200: #BDDDFE;
   --brand-300: #87C3FC;
   --brand-400: #4AA4FE;
   --brand-500: #0A84FE;
@@ -56,62 +34,74 @@
   --c-brand-deep:   var(--brand-700);
   --c-brand-soft:   var(--brand-100);
   --c-brand-tint:   var(--brand-50);
-  --c-brand-border: var(--brand-200);
-  --c-brand-glow:   rgba(10, 132, 254, 0.22);
+  --c-brand-border: rgba(10, 132, 254, 0.24);
+  --c-brand-glow:   transparent;
 
-  /* ── Tone-on-Tone Surfaces (Azure-Tinted Cool Neutrals) ── */
-  --c-bg:            #F3F7FD;
-  --c-bg-subtle:     #EBF2FC;
-  --c-surface:       #FFFFFF;
-  --c-surface-2:     #F2F6FC;
-  --c-surface-3:     #E5EFFB;
-  --c-surface-glass: rgba(255, 255, 255, 0.88);
-  --c-surface-glass-strong: rgba(255, 255, 255, 0.94);
+  /* ── Clean Cool-Neutral Surfaces (No Beige, No Gradient Washes) ── */
+  --c-bg:                   #F6F8FB;
+  --c-bg-subtle:            #EEF2F7;
+  --c-surface:              #FFFFFF;
+  --c-surface-2:            #F2F5F9;
+  --c-surface-3:            #E8EDF5;
+  --c-surface-hover:        #F2F5FA;
+  --c-surface-glass:        rgba(255, 255, 255, 0.96);
+  --c-surface-glass-strong: rgba(255, 255, 255, 0.98);
 
-  /* ── Ink Hierarchy (Deep Navy-Slate — WCAG AA/AAA) ── */
-  --c-text:       #0C1E38;
-  --c-text-soft:  #304765;
-  --c-text-muted: #5A708D;
-  --c-text-faint: #8CA1BC;
+  /* ── Ink Hierarchy (High Contrast Slate) ── */
+  --c-text:       #0F172A;
+  --c-text-soft:  #334155;
+  --c-text-muted: #64748B;
+  --c-text-faint: #94A3B8;
 
-  /* ── Hairlines & Focus ── */
-  --c-border:        #DCE7F5;
-  --c-border-subtle: #EAF1FA;
-  --c-border-strong: #C0D4EE;
-  --c-focus-ring:    rgba(10, 132, 254, 0.28);
+  /* ── Restrained Translucent Hairlines (No Heavy Nested Boxes) ── */
+  --c-border:        rgba(15, 23, 42, 0.09);
+  --c-border-subtle: rgba(15, 23, 42, 0.06);
+  --c-border-strong: rgba(15, 23, 42, 0.16);
+  --c-focus-ring:    rgba(10, 132, 254, 0.35);
 
-  /* ── Harmonized Semantic Tokens ── */
-  --c-ok:          #0E9F6E;
-  --c-ok-bg:       #ECFDF5;
-  --c-ok-border:   #A7F3D0;
-  --c-warn:        #D97706;
-  --c-warn-bg:     #FFFBEB;
-  --c-warn-border: #FDE68A;
-  --c-danger:      #E11D48;
-  --c-danger-bg:   #FFF1F2;
-  --c-danger-border: #FECDD3;
-  --c-info:        var(--brand-500);
-  --c-info-bg:     var(--brand-50);
-  --c-info-border: var(--brand-200);
+  /* ── Semantic Status Tokens (Color = Meaning Only) ── */
+  --c-ok:            #0E9F6E;
+  --c-ok-bg:         #ECFDF5;
+  --c-ok-border:     rgba(14, 159, 110, 0.22);
+  --c-warn:          #D97706;
+  --c-warn-bg:       #FFFBEB;
+  --c-warn-border:   rgba(217, 119, 6, 0.24);
+  --c-danger:        #DC2626;
+  --c-danger-bg:     #FEF2F2;
+  --c-danger-border: rgba(220, 38, 38, 0.22);
+  --c-info:          var(--brand-500);
+  --c-info-bg:       var(--brand-50);
+  --c-info-border:   rgba(10, 132, 254, 0.2);
 
-  /* ── Tone-on-Tone Department Tokens (Office & Teams) ── */
-  --c-dept-president:  #0B2A5B;
+  /* ── Department Tokens (Office & Teams) ── */
+  --c-dept-president:  #0F172A;
   --c-dept-operation:  #0A84FE;
-  --c-dept-promotion:  #2B9BFF;
-  --c-dept-planning:   #195CD2;
+  --c-dept-promotion:  #056DE0;
+  --c-dept-planning:   #1E40AF;
 
   /* ── Brand External Tokens (Kakao Official) ── */
   --c-kakao-bg:    #FEE500;
-  --c-kakao-hover: #F5DC00;
+  --c-kakao-hover: #F2DA00;
   --c-kakao-ink:   #191600;
 
-  /* ── Radius Scale ── */
+  /* ── Unified Layout Widths ── */
+  --page-max:    960px;
+  --page-narrow: 420px;
+
+  /* ── Tight 5-Step Type Scale ── */
+  --fs-xs: 0.75rem;   /* 12px */
+  --fs-sm: 0.875rem;  /* 14px */
+  --fs-md: 1rem;      /* 16px */
+  --fs-lg: 1.25rem;   /* 20px */
+  --fs-xl: 1.625rem;  /* 26px */
+
+  /* ── Matched Nested Corner Scale (Outer = Inner + Padding) ── */
   --r-xs:   6px;
-  --r-sm:   10px;
-  --r-md:   14px;
-  --r-lg:   18px;
-  --r-xl:   24px;
-  --r-2xl:  30px;
+  --r-sm:   8px;
+  --r-md:   10px;
+  --r-lg:   16px;
+  --r-xl:   20px;
+  --r-2xl:  24px;
   --r-pill: 9999px;
 
   /* ── Spacing Scale ── */
@@ -125,72 +115,54 @@
   --sp-10: 40px;
 
   /* ── Navigation Dimensions ── */
-  --nav-top-h:    64px;
-  --nav-bottom-h: 66px;
+  --nav-top-h:    58px;
+  --nav-bottom-h: 62px;
 
-  /* ── Layered Azure-Tinted Elevation ── */
-  --sh-xs:    0 1px 2px rgba(12, 30, 56, 0.04);
-  --sh-sm:    0 2px 8px -1px rgba(12, 30, 56, 0.06), 0 1px 3px rgba(10, 132, 254, 0.04);
-  --sh-md:    0 10px 26px -6px rgba(12, 30, 56, 0.10), 0 3px 10px -2px rgba(10, 132, 254, 0.06);
-  --sh-lg:    0 22px 48px -12px rgba(12, 30, 56, 0.16), 0 6px 18px -4px rgba(10, 132, 254, 0.10);
-  --sh-brand: 0 8px 22px -4px rgba(10, 132, 254, 0.34);
+  /* ── Crisp Neutral Elevation (Zero Colored Glows) ── */
+  --sh-xs:    0 1px 2px rgba(15, 23, 42, 0.04);
+  --sh-sm:    0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.03);
+  --sh-md:    0 4px 12px rgba(15, 23, 42, 0.07);
+  --sh-lg:    0 16px 36px rgba(15, 23, 42, 0.14);
+  --sh-brand: none;
 
-  /* ── Motion & Spring Easing ── */
+  /* ── Fast, Restrained Interaction Timing ── */
   --ease:        cubic-bezier(0.22, 1, 0.36, 1);
   --ease-out:    cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-  --t-fast: 150ms;
-  --t-base: 220ms;
-  --t-slow: 360ms;
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --t-fast: 120ms;
+  --t-base: 160ms;
+  --t-slow: 220ms;
 
   /* ── Typography ── */
   --ff-base: 'GmarketSansMedium', 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
 }
 
-/* Perceptually uniform OKLCH tone-on-tone derivation in modern browsers */
-@supports (color: color-mix(in oklch, red, blue)) {
-  :root {
-    --brand-50:  color-mix(in oklch, #0A84FE 7%,  #FFFFFF);
-    --brand-100: color-mix(in oklch, #0A84FE 15%, #FFFFFF);
-    --brand-200: color-mix(in oklch, #0A84FE 30%, #FFFFFF);
-    --brand-300: color-mix(in oklch, #0A84FE 52%, #FFFFFF);
-    --brand-400: color-mix(in oklch, #0A84FE 76%, #FFFFFF);
-    --brand-600: color-mix(in oklch, #0A84FE 86%, #041A3B);
-    --brand-700: color-mix(in oklch, #0A84FE 70%, #041A3B);
-    --brand-800: color-mix(in oklch, #0A84FE 50%, #041A3B);
-    --brand-900: color-mix(in oklch, #0A84FE 32%, #041A3B);
-    --c-bg:            color-mix(in oklch, #0A84FE 4.5%, #FFFFFF);
-    --c-bg-subtle:     color-mix(in oklch, #0A84FE 8%,   #FFFFFF);
-    --c-surface-2:     color-mix(in oklch, #0A84FE 5.5%, #FFFFFF);
-    --c-surface-3:     color-mix(in oklch, #0A84FE 11%,  #FFFFFF);
-    --c-border:        color-mix(in oklch, #0A84FE 14%,  #E6ECF4);
-    --c-border-subtle: color-mix(in oklch, #0A84FE 7%,   #EFF3F8);
-    --c-border-strong: color-mix(in oklch, #0A84FE 26%,  #D7E1EE);
-    --c-brand-glow:    color-mix(in oklch, #0A84FE 24%,  transparent);
-  }
-}
-
-/* Physics-based spring timing via CSS linear() where supported */
-@supports (transition-timing-function: linear(0, 1)) {
-  :root {
-    --ease-spring: linear(
-      0, 0.009, 0.035 2.1%, 0.141, 0.281 6.7%, 0.723 12.9%, 0.938 16.7%,
-      1.017, 1.077, 1.121, 1.149 24.3%, 1.159, 1.163, 1.161, 1.154 29.9%,
-      1.129 32.8%, 1.051 39.6%, 1.017 43.1%, 0.991, 0.977 51%,
-      0.974 53.8%, 0.975 57.1%, 0.997 69.8%, 1.003 76.9%, 1.004 83.8%, 1
-    );
-  }
-}
-
-/* ── Global Ergonomics (Zero-Specificity :where() Defaults) ── */
+/* ── Global Ergonomics & Clean Scrollbar ── */
 html {
   box-sizing: border-box;
   scroll-behavior: smooth;
-  interpolate-size: allow-keywords;
-  scrollbar-color: var(--brand-200) transparent;
+  scrollbar-color: rgba(15, 23, 42, 0.22) transparent;
   scrollbar-width: thin;
   -webkit-text-size-adjust: 100%;
-  -webkit-tap-highlight-color: rgba(10, 132, 254, 0.14);
+  -webkit-tap-highlight-color: rgba(10, 132, 254, 0.1);
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(15, 23, 42, 0.18);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(15, 23, 42, 0.32);
 }
 
 @media (prefers-contrast: more) {
@@ -199,9 +171,9 @@ html {
     scrollbar-width: auto;
   }
   :root {
-    --c-border: #8EB2DF;
-    --c-border-strong: #4A82C6;
-    --c-text-muted: #2B415C;
+    --c-border: rgba(15, 23, 42, 0.28);
+    --c-border-strong: rgba(15, 23, 42, 0.48);
+    --c-text-muted: #334155;
   }
 }
 
@@ -212,6 +184,7 @@ html {
 :where(body) {
   margin: 0;
   font-family: var(--ff-base);
+  font-size: var(--fs-md);
   background-color: var(--c-bg);
   color: var(--c-text);
   line-height: 1.55;
@@ -219,12 +192,13 @@ html {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: clip;
+  word-break: keep-all;
 }
 
-/* Balanced headings & pretty paragraphs */
 :where(h1, h2, h3, h4) {
   text-wrap: balance;
   color: var(--c-text);
+  letter-spacing: -0.02em;
 }
 
 :where(p, li, dd) {
@@ -235,25 +209,27 @@ html {
   font-family: inherit;
 }
 
-/* Accessible unified focus ring */
+:where(table, td, th) {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Crisp accessible focus ring without bloom glow */
 :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
-  outline: 2.5px solid var(--c-brand);
+  outline: 2px solid var(--c-brand);
   outline-offset: 2px;
 }
 
-/* Modern Form Controls */
 :where(input, select, textarea) {
   accent-color: var(--c-brand);
 }
 
 :where(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select, textarea):user-invalid {
   border-color: var(--c-danger);
-  box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.12);
 }
 
 :where(input, select, textarea):autofill,
 :where(input, select, textarea):-webkit-autofill {
-  -webkit-box-shadow: 0 0 0 1000px var(--brand-50) inset;
+  -webkit-box-shadow: 0 0 0 1000px var(--c-surface-2) inset;
   -webkit-text-fill-color: var(--c-text);
   transition: background-color 5000s ease-in-out 0s;
 }
@@ -266,15 +242,7 @@ html {
   }
 }
 
-/* Optical text alignment for GmarketSansMedium pills, badges & buttons */
-@supports (text-box-trim: trim-both) {
-  :where(.c-pill, .c-badge, .c-btn, .c-chip, .notif-badge) {
-    text-box-trim: trim-both;
-    text-box-edge: cap alphabetic;
-  }
-}
-
-/* ── Shared Icon & Utility Primitives ── */
+/* ── Shared Icon, Skeleton & Utility Primitives ── */
 .c-icon {
   display: inline-flex;
   align-items: center;
@@ -290,7 +258,7 @@ html {
   height: 1em;
   stroke: currentColor;
   fill: none;
-  stroke-width: 2;
+  stroke-width: 1.85;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
@@ -299,19 +267,33 @@ html {
   font-variant-numeric: tabular-nums;
 }
 
+/* Unified single skeleton primitive across all loading states */
+.c-skeleton {
+  display: block;
+  background: var(--c-surface-3);
+  border-radius: var(--r-sm);
+  min-height: 16px;
+  animation: c-skeleton-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes c-skeleton-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
 .c-cv-auto {
   content-visibility: auto;
   contain-intrinsic-size: 0 280px;
 }
 
-/* ── Scroll-Driven Reading Progress Hairline (progressive enhancement) ── */
+/* Subtle flat scroll progress hairline (no gradient) */
 .c-scroll-progress {
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
-  height: 2.5px;
-  background: linear-gradient(90deg, var(--brand-400) 0%, var(--brand-500) 60%, var(--brand-600) 100%);
+  height: 2px;
+  background: var(--c-brand);
   transform-origin: 0 50%;
   scale: 0 1;
   z-index: 1200;
@@ -332,11 +314,11 @@ html {
   to   { scale: 1 1; }
 }
 
-/* ── Shared Toast & Confirm Dialog (for ui.js across ALL pages) ── */
+/* ── Shared Toast & Confirm Dialog (Flat & Restrained) ── */
 #toast-container.toast-container {
   position: fixed;
   left: 50%;
-  bottom: calc(var(--nav-bottom-h, 66px) + 18px);
+  bottom: calc(var(--nav-bottom-h, 62px) + 16px);
   translate: -50% 0;
   display: flex;
   flex-direction: column;
@@ -344,7 +326,7 @@ html {
   gap: 8px;
   z-index: 10050;
   pointer-events: none;
-  width: min(92vw, 420px);
+  width: min(92vw, 400px);
 }
 
 #toast-container .toast {
@@ -353,59 +335,42 @@ html {
   align-items: center;
   gap: 8px;
   max-width: 100%;
-  padding: 12px 18px;
-  border-radius: var(--r-pill);
-  background: var(--brand-950);
+  padding: 11px 16px;
+  border-radius: var(--r-md);
+  background: #0F172A;
   color: #FFFFFF;
   font-family: var(--ff-base);
-  font-size: 0.88rem;
+  font-size: var(--fs-sm);
   line-height: 1.4;
-  letter-spacing: -0.01em;
-  box-shadow: var(--sh-lg);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  animation: c-toast-in 240ms var(--ease-spring) both;
+  box-shadow: var(--sh-md);
 }
 
 #toast-container .toast.is-success,
 #toast-container .toast.is-ok {
   background: #065F46;
-  border-color: rgba(167, 243, 208, 0.25);
 }
 
 #toast-container .toast.is-error,
 #toast-container .toast.is-danger {
-  background: #9F1239;
-  border-color: rgba(254, 205, 211, 0.25);
+  background: #991B1B;
 }
 
 #toast-container .toast.is-warning,
 #toast-container .toast.is-warn {
   background: #92400E;
-  border-color: rgba(253, 230, 138, 0.25);
 }
 
 #toast-container .toast.is-leaving {
-  animation: c-toast-out 220ms ease forwards;
-}
-
-@keyframes c-toast-in {
-  from { opacity: 0; translate: 0 12px; scale: 0.96; }
-  to   { opacity: 1; translate: 0 0; scale: 1; }
-}
-
-@keyframes c-toast-out {
-  from { opacity: 1; translate: 0 0; scale: 1; }
-  to   { opacity: 0; translate: 0 8px; scale: 0.96; }
+  opacity: 0;
+  transition: opacity 150ms ease;
 }
 
 .modal-backdrop-v2 {
   position: fixed;
   inset: 0;
-  background: rgba(8, 28, 59, 0.48);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+  background: rgba(15, 23, 42, 0.44);
   opacity: 0;
-  transition: opacity var(--t-base) var(--ease);
+  transition: opacity var(--t-fast) ease;
   z-index: 10040;
 }
 
@@ -417,11 +382,10 @@ html {
   position: fixed;
   top: 50%;
   left: 50%;
-  translate: -50% -48%;
-  scale: 0.96;
+  translate: -50% -50%;
   opacity: 0;
-  width: min(92vw, 420px);
-  max-height: 88dvh;
+  width: min(92vw, 400px);
+  max-height: 86dvh;
   overflow: hidden;
   background: var(--c-surface);
   border: 1px solid var(--c-border);
@@ -430,30 +394,27 @@ html {
   z-index: 10045;
   font-family: var(--ff-base);
   overscroll-behavior: contain;
-  transition: opacity var(--t-base) var(--ease), translate var(--t-base) var(--ease-spring), scale var(--t-base) var(--ease-spring);
+  transition: opacity var(--t-fast) ease;
 }
 
 .modal-dialog.is-open {
   opacity: 1;
-  translate: -50% -50%;
-  scale: 1;
 }
 
 .modal-dialog .modal-header {
-  padding: 20px 22px 12px;
-  border-bottom: 1px solid var(--c-border-subtle);
+  padding: 20px 20px 12px;
 }
 
 .modal-dialog .modal-title {
   margin: 0;
-  font-size: 1.05rem;
+  font-size: var(--fs-md);
   color: var(--c-text);
-  line-height: 1.35;
+  line-height: 1.4;
 }
 
 .modal-dialog .modal-body {
-  padding: 16px 22px;
-  font-size: 0.92rem;
+  padding: 4px 20px 18px;
+  font-size: var(--fs-sm);
   color: var(--c-text-soft);
   line-height: 1.6;
   max-height: 60dvh;
@@ -464,9 +425,8 @@ html {
   display: flex;
   justify-content: flex-end;
   gap: 8px;
-  padding: 12px 22px 18px;
+  padding: 12px 20px 16px;
   border-top: 1px solid var(--c-border-subtle);
-  background: var(--c-surface-2);
 }
 
 .modal-dialog .btn {
@@ -474,48 +434,43 @@ html {
   align-items: center;
   justify-content: center;
   gap: 6px;
-  min-height: 40px;
-  padding: 0 18px;
+  min-height: 38px;
+  padding: 0 16px;
   border-radius: var(--r-md);
   border: 1px solid transparent;
-  font-size: 0.88rem;
+  font-size: var(--fs-sm);
   font-weight: 600;
   cursor: pointer;
-  transition: background-color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease), translate var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease);
+  transition: background-color var(--t-fast) ease, border-color var(--t-fast) ease, color var(--t-fast) ease;
 }
 
 .modal-dialog .btn-ghost {
-  background: var(--c-surface);
+  background: transparent;
   color: var(--c-text-soft);
-  border-color: var(--c-border);
+  border-color: var(--c-border-strong);
 }
 
 .modal-dialog .btn-ghost:hover {
-  background: var(--brand-50);
-  color: var(--c-brand-strong);
-  border-color: var(--brand-200);
+  background: var(--c-surface-2);
+  color: var(--c-text);
 }
 
 .modal-dialog .btn-primary {
   background: var(--c-brand);
   color: #FFFFFF;
-  box-shadow: var(--sh-brand);
 }
 
 .modal-dialog .btn-primary:hover {
   background: var(--c-brand-strong);
-  translate: 0 -1px;
 }
 
 .modal-dialog .btn-danger {
   background: var(--c-danger);
   color: #FFFFFF;
-  box-shadow: 0 6px 16px rgba(225, 29, 72, 0.28);
 }
 
 .modal-dialog .btn-danger:hover {
-  background: #BE123C;
-  translate: 0 -1px;
+  background: #B91C1C;
 }
 
 /* ── Reduced Motion ── */
@@ -525,9 +480,5 @@ html {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
-  }
-  ::view-transition-old(root),
-  ::view-transition-new(root) {
-    animation: none !important;
   }
 }

@@ -72,8 +72,8 @@ html, body {
 }
 
 body {
-  background: linear-gradient(180deg, var(--c-bg) 0%, #FAFCFF 100%);
-  color: var(--c-text);
+  background: var(--c-bg, #F6F8FB);
+  color: var(--c-text, #0F172A);
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   font-size: 16px;
@@ -131,29 +131,26 @@ input, select, textarea {
 
 .hr-stat-card {
   background: var(--c-surface);
-  border: 1px solid var(--c-border-soft);
-  border-radius: var(--r-lg);
-  padding: var(--sp-4);
-  box-shadow: var(--sh-sm);
-  transition: var(--t-base);
+  border: 1px solid rgba(15, 23, 42, 0.09);
+  border-radius: var(--r-md, 10px);
+  padding: 14px 16px;
 }
 
 .hr-stat-card:hover {
-  border-color: var(--c-brand-soft);
-  transform: translateY(-1px);
-  box-shadow: var(--sh-md);
+  border-color: rgba(15, 23, 42, 0.16);
 }
 
 .hr-stat-label {
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   color: var(--c-text-muted);
-  margin-bottom: var(--sp-1);
+  margin-bottom: 4px;
 }
 
 .hr-stat-value {
-  font-size: 1.6rem;
+  font-size: 1.5rem;
   color: var(--c-text);
   font-weight: 700;
+  font-variant-numeric: tabular-nums;
 }
 
 .hr-stat-value.brand {
@@ -163,29 +160,29 @@ input, select, textarea {
 /* ───────── filter card ───────── */
 .filter-card {
   background: var(--c-surface);
-  border: 1px solid var(--c-border-soft);
-  border-radius: var(--r-xl);
-  padding: var(--sp-5);
-  margin-bottom: var(--sp-5);
-  box-shadow: var(--sh-sm);
+  border: 1px solid rgba(15, 23, 42, 0.09);
+  border-radius: var(--r-lg, 16px);
+  padding: 18px 20px;
+  margin-bottom: 18px;
 }
 
 .filter-card-title {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: var(--sp-4);
+  margin-bottom: 14px;
 }
 
 .filter-card-title h2 {
   margin: 0;
-  font-size: 1rem;
+  font-size: 0.96rem;
   color: var(--c-text);
 }
 
 .filter-card-title .filter-counter {
-  font-size: 0.85rem;
+  font-size: 0.84rem;
   color: var(--c-text-muted);
+  font-variant-numeric: tabular-nums;
 }
 
 .filter-card-title .filter-counter b {
@@ -195,8 +192,8 @@ input, select, textarea {
 /* search row */
 .search-row {
   display: flex;
-  gap: var(--sp-2);
-  margin-bottom: var(--sp-4);
+  gap: 8px;
+  margin-bottom: 14px;
 }
 
 .search-input-wrap {
@@ -204,45 +201,33 @@ input, select, textarea {
   position: relative;
 }
 
-.search-input-wrap::before {
-  content: "🔍";
-  position: absolute;
-  left: 14px;
-  top: 50%;
-  transform: translateY(-50%);
-  pointer-events: none;
-  font-size: 0.9rem;
-  opacity: 0.6;
-}
-
 .search-input {
   width: 100%;
-  padding: 12px 14px 12px 40px;
-  border: 1.5px solid var(--c-border);
-  border-radius: var(--r-md);
+  padding: 10px 13px;
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  border-radius: var(--r-sm, 8px);
   background: var(--c-surface);
   color: var(--c-text);
-  transition: var(--t-fast);
+  transition: border-color 140ms ease;
   outline: none;
 }
 
 .search-input:focus {
   border-color: var(--c-brand);
-  background: var(--c-brand-tint);
 }
 
 .search-clear {
-  padding: 12px 18px;
-  border: none;
-  border-radius: var(--r-md);
-  background: var(--c-surface-2);
+  padding: 10px 14px;
+  border: 1px solid rgba(15, 23, 42, 0.13);
+  border-radius: var(--r-sm, 8px);
+  background: var(--c-surface);
   color: var(--c-text-muted);
   font-weight: 600;
-  transition: var(--t-fast);
+  font-size: 0.85rem;
 }
 
 .search-clear:hover {
-  background: var(--c-border);
+  background: var(--c-surface-2);
   color: var(--c-text);
 }
 
@@ -441,24 +426,24 @@ input, select, textarea {
 /* ───────── table ───────── */
 .user-table-wrap {
   background: var(--c-surface);
-  border: 1px solid var(--c-border-soft);
-  border-radius: var(--r-xl);
+  border: 1px solid rgba(15, 23, 42, 0.09);
+  border-radius: var(--r-lg, 16px);
   overflow: hidden;
-  box-shadow: var(--sh-sm);
 }
 
 .user-table {
   width: 100%;
   border-collapse: separate;
   border-spacing: 0;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
+  font-variant-numeric: tabular-nums;
 }
 
 .user-table th,
 .user-table td {
-  padding: var(--sp-3) var(--sp-3);
+  padding: 11px 12px;
   text-align: center;
-  border-bottom: 1px solid var(--c-border-soft);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.06);
   vertical-align: middle;
 }
 

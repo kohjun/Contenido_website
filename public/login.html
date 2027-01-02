@@ -3,185 +3,151 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>로그인 · Contenido</title>
+  <title>로그인 - Contenido</title>
   <link rel="icon" href="/images/Contenido_Logo.ico" type="image/x-icon">
-  <link rel="stylesheet" href="/css/design-system.css?v=20261119">
+  <link rel="stylesheet" href="/css/design-system.css?v=20270102_3">
   <style>
     body {
-      position: relative;
-      overflow-x: clip;
-      background:
-        radial-gradient(900px 520px at 50% -12%, var(--brand-100) 0%, var(--c-bg) 52%, #FFFFFF 100%);
-      color: var(--c-text);
+      background: var(--c-bg, #F6F8FB);
+      color: var(--c-text, #0F172A);
       min-height: 100dvh;
       font-size: 16px;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 24px 18px;
+      padding: 24px 16px;
     }
-    /* Tone-on-tone Azure ambient glow orbs */
-    body::before, body::after {
-      content: "";
-      position: fixed;
-      border-radius: 50%;
-      filter: blur(72px);
-      z-index: 0;
-      pointer-events: none;
-    }
-    body::before { width: 340px; height: 340px; background: var(--brand-300); opacity: 0.42; top: -90px; left: -90px; }
-    body::after  { width: 300px; height: 300px; background: var(--brand-200); opacity: 0.52; bottom: -100px; right: -80px; }
 
     .auth-card {
-      position: relative;
-      z-index: 1;
       width: 100%;
-      max-width: 432px;
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-radius: var(--r-2xl);
-      padding: 36px 30px 28px;
-      box-shadow: var(--sh-lg);
-      border: 1px solid var(--c-border);
+      max-width: var(--page-narrow, 420px);
+      background: var(--c-surface, #FFFFFF);
+      border-radius: var(--r-lg, 16px);
+      padding: 32px 28px 26px;
+      border: 1px solid var(--c-border, rgba(15, 23, 42, 0.09));
     }
 
-    .auth-hero { text-align: center; margin-bottom: 26px; }
-    .auth-emblem {
-      width: 54px;
-      height: 54px;
-      margin: 0 auto 12px;
-      border-radius: 16px;
-      background: linear-gradient(135deg, var(--brand-400) 0%, var(--brand-600) 100%);
-      color: #FFFFFF;
+    .auth-hero {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .auth-logo-link {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      box-shadow: var(--sh-brand);
+      margin-bottom: 14px;
     }
-    .auth-hero .logo {
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: var(--c-brand);
-      letter-spacing: 0.14em;
+    .auth-logo {
+      width: 44px;
+      height: 44px;
+      object-fit: contain;
+      display: block;
     }
     .auth-hero h1 {
-      margin: 8px 0 6px;
-      font-size: 1.48rem;
-      letter-spacing: -0.02em;
+      margin: 0;
+      font-size: var(--fs-xl, 1.45rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
       color: var(--c-text);
     }
-    .auth-hero p {
-      margin: 0;
-      color: var(--c-text-muted);
-      font-size: 0.88rem;
-      line-height: 1.55;
-    }
 
-    .field { margin-bottom: 15px; }
+    .field { margin-bottom: 14px; }
     .field label {
       display: block;
       font-size: 0.82rem;
       color: var(--c-text-soft);
-      font-weight: 700;
-      margin-bottom: 7px;
-      padding-left: 2px;
+      font-weight: 600;
+      margin-bottom: 6px;
     }
     .input {
       width: 100%;
-      padding: 13px 15px;
-      border: 1.5px solid var(--c-border);
-      border-radius: var(--r-md);
-      background: var(--c-surface-2);
+      padding: 11px 13px;
+      border: 1px solid rgba(15, 23, 42, 0.14);
+      border-radius: var(--r-md, 10px);
+      background: var(--c-surface);
       color: var(--c-text);
-      font-size: 0.96rem;
+      font-size: 0.94rem;
       outline: none;
-      transition: border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
+      transition: border-color 140ms ease, box-shadow 140ms ease;
     }
+    .input:hover { border-color: rgba(15, 23, 42, 0.24); }
     .input:focus {
       border-color: var(--c-brand);
-      background: var(--c-surface);
-      box-shadow: 0 0 0 4px var(--c-focus-ring);
+      box-shadow: 0 0 0 3px var(--c-focus-ring);
     }
     .input::placeholder { color: var(--c-text-faint); }
 
     .submit-btn {
       width: 100%;
-      padding: 15px;
-      margin-top: 8px;
+      padding: 12px 16px;
+      margin-top: 6px;
       border: none;
-      border-radius: var(--r-md);
-      background: linear-gradient(135deg, var(--brand-500) 0%, var(--brand-600) 100%);
+      border-radius: var(--r-md, 10px);
+      background: var(--c-brand, #0A84FE);
       color: #FFFFFF;
-      font-size: 0.98rem;
-      font-weight: 700;
+      font-size: 0.94rem;
+      font-weight: 600;
       cursor: pointer;
-      box-shadow: var(--sh-brand);
-      transition: translate 160ms ease, box-shadow 160ms ease;
+      transition: background-color 140ms ease;
     }
-    .submit-btn:hover:not(:disabled) {
-      translate: 0 -1.5px;
-      box-shadow: 0 12px 26px rgba(10, 132, 254, 0.38);
-    }
-    .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .submit-btn:hover:not(:disabled) { background: var(--c-brand-hover, #006FE0); }
+    .submit-btn:disabled { opacity: 0.55; cursor: not-allowed; }
 
     .divider {
       display: flex;
       align-items: center;
       gap: 12px;
-      margin: 20px 0;
+      margin: 18px 0;
       color: var(--c-text-faint);
       font-size: 0.78rem;
     }
-    .divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: var(--c-border); }
+    .divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: var(--c-border-subtle); }
 
     .kakao-btn {
       width: 100%;
-      padding: 14px 16px;
+      padding: 12px 16px;
       border: none;
-      border-radius: var(--r-md);
-      background: var(--c-kakao-bg);
-      color: var(--c-kakao-ink);
-      font-size: 0.96rem;
+      border-radius: var(--r-md, 10px);
+      background: var(--c-kakao-bg, #FEE500);
+      color: var(--c-kakao-ink, #191600);
+      font-size: 0.94rem;
       font-weight: 700;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 9px;
-      box-shadow: 0 6px 16px rgba(254, 229, 0, 0.34);
-      transition: background-color 160ms ease, translate 160ms ease;
+      gap: 8px;
+      transition: background-color 140ms ease;
     }
-    .kakao-btn:hover { background: var(--c-kakao-hover); translate: 0 -1.5px; }
+    .kakao-btn:hover { background: var(--c-kakao-hover, #F5DC00); }
 
     .auth-foot {
-      margin-top: 22px;
+      margin-top: 20px;
       text-align: center;
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       color: var(--c-text-muted);
       display: flex;
       flex-direction: column;
       gap: 8px;
     }
-    .auth-foot a { color: var(--c-brand); font-weight: 700; text-decoration: none; }
+    .auth-foot a { color: var(--c-brand); font-weight: 600; text-decoration: none; }
     .auth-foot a:hover { text-decoration: underline; }
-    .auth-home-link { font-size: 0.8rem; color: var(--c-text-faint) !important; font-weight: 500 !important; }
-    .auth-home-link:hover { color: var(--c-brand) !important; }
+    .auth-home-link { font-size: 0.8rem; color: var(--c-text-muted) !important; font-weight: 500 !important; }
+    .auth-home-link:hover { color: var(--c-text) !important; }
 
     .toast {
       position: fixed;
-      bottom: 28px;
+      bottom: 24px;
       left: 50%;
-      translate: -50% 18px;
-      background: var(--brand-950);
+      translate: -50% 10px;
+      background: #0F172A;
       color: #FFFFFF;
-      padding: 13px 22px;
-      border-radius: var(--r-pill);
-      font-size: 0.88rem;
-      box-shadow: var(--sh-lg);
+      padding: 11px 18px;
+      border-radius: var(--r-md, 10px);
+      font-size: 0.86rem;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 200ms ease, translate 200ms var(--ease-spring);
+      transition: opacity 160ms ease, translate 160ms ease;
       z-index: 1100;
       max-width: 90vw;
     }
@@ -190,7 +156,7 @@
     .toast.success { background: var(--c-ok); }
 
     @media (max-width: 480px) {
-      .auth-card { padding: 30px 22px 24px; border-radius: var(--r-xl); }
+      .auth-card { padding: 26px 20px 22px; }
       .input { font-size: 16px; }
     }
   </style>
@@ -198,12 +164,10 @@
 <body>
   <main class="auth-card">
     <div class="auth-hero">
-      <div class="auth-emblem" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
-      </div>
-      <div class="logo">CONTENIDO</div>
-      <h1>다시 만나서 반가워요</h1>
-      <p>이메일로 로그인하거나<br>카카오로 간편하게 시작하세요</p>
+      <a href="/" class="auth-logo-link" aria-label="Contenido 홈">
+        <img src="/images/Contenido_Logo.png" alt="Contenido" class="auth-logo" />
+      </a>
+      <h1>로그인</h1>
     </div>
 
     <form id="login-form" autocomplete="on">
@@ -213,21 +177,21 @@
       </div>
       <div class="field">
         <label for="password">비밀번호</label>
-        <input class="input" type="password" id="password" name="password" placeholder="비밀번호를 입력하세요" autocomplete="current-password" enterkeyhint="done" required>
+        <input class="input" type="password" id="password" name="password" placeholder="비밀번호 입력" autocomplete="current-password" enterkeyhint="done" required>
       </div>
-      <button type="submit" class="submit-btn" id="submit-btn">로그인</button>
+      <button type="submit" class="submit-btn" id="submit-btn">이메일로 로그인</button>
     </form>
 
     <div class="divider">또는</div>
 
     <button type="button" class="kakao-btn" onclick="window.location.href='/auth/kakao?state=' + encodeURIComponent(location.origin + '/events.html')">
-      <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M12 3C6.48 3 2 6.48 2 10.77c0 2.77 1.84 5.2 4.61 6.57-.2.73-.73 2.66-.84 3.07-.13.5.18.5.39.36.16-.11 2.55-1.73 3.59-2.43.73.11 1.48.17 2.25.17 5.52 0 10-3.48 10-7.74C22 6.48 17.52 3 12 3z"/></svg>
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 3C6.48 3 2 6.48 2 10.77c0 2.77 1.84 5.2 4.61 6.57-.2.73-.73 2.66-.84 3.07-.13.5.18.5.39.36.16-.11 2.55-1.73 3.59-2.43.73.11 1.48.17 2.25.17 5.52 0 10-3.48 10-7.74C22 6.48 17.52 3 12 3z"/></svg>
       <span>카카오로 로그인</span>
     </button>
 
     <div class="auth-foot">
-      <div>아직 계정이 없으신가요? <a href="/register.html">회원가입</a></div>
-      <a href="/" class="auth-home-link">홈으로 돌아가기</a>
+      <div>계정이 없으신가요? <a href="/register.html">회원가입</a></div>
+      <a href="/" class="auth-home-link">홈으로 이동</a>
     </div>
   </main>
 
@@ -249,7 +213,7 @@
       const password = document.getElementById('password').value;
       const btn = document.getElementById('submit-btn');
       btn.disabled = true;
-      btn.textContent = '로그인 중…';
+      btn.textContent = '로그인 중...';
       try {
         const res = await fetch('/auth/login', {
           method: 'POST',
@@ -259,17 +223,16 @@
         });
         const data = await res.json();
         if (res.ok) {
-          toast('로그인되었습니다', 'success');
-          setTimeout(() => { window.location.href = data.redirectUrl || '/events.html'; }, 600);
+          window.location.href = data.redirectUrl || '/events.html';
         } else {
-          toast(data.message || '로그인에 실패했습니다', 'error');
+          toast(data.message || '이메일 또는 비밀번호가 올바르지 않습니다.', 'error');
           btn.disabled = false;
-          btn.textContent = '로그인';
+          btn.textContent = '이메일로 로그인';
         }
       } catch (err) {
-        toast('네트워크 오류가 발생했습니다', 'error');
+        toast('서버 연결에 실패했습니다. 잠시 후 다시 시도해 주세요.', 'error');
         btn.disabled = false;
-        btn.textContent = '로그인';
+        btn.textContent = '이메일로 로그인';
       }
     });
   </script>

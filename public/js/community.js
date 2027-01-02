@@ -5,7 +5,27 @@ let currentSort = 'recent';
 let currentSearch = '';
 let searchTimeout = null;
 
+function syncCommunityUrl() {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    if (currentSort && currentSort !== 'recent') params.set('sort', currentSort);
+    else params.delete('sort');
+    if (currentSearch) params.set('q', currentSearch);
+    else params.delete('q');
+    if (currentPage > 1) params.set('page', String(currentPage));
+    else params.delete('page');
+    const qs = params.toString();
+    window.history.replaceState(null, '', `${window.location.pathname}${qs ? `?${qs}` : ''}`);
+  } catch (_) {}
+}
+
 document.addEventListener('DOMContentLoaded', async () => {
+  const urlParams = new URLSearchParams(window.location.search);
+  if (urlParams.get('sort') === 'popular') currentSort = 'popular';
+  currentSearch = (urlParams.get('q') || '').trim();
+  const pageParam = parseInt(urlParams.get('page'), 10);
+  if (!isNaN(pageParam) && pageParam >= 1) currentPage = pageParam;
+
   // Verify token/session
   const authenticated = await AuthModule.verifyToken();
   if (!authenticated) {
@@ -23,7 +43,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   // Setup UI constraints for active vs inactive users
   if (!currentUser.active) {
     const writeCard = document.getElementById('write-card-container');
-    writeCard.innerHTML = `<div class="active-user-only-notice">⚠️ 정식 승인(활성)된 회원만 자유게시판에 글과 댓글을 작성할 수 있습니다. (가입 대기중인 회원은 읽기만 가능)</div>`;
+    writeCard.innerHTML = `<div class="active-user-only-notice">승인된 활동부원만 글과 댓글을 작성할 수 있습니다.</div>`;
   } else {
     document.getElementById('post-create-form').addEventListener('submit', handlePostSubmit);
   }
@@ -69,10 +89,13 @@ document.addEventListener('DOMContentLoaded', async () => {
   // Search trigger on button click or Enter key
   const searchInput = document.getElementById('board-search-input');
   const searchBtn = document.getElementById('btn-board-search');
+  if (searchInput && currentSearch) searchInput.value = currentSearch;
 
   const executeSearch = () => {
     if (searchInput) {
       currentSearch = searchInput.value.trim();
+      currentPage = 1;
+      syncCommunityUrl();
       loadPosts(1);
     }
   };
@@ -93,19 +116,32 @@ document.addEventListener('DOMContentLoaded', async () => {
   const tabRecent = document.getElementById('tab-recent');
   const tabPopular = document.getElementById('tab-popular');
   if (tabRecent && tabPopular) {
+    tabRecent.classList.toggle('active', currentSort === 'recent');
+    tabPopular.classList.toggle('active', currentSort === 'popular');
+    tabRecent.setAttribute('aria-selected', currentSort === 'recent' ? 'true' : 'false');
+    tabPopular.setAttribute('aria-selected', currentSort === 'popular' ? 'true' : 'false');
+
     tabRecent.addEventListener('click', () => {
       if (currentSort === 'recent') return;
       currentSort = 'recent';
+      currentPage = 1;
       tabRecent.classList.add('active');
       tabPopular.classList.remove('active');
+      tabRecent.setAttribute('aria-selected', 'true');
+      tabPopular.setAttribute('aria-selected', 'false');
+      syncCommunityUrl();
       loadPosts(1);
     });
 
     tabPopular.addEventListener('click', () => {
       if (currentSort === 'popular') return;
       currentSort = 'popular';
+      currentPage = 1;
       tabPopular.classList.add('active');
       tabRecent.classList.remove('active');
+      tabPopular.setAttribute('aria-selected', 'true');
+      tabRecent.setAttribute('aria-selected', 'false');
+      syncCommunityUrl();
       loadPosts(1);
     });
   }
@@ -113,13 +149,17 @@ document.addEventListener('DOMContentLoaded', async () => {
   // Pagination handlers
   document.getElementById('prev-page').addEventListener('click', () => {
     if (currentPage > 1) {
-      loadPosts(currentPage - 1);
+      currentPage--;
+      syncCommunityUrl();
+      loadPosts(currentPage);
     }
   });
 
   document.getElementById('next-page').addEventListener('click', () => {
     if (currentPage < totalPages) {
-      loadPosts(currentPage + 1);
+      currentPage++;
+      syncCommunityUrl();
+      loadPosts(currentPage);
     }
   });
 
@@ -131,8 +171,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
   });
 
-  // Load first page of posts
-  loadPosts(1);
+  // Load initial page of posts
+  loadPosts(currentPage);
 });
 
 /* =========================================================================
@@ -159,24 +199,19 @@ async function loadPosts(page = 1) {
 function renderPosts(posts) {
   const feed = document.getElementById('posts-feed');
   if (!posts || posts.length === 0) {
-    feed.innerHTML = '<div style="text-align: center; color: var(--c-text-muted); padding: 40px 0;">등록된 게시글이 없습니다. 첫 글을 작성해보세요!</div>';
+    feed.innerHTML = '<div style="text-align: center; color: var(--c-text-muted); padding: 40px 0;">등록된 게시글이 없습니다.</div>';
     return;
   }
+
+  const likeSvg = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>';
+  const commentSvg = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>';
 
   feed.innerHTML = posts.map(post => {
     const dateStr = formatDate(post.createdAt);
     const imageTag = post.image ? `<img src="${post.image}" class="post-thumb" alt="thumbnail" />` : '';
-    const authorClass = post.authorName === '익명' ? 'post-author' : 'post-author not-anon';
 
     return `
       <div class="post-card" data-id="${post._id}">
-        <div class="post-header">
-          <div class="post-header-left">
-            <span class="post-avatar">👤</span>
-            <span class="${authorClass}">${escapeHtml(post.authorName)}</span>
-            <span class="post-time">${dateStr}</span>
-          </div>
-        </div>
         <h3 class="post-title">${escapeHtml(post.title)}</h3>
         <div class="post-body-wrap">
           <p class="post-summary">${escapeHtml(post.content)}</p>
@@ -189,14 +224,9 @@ function renderPosts(posts) {
             ` : ''}
           </div>
           <div class="post-stats">
-            ${post.likesCount > 0 ? `
-              <span class="meta-item liked" data-post-like-id="${post._id}">👍 ${post.likesCount}</span>
-              <span class="meta-sep">|</span>
-            ` : ''}
-            <span class="meta-item commented">💬 ${post.commentsCount}</span>
-            <span class="meta-sep">|</span>
+            ${post.likesCount > 0 ? `<span class="meta-item liked" data-post-like-id="${post._id}">${likeSvg}<span>${post.likesCount}</span></span>` : ''}
+            <span class="meta-item commented">${commentSvg}<span>${post.commentsCount}</span></span>
             <span class="meta-item">${dateStr}</span>
-            <span class="meta-sep">|</span>
             <span class="meta-item">${escapeHtml(post.authorName)}</span>
           </div>
         </div>
@@ -224,7 +254,7 @@ function renderPagination() {
   const nextBtn = document.getElementById('next-page');
   const infoSpan = document.getElementById('page-info');
 
-  infoSpan.textContent = `페이지 ${currentPage} / ${totalPages || 1}`;
+  infoSpan.textContent = `${currentPage} / ${totalPages || 1}`;
 
   prevBtn.disabled = currentPage <= 1;
   nextBtn.disabled = currentPage >= totalPages;

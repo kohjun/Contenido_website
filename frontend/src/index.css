@@ -1,4 +1,4 @@
-/* Contenido Frontend SPA — Signature Azure (#0A84FE) Tone-on-Tone + modern-web-guidance */
+/* Contenido Frontend SPA — Unified Flat Calm Design System */
 
 @font-face {
   font-family: 'GmarketSansMedium';
@@ -8,41 +8,33 @@
   font-display: swap;
 }
 
-@view-transition {
-  navigation: auto;
-}
-
 :root {
-  /* Signature Azure Scale */
   --brand-50:  #EEF6FF;
-  --brand-100: #D8ECFF;
+  --brand-100: #DCEEFF;
   --brand-200: #B4D9FF;
   --brand-300: #80BEFF;
   --brand-400: #419EFF;
   --brand-500: #0A84FE;
-  --brand-600: #0068D6;
-  --brand-700: #005EC4;
+  --brand-600: #006FE0;
+  --brand-700: #0062CC;
   --brand-800: #004799;
-  --brand-900: #0B2A5B;
-  --brand-950: #071A38;
+  --brand-900: #0F172A;
+  --brand-950: #020617;
 
-  /* Surfaces & Ink */
-  --surface-canvas: #F4F8FE;
+  --surface-canvas: #F6F8FB;
   --surface-card:   #FFFFFF;
-  --surface-muted:  #EEF5FD;
-  --ink-900:        #0B192C;
-  --ink-700:        #2E3F54;
-  --ink-600:        #516278;
+  --surface-muted:  #F4F7FA;
+  --ink-900:        #0F172A;
+  --ink-700:        #334155;
+  --ink-600:        #475569;
   --ink-500:        #64748B;
-  --ink-400:        #8A9BB0;
-  --border-subtle:  #E5EFFB;
-  --border-default: #D2E3F7;
-
-  /* Motion */
-  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --ink-400:        #94A3B8;
+  --border-subtle:  rgba(15, 23, 42, 0.06);
+  --border-default: rgba(15, 23, 42, 0.09);
+  --page-max:       960px;
 
   font-family: 'GmarketSansMedium', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-  line-height: 1.5;
+  line-height: 1.55;
   font-weight: 400;
   color-scheme: light;
   color: var(--ink-900);
@@ -55,27 +47,6 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
-@supports (color: color-mix(in oklch, #0A84FE 50%, white)) {
-  :root {
-    --brand-50:  color-mix(in oklch, #0A84FE 7%, white);
-    --brand-100: color-mix(in oklch, #0A84FE 16%, white);
-    --brand-200: color-mix(in oklch, #0A84FE 30%, white);
-    --brand-600: color-mix(in oklch, #0A84FE 84%, #002352);
-    --brand-900: color-mix(in oklch, #0A84FE 36%, #050F24);
-  }
-}
-
-@supports (animation-timing-function: linear(0, 1)) {
-  :root {
-    --ease-spring: linear(
-      0, 0.009, 0.035 2.1%, 0.141, 0.281 6.7%, 0.723 12.9%, 0.938 16.7%,
-      1.017, 1.077, 1.121, 1.149 24.3%, 1.159, 1.163, 1.161, 1.154 29.9%,
-      1.129 32.8%, 1.051 39.6%, 1.017 43.1%, 0.991, 0.977 51%, 0.974 53.8%,
-      0.975 57.1%, 0.997 69.8%, 1.003 76.9%, 1.004 83.8%, 1
-    );
-  }
-}
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -84,9 +55,17 @@
   html {
     color-scheme: light;
     background-color: var(--surface-canvas);
-    scrollbar-color: #B4D9FF #EEF6FF;
+    scrollbar-color: rgba(15, 23, 42, 0.22) transparent;
     scrollbar-width: thin;
   }
+
+  ::-webkit-scrollbar { width: 7px; height: 7px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(15, 23, 42, 0.18);
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(15, 23, 42, 0.34); }
 
   body {
     margin: 0;
@@ -95,6 +74,7 @@
     font-family: 'GmarketSansMedium', system-ui, -apple-system, sans-serif;
     color: var(--ink-900);
     background-color: var(--surface-canvas);
+    word-break: keep-all;
   }
 
   #root {
@@ -107,38 +87,33 @@
     font-family: 'GmarketSansMedium', system-ui, -apple-system, sans-serif;
   }
 
-  h1, h2, h3 {
-    text-wrap: balance;
-  }
-
-  p {
-    text-wrap: pretty;
-  }
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
 
   a {
-    color: var(--brand-600);
+    color: var(--brand-500);
     text-decoration: none;
   }
-
-  a:hover {
-    color: var(--brand-700);
-  }
+  a:hover { color: var(--brand-600); }
 
   button:focus-visible,
   a:focus-visible,
   input:focus-visible,
   select:focus-visible,
   textarea:focus-visible {
-    outline: 2.5px solid var(--brand-500);
+    outline: 2px solid var(--brand-500);
     outline-offset: 2px;
   }
 }
 
-@media (prefers-contrast: more) {
-  html {
-    scrollbar-color: auto;
-    scrollbar-width: auto;
-  }
+@keyframes cSkeletonPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+.c-skeleton {
+  background: #E8EEF5;
+  border-radius: 8px;
+  animation: cSkeletonPulse 1.4s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -3,23 +3,20 @@
    ========================================================================= */
 
 body {
-  background:
-    radial-gradient(640px 380px at 8% 0%, var(--brand-100, #DEEEFF) 0%, transparent 65%),
-    var(--c-bg, #F3F7FD);
-  color: var(--c-text, #0C1E38);
+  background: var(--c-bg, #F6F8FB);
+  color: var(--c-text, #0F172A);
   font-family: var(--ff-base, 'GmarketSansMedium', sans-serif);
 }
 
-/* ── 1) Container & Layout ── */
+/* ── 1) Container & Layout (Unified 960px) ── */
 .container {
-  width: min(calc(100% - 28px), 780px);
-  max-width: 780px;
-  margin: calc(var(--nav-top-h, 64px) + 20px) auto calc(var(--nav-bottom-h, 66px) + 28px);
-  padding: clamp(20px, 3vw, 30px);
-  background: var(--c-surface);
-  border: 1px solid var(--c-border);
-  border-radius: var(--r-xl, 24px);
-  box-shadow: var(--sh-md);
+  width: min(calc(100% - 32px), var(--page-max, 960px));
+  max-width: var(--page-max, 960px);
+  margin: calc(var(--nav-top-h, 60px) + 20px) auto calc(var(--nav-bottom-h, 64px) + 28px);
+  padding: clamp(20px, 3vw, 32px);
+  background: var(--c-surface, #FFFFFF);
+  border: 1px solid var(--c-border, rgba(15, 23, 42, 0.09));
+  border-radius: var(--r-lg, 16px);
   position: relative;
   min-height: auto;
 }
@@ -87,25 +84,23 @@ body {
 
 .share-button {
   cursor: pointer;
-  border: 1px solid var(--brand-200);
-  background: var(--brand-50);
-  color: var(--c-brand);
+  border: 1px solid rgba(15, 23, 42, 0.13);
+  background: var(--c-surface);
+  color: var(--c-text-soft);
   padding: 0;
-  border-radius: 12px;
+  border-radius: var(--r-sm, 8px);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 42px;
-  height: 42px;
-  transition: background-color 160ms ease, color 160ms ease, scale 160ms var(--ease-spring), box-shadow 160ms ease;
+  width: 38px;
+  height: 38px;
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
 }
 
 .share-button:hover {
-  background: var(--c-brand);
-  color: #FFFFFF;
-  border-color: var(--c-brand);
-  scale: 1.05;
-  box-shadow: var(--sh-brand);
+  background: var(--c-surface-2);
+  color: var(--c-text);
+  border-color: rgba(15, 23, 42, 0.25);
 }
 
 /* ── 4) Metadata Info Grid ── */
@@ -128,10 +123,9 @@ body {
   gap: 12px;
   padding: 12px 14px;
   background: var(--c-surface-2);
-  border: 1px solid var(--c-border-subtle);
-  border-radius: var(--r-md, 14px);
+  border-radius: var(--r-md, 10px);
   color: var(--c-text);
-  font-size: 0.92rem;
+  font-size: 0.9rem;
 }
 
 .info-row--full {
@@ -140,16 +134,15 @@ body {
 
 .info-row--tags {
   background: transparent;
-  border: none;
   padding: 2px 0;
 }
 
 .info-icon-badge {
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
-  background: var(--brand-100);
-  color: var(--c-brand);
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--c-surface);
+  color: var(--c-text-muted);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -189,9 +182,8 @@ img.info-icon,
 /* ── 5) Event Contents Card ── */
 .event-contents-section {
   background: var(--c-surface-2);
-  border: 1px solid var(--c-border);
-  border-radius: var(--r-lg, 18px);
-  padding: 20px;
+  border-radius: var(--r-md, 10px);
+  padding: 18px 20px;
   margin-top: 2px;
 }
 
@@ -199,12 +191,12 @@ img.info-icon,
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  font-size: 0.88rem;
+  font-size: 0.86rem;
   font-weight: 700;
-  color: var(--brand-700);
-  margin-bottom: 12px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--c-border);
+  color: var(--c-text);
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--c-border-subtle);
   width: 100%;
 }
 
@@ -212,20 +204,19 @@ img.info-icon,
 #event-contents {
   white-space: pre-wrap;
   word-break: break-word;
-  font-size: 0.94rem;
+  font-size: 0.92rem;
   line-height: 1.72;
   color: var(--c-text-soft);
 }
 
 /* ── 6) Refund Policy Card ── */
 .refund-policy-section {
-  background: var(--brand-50);
-  border: 1px solid var(--brand-200);
-  border-radius: var(--r-md, 14px);
-  padding: 16px 18px;
+  background: var(--c-surface-2);
+  border-radius: var(--r-md, 10px);
+  padding: 14px 16px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
 }
 
 .refund-policy-section h3 {
@@ -297,29 +288,25 @@ img.info-icon,
   align-items: center;
   justify-content: center;
   width: 100%;
-  padding: 15px 20px;
+  padding: 13px 18px;
   font-family: var(--ff-base);
-  font-size: 0.98rem;
-  font-weight: 700;
-  border-radius: var(--r-md);
+  font-size: 0.94rem;
+  font-weight: 600;
+  border-radius: var(--r-md, 10px);
   border: none;
-  background: linear-gradient(135deg, var(--brand-500) 0%, var(--brand-600) 100%);
+  background: var(--c-brand, #0A84FE);
   color: #FFFFFF;
   cursor: pointer;
-  box-shadow: var(--sh-brand);
-  transition: translate 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+  transition: background-color 140ms ease;
 }
 .submit-button:hover:not(:disabled) {
-  background: linear-gradient(135deg, var(--brand-600) 0%, var(--brand-700) 100%);
-  translate: 0 -1px;
-  box-shadow: 0 10px 24px rgba(10, 132, 254, 0.36);
+  background: var(--c-brand-hover, #006FE0);
 }
 .submit-button:disabled,
 .submit-button[disabled] {
   background: var(--c-surface-3);
   color: var(--c-text-faint);
   cursor: not-allowed;
-  box-shadow: none;
 }
 
 .application-form {
@@ -416,13 +403,12 @@ img.info-icon,
   translate: 0 -1px;
 }
 .button-group #modify-button {
-  background: linear-gradient(135deg, var(--brand-500) 0%, var(--brand-600) 100%);
+  background: var(--c-brand, #0A84FE);
   color: #FFFFFF;
-  border-color: transparent;
-  box-shadow: var(--sh-brand);
+  border-color: var(--c-brand, #0A84FE);
 }
 .button-group #modify-button:hover {
-  background: linear-gradient(135deg, var(--brand-600) 0%, var(--brand-700) 100%);
+  background: var(--c-brand-hover, #006FE0);
   color: #FFFFFF;
 }
 
@@ -631,13 +617,11 @@ img.info-icon,
 }
 .btn:disabled { cursor: not-allowed; opacity: 0.55; pointer-events: none; }
 .btn-primary {
-  background: linear-gradient(135deg, var(--brand-500) 0%, var(--brand-600) 100%);
+  background: var(--c-brand, #0A84FE);
   color: #FFFFFF;
-  box-shadow: var(--sh-brand);
 }
 .btn-primary:hover:not(:disabled) {
-  background: linear-gradient(135deg, var(--brand-600) 0%, var(--brand-700) 100%);
-  translate: 0 -1px;
+  background: var(--c-brand-hover, #006FE0);
 }
 .btn-ghost {
   background: var(--c-surface);

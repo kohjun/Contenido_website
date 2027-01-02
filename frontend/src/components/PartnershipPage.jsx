@@ -13,182 +13,153 @@ const styles = `
 
   .partnership-page {
     --pp-brand: #0A84FE;
-    --pp-brand-strong: #0068D6;
-    --pp-navy: #0B2A5B;
-    --pp-ink: #0B192C;
-    --pp-muted: #516278;
-    --pp-soft: #D8ECFF;
-    --pp-tint: #EEF6FF;
-    --pp-border: #D2E3F7;
-    --pp-border-subtle: #E5EFFB;
-    --pp-grad: linear-gradient(135deg, #2B9BFF 0%, #0A84FE 100%);
-    --pp-shadow: 0 8px 26px rgba(10, 48, 102, 0.07);
+    --pp-brand-strong: #006FE0;
+    --pp-navy: #0F172A;
+    --pp-ink: #0F172A;
+    --pp-muted: #64748B;
+    --pp-soft: #DCEEFF;
+    --pp-tint: #F4F7FA;
+    --pp-border: rgba(15, 23, 42, 0.09);
+    --pp-border-subtle: rgba(15, 23, 42, 0.06);
     font-family: 'GmarketSansMedium', system-ui, -apple-system, sans-serif;
-    background: radial-gradient(1100px 560px at 50% -10%, #DCEBFF 0%, #EEF5FE 42%, #F7FAFF 100%);
+    background: #F6F8FB;
     min-height: 100vh;
-    padding: 36px 20px 90px;
+    padding: 28px 16px 80px;
     color: var(--pp-ink);
   }
   .partnership-page * { font-family: inherit; box-sizing: border-box; }
 
-  /* ----- 히어로 배너 ----- */
+  /* ----- 플랫 헤더 (960px 통일) ----- */
   .page-header {
-    position: relative;
-    overflow: hidden;
-    text-align: center;
-    max-width: 1160px;
-    margin: 0 auto 28px;
-    padding: 40px 24px 34px;
-    border-radius: 26px;
-    color: #FFFFFF;
-    background: linear-gradient(135deg, #005EC4 0%, #0A84FE 55%, #419EFF 100%);
-    box-shadow: 0 16px 40px rgba(10, 132, 254, 0.26);
+    max-width: 960px;
+    margin: 0 auto 18px;
+    padding: 24px 28px;
+    border-radius: 16px;
+    background: #FFFFFF;
+    border: 1px solid var(--pp-border);
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
   }
-  .page-header::before, .page-header::after {
-    content: '';
-    position: absolute;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.14);
-    pointer-events: none;
-  }
-  .page-header::before { width: 240px; height: 240px; right: -70px; top: -90px; }
-  .page-header::after  { width: 160px; height: 160px; left: -50px; bottom: -70px; background: rgba(255, 255, 255, 0.10); }
   .page-header h1 {
-    position: relative;
-    z-index: 1;
     margin: 0;
-    color: #FFFFFF;
-    font-weight: 800;
-    font-size: clamp(1.7rem, 4.2vw, 2.4rem);
-    letter-spacing: -0.02em;
+    color: var(--pp-ink);
+    font-weight: 700;
+    font-size: 1.5rem;
+    letter-spacing: -0.025em;
   }
   .page-subtitle {
-    position: relative;
-    z-index: 1;
-    display: inline-block;
-    margin: 12px 0 0;
-    padding: 6px 16px;
-    border-radius: 999px;
-    color: #FFFFFF;
-    font-size: 0.9rem;
+    margin: 0;
+    color: var(--pp-muted);
+    font-size: 0.86rem;
     font-weight: 600;
-    background: rgba(255, 255, 255, 0.18);
-    backdrop-filter: blur(4px);
     font-variant-numeric: tabular-nums;
   }
 
   /* ----- 필터 / 검색 ----- */
   .filter-section {
-    max-width: 1160px;
-    margin: 0 auto 26px;
-    padding: 20px;
+    max-width: 960px;
+    margin: 0 auto 20px;
+    padding: 18px 20px;
     background: #FFFFFF;
-    border: 1px solid var(--pp-border-subtle);
-    border-radius: 22px;
-    box-shadow: var(--pp-shadow);
+    border: 1px solid var(--pp-border);
+    border-radius: 16px;
   }
   .no-permission-message {
     background: var(--pp-tint);
-    border: 1px solid var(--pp-border);
-    color: var(--pp-navy);
-    border-radius: 12px;
-    padding: 11px 14px;
-    font-size: 0.85rem;
-    margin-bottom: 14px;
+    color: var(--pp-muted);
+    border-radius: 8px;
+    padding: 10px 13px;
+    font-size: 0.82rem;
+    margin-bottom: 12px;
   }
   .filter-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 14px;
+    margin-bottom: 12px;
     flex-wrap: wrap;
-    gap: 12px;
+    gap: 10px;
   }
   .category-filters {
-    display: flex;
-    gap: 8px;
+    display: inline-flex;
+    gap: 3px;
+    padding: 3px;
+    background: var(--pp-tint);
+    border-radius: 10px;
     flex-wrap: wrap;
   }
   .filter-btn {
-    padding: 9px 16px;
-    border: 1.5px solid var(--pp-border);
-    border-radius: 999px;
-    background: #FFFFFF;
+    padding: 7px 13px;
+    border: none;
+    border-radius: 7px;
+    background: transparent;
     color: var(--pp-muted);
     font-weight: 600;
-    font-size: 0.88rem;
+    font-size: 0.84rem;
     cursor: pointer;
-    transition: all 0.18s ease;
+    transition: background-color 140ms ease, color 140ms ease;
   }
-  .filter-btn:hover {
-    border-color: #80BEFF;
-    color: var(--pp-brand);
-    background: var(--pp-tint);
-  }
+  .filter-btn:hover { color: var(--pp-ink); }
   .filter-btn.active {
-    background: var(--pp-grad);
-    border-color: transparent;
-    color: #FFFFFF;
-    box-shadow: 0 6px 14px rgba(10, 132, 254, 0.28);
+    background: #FFFFFF;
+    color: var(--pp-ink);
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
   }
   .btn-add-partner {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    padding: 10px 18px;
+    padding: 9px 15px;
     border: none;
-    border-radius: 12px;
+    border-radius: 8px;
     cursor: pointer;
-    background: var(--pp-grad);
+    background: var(--pp-brand);
     color: #FFFFFF;
-    font-weight: 700;
-    font-size: 0.88rem;
-    box-shadow: 0 6px 16px rgba(10, 132, 254, 0.26);
-    transition: transform 0.16s ease, box-shadow 0.16s ease;
+    font-weight: 600;
+    font-size: 0.85rem;
+    transition: background-color 140ms ease;
   }
-  .btn-add-partner:hover:not(:disabled) {
-    transform: translateY(-2px);
-    box-shadow: 0 10px 22px rgba(10, 132, 254, 0.34);
-  }
+  .btn-add-partner:hover:not(:disabled) { background: var(--pp-brand-strong); }
   .btn-add-partner:disabled {
-    opacity: 0.5;
+    opacity: 0.45;
     cursor: not-allowed;
-    background: #94A3B8;
-    box-shadow: none;
+    background: #CBD5E1;
+    color: #475569;
   }
   .search-box { position: relative; }
   .search-box input {
     width: 100%;
-    padding: 12px 44px 12px 16px;
-    border: 1.5px solid var(--pp-border);
-    border-radius: 14px;
-    background: #FAFDFE;
-    font-size: 0.92rem;
+    padding: 10px 40px 10px 14px;
+    border: 1px solid rgba(15, 23, 42, 0.14);
+    border-radius: 10px;
+    background: #FFFFFF;
+    font-size: 0.88rem;
     color: var(--pp-ink);
     outline: none;
-    transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
   }
   .search-box input:focus {
     border-color: var(--pp-brand);
-    background: #FFFFFF;
-    box-shadow: 0 0 0 4px rgba(10, 132, 254, 0.12);
+    box-shadow: 0 0 0 3px rgba(10, 132, 254, 0.18);
   }
   .search-icon {
     position: absolute;
-    right: 14px;
+    right: 13px;
     top: 50%;
     transform: translateY(-50%);
-    opacity: 0.55;
+    opacity: 0.5;
     pointer-events: none;
   }
 
-  /* ----- 카드 그리드 ----- */
+  /* ----- 카드 그리드 (960px 통일) ----- */
   .partners-grid {
-    max-width: 1160px;
+    max-width: 960px;
     margin: 0 auto;
     display: grid;
-    gap: 22px;
-    grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+    gap: 16px;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
   }
   .partnership-card {
     position: relative;
@@ -196,42 +167,37 @@ const styles = `
     flex-direction: column;
     overflow: hidden;
     background: #FFFFFF;
-    border: 1px solid var(--pp-border-subtle);
-    border-radius: 22px;
-    box-shadow: 0 8px 24px rgba(10, 48, 102, 0.06);
-    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    border: 1px solid var(--pp-border);
+    border-radius: 16px;
+    transition: border-color 140ms ease, background-color 140ms ease;
   }
   .partnership-card:hover {
-    transform: translateY(-5px);
-    border-color: #80BEFF;
-    box-shadow: 0 16px 36px rgba(10, 132, 254, 0.15);
+    border-color: rgba(15, 23, 42, 0.2);
+    background: #FCFDFF;
   }
 
-  /* 할인 뱃지 (시그니처 아주르 알약 — 리본 삼각형 버그 제거) */
   .discount-ribbon {
     position: absolute;
-    top: 14px;
-    left: 14px;
+    top: 10px;
+    left: 10px;
     z-index: 2;
   }
   .discount-text {
     display: inline-flex;
     align-items: center;
-    padding: 6px 13px;
-    border-radius: 999px;
+    padding: 4px 10px;
+    border-radius: 6px;
     color: #FFFFFF;
-    font-weight: 800;
-    font-size: 0.82rem;
-    letter-spacing: -0.01em;
-    background: linear-gradient(135deg, #0A84FE 0%, #005EC4 100%);
-    box-shadow: 0 6px 16px rgba(10, 132, 254, 0.36);
+    font-weight: 700;
+    font-size: 0.78rem;
+    background: var(--pp-brand);
     font-variant-numeric: tabular-nums;
   }
 
   .card-image {
     position: relative;
     width: 100%;
-    height: 196px;
+    height: 180px;
     overflow: hidden;
     background: var(--pp-tint);
   }
@@ -240,17 +206,13 @@ const styles = `
     height: 100%;
     object-fit: cover;
     display: block;
-    transition: transform 0.3s ease;
-  }
-  .partnership-card:hover .card-image img {
-    transform: scale(1.04);
   }
 
   .card-content {
-    padding: 18px 20px 20px;
+    padding: 16px;
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 10px;
     flex: 1;
   }
   .card-header {
@@ -261,78 +223,65 @@ const styles = `
   }
   .partner-name {
     margin: 0;
-    font-size: 1.15rem;
-    font-weight: 800;
-    color: var(--pp-navy);
-    line-height: 1.3;
+    font-size: 1.04rem;
+    font-weight: 700;
+    color: var(--pp-ink);
+    line-height: 1.35;
   }
   .btn-delete {
     flex-shrink: 0;
-    width: 30px;
-    height: 30px;
+    width: 28px;
+    height: 28px;
     border: none;
-    border-radius: 9px;
-    background: #FEECEC;
+    border-radius: 7px;
+    background: #FEF2F2;
     color: #DC2626;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    transition: background-color 0.15s ease, color 0.15s ease;
   }
-  .btn-delete:hover {
-    background: #DC2626;
-    color: #FFFFFF;
-  }
+  .btn-delete:hover { background: #DC2626; color: #FFFFFF; }
   .partnership-date {
     display: flex;
     align-items: center;
     gap: 6px;
-    color: #64748B;
-    font-size: 0.8rem;
+    color: var(--pp-muted);
+    font-size: 0.78rem;
+    font-variant-numeric: tabular-nums;
   }
   .partnership-date .icon { width: 14px; height: 14px; flex-shrink: 0; }
 
-  .info-grid { display: flex; flex-direction: column; gap: 8px; }
-  .info-item { display: flex; align-items: center; gap: 8px; color: #2E3F54; font-size: 0.86rem; }
-  .info-item .icon { width: 16px; height: 16px; color: var(--pp-brand); flex-shrink: 0; }
-  .info-icon { font-size: 0.92rem; }
+  .info-grid { display: flex; flex-direction: column; gap: 6px; }
+  .info-item { display: flex; align-items: center; gap: 7px; color: #334155; font-size: 0.84rem; }
+  .info-item .icon { width: 15px; height: 15px; color: var(--pp-muted); flex-shrink: 0; }
   .info-text { flex: 1; }
 
-  .partner-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .partner-tags { display: flex; flex-wrap: wrap; gap: 5px; }
   .tag {
-    padding: 4px 10px;
-    border-radius: 999px;
+    padding: 3px 8px;
+    border-radius: 6px;
     background: var(--pp-tint);
-    color: #005EC4;
-    font-size: 0.75rem;
+    color: #475569;
+    font-size: 0.73rem;
     font-weight: 600;
-    border: 1px solid #D2E3F7;
   }
   .benefits-section {
     background: var(--pp-tint);
-    border: 1px solid #D2E3F7;
-    border-radius: 14px;
-    padding: 12px 14px;
-    font-size: 0.84rem;
-    color: #2E3F54;
-    line-height: 1.55;
+    border-radius: 10px;
+    padding: 11px 13px;
+    font-size: 0.82rem;
+    color: #334155;
+    line-height: 1.5;
   }
   .benefits-section h4 {
-    margin: 0 0 6px;
-    font-size: 0.86rem;
+    margin: 0 0 5px;
+    font-size: 0.82rem;
     font-weight: 700;
-    color: var(--pp-navy);
+    color: var(--pp-ink);
   }
-  .benefits-section ul {
-    margin: 0;
-    padding-left: 18px;
-  }
-  .benefits-section li {
-    font-size: 0.83rem;
-    color: #2E3F54;
-    line-height: 1.55;
-  }
+  .benefits-section ul { margin: 0; padding-left: 16px; }
+  .benefits-section li { font-size: 0.8rem; color: #334155; line-height: 1.5; }
 
   .card-actions {
     display: flex;
@@ -345,34 +294,27 @@ const styles = `
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 6px;
-    padding: 11px;
-    border: none;
-    border-radius: 12px;
-    font-weight: 700;
-    font-size: 0.86rem;
+    gap: 5px;
+    padding: 9px 10px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.82rem;
     cursor: pointer;
-    transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+    transition: background-color 140ms ease, border-color 140ms ease;
   }
-  .btn-icon { width: 16px; height: 16px; }
+  .btn-icon { width: 15px; height: 15px; }
   .btn-location {
-    background: var(--pp-grad);
+    background: var(--pp-brand);
+    border: 1px solid var(--pp-brand);
     color: #FFFFFF;
-    box-shadow: 0 6px 14px rgba(10, 132, 254, 0.24);
   }
-  .btn-location:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 10px 20px rgba(10, 132, 254, 0.32);
-  }
+  .btn-location:hover { background: var(--pp-brand-strong); border-color: var(--pp-brand-strong); }
   .btn-contact {
     background: #FFFFFF;
-    color: var(--pp-brand-strong);
-    border: 1.5px solid #B4D9FF;
+    color: #334155;
+    border: 1px solid rgba(15, 23, 42, 0.14);
   }
-  .btn-contact:hover {
-    background: var(--pp-tint);
-    border-color: var(--pp-brand);
-  }
+  .btn-contact:hover { background: var(--pp-tint); color: var(--pp-ink); }
 
   .loading-container {
     display: flex;
@@ -514,11 +456,10 @@ const styles = `
   .btn-cancel { background: #EEF5FD; color: #516278; }
   .btn-cancel:hover { background: #D8ECFF; color: var(--pp-navy); }
   .btn-submit {
-    background: var(--pp-grad);
+    background: var(--pp-brand);
     color: #FFFFFF;
-    box-shadow: 0 6px 16px rgba(10, 132, 254, 0.26);
   }
-  .btn-submit:hover { transform: translateY(-1px); box-shadow: 0 10px 22px rgba(10, 132, 254, 0.34); }
+  .btn-submit:hover { background: var(--pp-brand-strong); }
 
   @media (max-width: 768px) {
     .partnership-page { padding: 22px 14px 80px; }
@@ -821,7 +762,7 @@ const AddPartnerModal = ({ isOpen, onClose, onAdd }) => {
 const PartnershipCard = ({ partner, onDelete, hasPermission }) => {
   const handlePhoneClick = (phone) => {
     if (phone) {
-      alert(`📞 연락처: ${phone}`);
+      alert(`연락처: ${phone}`);
     }
   };
 
@@ -954,11 +895,28 @@ const PartnershipCard = ({ partner, onDelete, hasPermission }) => {
 const PartnershipPage = () => {
   const [partners, setPartners] = useState([]);
   const [filteredPartners, setFilteredPartners] = useState([]);
-  const [selectedCategory, setSelectedCategory] = useState('all');
-  const [searchTerm, setSearchTerm] = useState('');
+  const [selectedCategory, setSelectedCategory] = useState(() => {
+    const c = new URLSearchParams(window.location.search).get('category');
+    return c || 'all';
+  });
+  const [searchTerm, setSearchTerm] = useState(() => {
+    return new URLSearchParams(window.location.search).get('q') || '';
+  });
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [loading, setLoading] = useState(true);
   const [hasPermission, setHasPermission] = useState(false);
+
+  useEffect(() => {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      if (selectedCategory && selectedCategory !== 'all') params.set('category', selectedCategory);
+      else params.delete('category');
+      if (searchTerm.trim()) params.set('q', searchTerm.trim());
+      else params.delete('q');
+      const qs = params.toString();
+      window.history.replaceState(null, '', `${window.location.pathname}${qs ? `?${qs}` : ''}`);
+    } catch (_) {}
+  }, [selectedCategory, searchTerm]);
 
   useEffect(() => {
     checkPermission();
@@ -1063,9 +1021,7 @@ const PartnershipPage = () => {
       <div className="partnership-page">
         <div className="page-header">
           <h1>제휴 파트너</h1>
-          <p className="page-subtitle">
-            CONTENIDO와 함께하는 {partners.length}개의 파트너
-          </p>
+          <p className="page-subtitle">총 {partners.length}곳</p>
         </div>
 
         <div className="filter-section">

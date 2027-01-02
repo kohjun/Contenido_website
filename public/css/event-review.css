@@ -1,155 +1,138 @@
 /* =========================================================================
-   event-review.css — 이벤트 후기 페이지 (Tone-on-Tone Signature Azure)
+   event-review.css — 이벤트 후기 페이지 (Unified 960px, Flat)
    ========================================================================= */
 
 :root {
   --c-star:     #F59E0B;
-  --c-star-dim: #D4E2F4;
+  --c-star-dim: #CBD5E1;
 }
 
 body {
-  background:
-    radial-gradient(640px 380px at 8% 0%, var(--brand-100, #DEEEFF) 0%, transparent 65%),
-    var(--c-bg, #F3F7FD);
-  color: var(--c-text, #0C1E38);
+  background: var(--c-bg, #F6F8FB);
+  color: var(--c-text, #0F172A);
   font-family: var(--ff-base, 'GmarketSansMedium', sans-serif);
 }
 
 h1, h2, p { margin: 0; }
 
 .container {
-  width: min(calc(100% - 28px), 740px);
-  max-width: 740px;
-  margin: calc(var(--nav-top-h, 64px) + 20px) auto calc(var(--nav-bottom-h, 66px) + 28px);
-  padding: clamp(20px, 3vw, 30px);
-  background: var(--c-surface);
-  border: 1px solid var(--c-border);
-  border-radius: var(--r-xl, 24px);
-  box-shadow: var(--sh-md);
+  width: min(calc(100% - 32px), var(--page-max, 960px));
+  max-width: var(--page-max, 960px);
+  margin: calc(var(--nav-top-h, 60px) + 20px) auto calc(var(--nav-bottom-h, 64px) + 28px);
+  padding: clamp(20px, 3vw, 32px);
+  background: var(--c-surface, #FFFFFF);
+  border: 1px solid var(--c-border, rgba(15, 23, 42, 0.09));
+  border-radius: var(--r-lg, 16px);
   min-height: auto;
 }
 
 .event-header {
-  text-align: center;
-  margin-bottom: 24px;
-  padding-bottom: 20px;
-  border-bottom: 1px dashed var(--c-border);
+  margin-bottom: 22px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--c-border-subtle);
 }
 .event-header h1 {
-  font-size: clamp(1.38rem, 2vw + 0.85rem, 1.7rem);
+  font-size: var(--fs-xl, 1.5rem);
   font-weight: 700;
   color: var(--c-text);
-  margin: 0 0 16px;
-  letter-spacing: -0.02em;
+  margin: 0 0 14px;
+  letter-spacing: -0.025em;
 }
 
 .event-summary {
-  background: var(--brand-50);
-  border: 1px solid var(--brand-200);
-  border-radius: var(--r-lg);
+  background: var(--c-surface-2, #F4F7FA);
+  border-radius: var(--r-md, 10px);
   padding: 16px 18px;
   text-align: left;
 }
 .event-summary h2 {
-  font-size: 1.08rem;
+  font-size: 1rem;
   font-weight: 700;
-  color: var(--brand-700);
-  margin: 0 0 10px;
+  color: var(--c-text);
+  margin: 0 0 8px;
   word-break: keep-all;
 }
 .event-summary p {
-  font-size: 0.88rem;
-  color: var(--c-text-soft);
-  margin: 4px 0;
-  line-height: 1.55;
+  font-size: 0.86rem;
+  color: var(--c-text-muted);
+  margin: 3px 0;
+  line-height: 1.5;
 }
 .event-summary .event-content {
   margin-top: 10px;
   padding-top: 10px;
-  border-top: 1px solid var(--brand-200);
-  color: var(--c-text);
-  font-size: 0.9rem;
+  border-top: 1px solid var(--c-border-subtle);
+  color: var(--c-text-soft);
+  font-size: 0.88rem;
   white-space: pre-wrap;
   word-break: break-word;
 }
 
 .notice-message {
   background: var(--c-warn-bg);
-  border: 1px solid var(--c-warn-border);
   color: #92400E;
-  padding: 14px 16px;
-  border-radius: var(--r-md);
-  font-size: 0.88rem;
+  padding: 12px 16px;
+  border-radius: var(--r-sm, 8px);
+  font-size: 0.86rem;
   text-align: center;
-  margin-bottom: 22px;
+  margin-bottom: 20px;
 }
 
 .review-form {
   background: var(--c-surface-2);
-  border: 1px solid var(--c-border);
-  border-radius: var(--r-lg);
-  padding: 20px;
-  margin-bottom: 28px;
+  border-radius: var(--r-md, 10px);
+  padding: 18px;
+  margin-bottom: 24px;
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 16px;
 }
 
 .rating-container {
-  text-align: center;
-  padding-bottom: 16px;
-  border-bottom: 1px dashed var(--c-border);
+  text-align: left;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--c-border-subtle);
 }
 .rating-container > label {
   display: block;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
   color: var(--c-text-soft);
-  font-size: 0.92rem;
-  font-weight: 700;
+  font-size: 0.86rem;
+  font-weight: 600;
 }
 .star-rating { display: inline-flex; }
-.stars { display: flex; justify-content: center; gap: 8px; }
+.stars { display: flex; gap: 6px; }
 .star {
-  font-size: 2.35rem;
+  font-size: 2rem;
   cursor: pointer;
   color: var(--c-star-dim);
-  transition: scale 180ms var(--ease-spring), color 160ms ease;
+  transition: color 140ms ease;
   user-select: none;
   line-height: 1;
 }
 .stars:hover .star { color: var(--c-star); }
 .star:hover ~ .star { color: var(--c-star-dim); }
-.star:hover { scale: 1.15; }
-.star.active {
-  color: var(--c-star);
-  animation: star-pop 280ms var(--ease-spring);
-}
-@keyframes star-pop {
-  0%   { scale: 1; }
-  50%  { scale: 1.28; rotate: -5deg; }
-  100% { scale: 1; rotate: 0deg; }
-}
+.star.active { color: var(--c-star); }
 
-.comment-container { display: flex; flex-direction: column; gap: 8px; }
-.comment-container label { font-size: 0.9rem; font-weight: 700; color: var(--c-text-soft); }
+.comment-container { display: flex; flex-direction: column; gap: 6px; }
+.comment-container label { font-size: 0.86rem; font-weight: 600; color: var(--c-text-soft); }
 .comment-container textarea {
   width: 100%;
-  min-height: 120px;
-  padding: 13px 15px;
+  min-height: 112px;
+  padding: 11px 13px;
   font-family: var(--ff-base);
-  font-size: 0.94rem;
+  font-size: 0.9rem;
   color: var(--c-text);
   background: var(--c-surface);
-  border: 1.5px solid var(--c-border);
-  border-radius: var(--r-md);
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  border-radius: var(--r-md, 10px);
   resize: vertical;
-  transition: border-color 160ms ease, box-shadow 160ms ease;
 }
 .comment-container textarea::placeholder { color: var(--c-text-faint); }
 .comment-container textarea:focus {
   outline: none;
   border-color: var(--c-brand);
-  box-shadow: 0 0 0 3.5px var(--c-focus-ring);
+  box-shadow: 0 0 0 3px var(--c-focus-ring);
 }
 
 .form-footer {
@@ -162,155 +145,135 @@ h1, h2, p { margin: 0; }
 .anonymous-checkbox {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
   cursor: pointer;
-  padding: 7px 11px;
-  border-radius: var(--r-sm);
-  transition: background-color 150ms ease;
+  padding: 6px 8px;
+  border-radius: var(--r-xs, 6px);
 }
-.anonymous-checkbox:hover { background: var(--brand-50); }
-.anonymous-checkbox input { width: 18px; height: 18px; margin: 0; accent-color: var(--c-brand); cursor: pointer; }
-.checkbox-text { color: var(--c-text-soft); font-size: 0.9rem; font-weight: 600; }
+.anonymous-checkbox input { width: 16px; height: 16px; margin: 0; accent-color: var(--c-brand); cursor: pointer; }
+.checkbox-text { color: var(--c-text-soft); font-size: 0.86rem; font-weight: 600; }
 
 .submit-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 12px 24px;
-  background: linear-gradient(135deg, var(--brand-500) 0%, var(--brand-600) 100%);
+  padding: 10px 20px;
+  background: var(--c-brand, #0A84FE);
   color: #FFFFFF;
   border: none;
-  border-radius: var(--r-md);
-  font-size: 0.94rem;
-  font-weight: 700;
+  border-radius: var(--r-sm, 8px);
+  font-size: 0.9rem;
+  font-weight: 600;
   cursor: pointer;
-  box-shadow: var(--sh-brand);
-  transition: translate 150ms ease, box-shadow 150ms ease;
+  transition: background-color 140ms ease;
 }
-.submit-button:hover { translate: 0 -1px; box-shadow: 0 10px 22px rgba(10, 132, 254, 0.36); }
+.submit-button:hover { background: var(--c-brand-hover, #006FE0); }
 
 .reviews-container { margin-top: 8px; }
 .reviews-container h2 {
-  font-size: 1.05rem;
+  font-size: var(--fs-md, 1.05rem);
   font-weight: 700;
   color: var(--c-text);
-  margin: 0 0 14px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.reviews-container h2::before {
-  content: '';
-  width: 3.5px;
-  height: 16px;
-  background: var(--c-brand);
-  border-radius: 2px;
+  margin: 0 0 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--c-border-subtle);
 }
 
-.reviews-list { display: flex; flex-direction: column; gap: 12px; }
+.reviews-list { display: flex; flex-direction: column; gap: 8px; }
 
 .review {
   background: var(--c-surface);
-  border: 1px solid var(--c-border);
-  border-radius: var(--r-md);
-  padding: 16px 18px;
-  box-shadow: var(--sh-xs);
-  transition: translate 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+  border: 1px solid var(--c-border-subtle);
+  border-radius: var(--r-md, 10px);
+  padding: 14px 16px;
+  transition: background-color 140ms ease;
 }
-.review:hover { translate: 0 -1px; box-shadow: var(--sh-sm); border-color: var(--brand-200); }
+.review:hover { background: #F8FAFC; }
 
 .review-header {
   display: flex;
   align-items: center;
   gap: 10px;
   flex-wrap: wrap;
-  margin-bottom: 8px;
+  margin-bottom: 6px;
 }
-.review-author { font-weight: 700; color: var(--c-text); font-size: 0.94rem; }
-.review-stars { color: var(--c-star); font-size: 0.92rem; letter-spacing: 2px; }
+.review-author { font-weight: 700; color: var(--c-text); font-size: 0.9rem; }
+.review-stars { color: var(--c-star); font-size: 0.88rem; letter-spacing: 1px; }
 .review-actions { margin-left: auto; display: flex; gap: 6px; }
 
 .review-action-btn {
-  background: var(--c-surface-2);
-  border: 1px solid var(--c-border);
-  font-size: 0.78rem;
+  background: transparent;
+  border: 1px solid rgba(15, 23, 42, 0.13);
+  font-size: 0.76rem;
   font-weight: 600;
-  color: var(--c-text-soft);
-  padding: 5px 12px;
-  border-radius: var(--r-pill);
+  color: var(--c-text-muted);
+  padding: 4px 10px;
+  border-radius: 6px;
   cursor: pointer;
-  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
 }
 .review-action-btn.edit:hover {
-  background: var(--brand-100);
-  color: var(--brand-700);
-  border-color: var(--brand-200);
+  background: var(--brand-50);
+  color: var(--c-brand-deep);
+  border-color: rgba(10, 132, 254, 0.25);
 }
 .review-action-btn.delete:hover {
   background: var(--c-danger-bg);
-  color: #BE123C;
-  border-color: var(--c-danger-border);
+  color: var(--c-danger);
+  border-color: rgba(220, 38, 38, 0.25);
 }
 
 .review-content {
   color: var(--c-text-soft);
-  line-height: 1.65;
-  font-size: 0.92rem;
-  margin: 0 0 8px;
+  line-height: 1.62;
+  font-size: 0.88rem;
+  margin: 0 0 6px;
   white-space: pre-wrap;
   word-break: break-word;
 }
-.review-date { font-size: 0.78rem; color: var(--c-text-faint); font-variant-numeric: tabular-nums; }
+.review-date { font-size: 0.76rem; color: var(--c-text-muted); font-variant-numeric: tabular-nums; }
 
 .no-reviews {
   text-align: center;
-  padding: 32px 16px;
-  background: var(--brand-50);
-  border: 1.5px dashed var(--brand-200);
-  border-radius: var(--r-md);
+  padding: 28px 16px;
+  background: var(--c-surface-2);
+  border-radius: var(--r-md, 10px);
   color: var(--c-text-muted);
-  font-size: 0.9rem;
+  font-size: 0.88rem;
 }
 
-.navigation { margin-top: 28px; text-align: center; }
+.navigation { margin-top: 24px; text-align: center; }
 .back-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 7px;
-  padding: 12px 22px;
+  gap: 6px;
+  padding: 10px 18px;
   background: var(--c-surface);
   color: var(--c-text-soft);
-  border: 1px solid var(--c-border);
-  border-radius: var(--r-pill);
-  font-size: 0.9rem;
+  border: 1px solid rgba(15, 23, 42, 0.13);
+  border-radius: var(--r-sm, 8px);
+  font-size: 0.88rem;
   font-weight: 600;
   cursor: pointer;
-  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, translate 150ms ease;
 }
 .back-button:hover {
-  background: var(--brand-50);
-  border-color: var(--brand-200);
-  color: var(--brand-700);
-  translate: 0 -1px;
+  background: var(--c-surface-2);
+  color: var(--c-text);
 }
 
 @media (max-width: 768px) {
   .container {
     width: 100%;
     max-width: 100%;
-    margin: var(--nav-top-h, 60px) 0 var(--nav-bottom-h, 62px);
-    padding: 20px 14px 28px;
+    margin: var(--nav-top-h, 60px) 0 var(--nav-bottom-h, 64px);
+    padding: 18px 14px 28px;
     border-radius: 0;
     border-left: none;
     border-right: none;
-    box-shadow: none;
   }
   .form-footer { flex-direction: column; align-items: stretch; }
-  .anonymous-checkbox { justify-content: center; }
   .submit-button, .back-button { width: 100%; }
 }
 @media (max-width: 480px) {
   .comment-container textarea { font-size: 16px; }
-  .star { font-size: 2rem; }
 }
