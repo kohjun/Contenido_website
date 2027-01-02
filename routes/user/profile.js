@@ -6,7 +6,13 @@ const express = require('express');
 const router = express.Router();
 const authenticateToken = require('../../middleware/authMiddleware');
 const User = require('../../models/User');
-const { is2027ReformActive, getUserGeneration } = require('../../utils/reform2027');
+const {
+  is2027ReformActive,
+  getUserGeneration,
+  getCurrentCohort,
+  getCohortEligibility
+} = require('../../utils/reform2027');
+const { getActiveSupporterIdSet } = require('../../utils/autoMonthlyWarningService');
 
 // 토큰을 사용해서 유저 정보 얻기
 router.get('/info', authenticateToken, (req, res) => {
@@ -63,6 +69,10 @@ router.get('/info_database', authenticateToken, async (req, res) => {
     res.setHeader('Expires', '0');
     res.setHeader('Surrogate-Control', 'no-store');
 
+    const now = new Date();
+    const supporterSet = await getActiveSupporterIdSet(now.getFullYear(), now.getMonth() + 1);
+    const eligibility = getCohortEligibility(user, now, supporterSet);
+
     // 전체 사용자 정보 반환
     const userInfo = {
       id: user._id,
@@ -83,8 +93,13 @@ router.get('/info_database', authenticateToken, async (req, res) => {
       preferredActivity: user.preferredActivity,
       isDepartmentHead: user.isDepartmentHead, // 추가
       createdAt: user.createdAt,
-      generation: getUserGeneration(user),
-      is2027Reform: is2027ReformActive(),
+      generation: eligibility.generation || getUserGeneration(user),
+      currentCohort: getCurrentCohort(now),
+      cohortEligible: eligibility.eligible,
+      cohortIsExempt: eligibility.isExempt,
+      cohortStatusCode: eligibility.statusCode,
+      cohortStatusLabel: eligibility.statusLabel,
+      is2027Reform: is2027ReformActive(now),
     };
 
     res.json(userInfo);

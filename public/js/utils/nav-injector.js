@@ -1298,6 +1298,14 @@ document.addEventListener('DOMContentLoaded', function () {
   refreshNotifBadge();
   setInterval(refreshNotifBadge, 60 * 1000);
 
+  // 기수별 활동 가능/불가 안내 모달 자동 로드 (모든 회원 페이지 공용)
+  if (!document.querySelector('script[src*="/js/utils/cohort-notice-modal.js"]')) {
+    const cohortModalScript = document.createElement('script');
+    cohortModalScript.src = '/js/utils/cohort-notice-modal.js?v=20270102_2';
+    cohortModalScript.defer = true;
+    document.head.appendChild(cohortModalScript);
+  }
+
   // 현재 경로 활성 상태 표시 (하단 네비 + 사이드바)
   const currentPath = window.location.pathname;
   const homeBtn = document.getElementById('nav-btn-home');
