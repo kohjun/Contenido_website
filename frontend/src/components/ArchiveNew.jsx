@@ -219,13 +219,13 @@ const ArchiveNew = () => {
       {/* ── 헤더 ── */}
       <div className="detail-header">
         <div className="header-left">
-          <button className="btn-back" onClick={() => navigate('/archives')}>← 뒤로</button>
-          <span className="breadcrumb">아카이브 › 새 아카이브 만들기</span>
+          <button type="button" className="btn-back" onClick={() => navigate('/archives')}>목록으로</button>
+          <span className="breadcrumb">새 아카이브 작성</span>
         </div>
         <div className="header-right">
-          <button className="btn-secondary" onClick={() => navigate('/archives')}>취소</button>
-          <button className="btn-primary" onClick={handleSave} disabled={saving}>
-            {saving ? '저장 중... (PDF 생성 중)' : '💾 저장 (PDF 자동 생성)'}
+          <button type="button" className="btn-secondary" onClick={() => navigate('/archives')}>취소</button>
+          <button type="button" className="btn-primary" onClick={handleSave} disabled={saving}>
+            {saving ? '저장 중...' : '저장 (PDF 생성)'}
           </button>
         </div>
       </div>
@@ -235,86 +235,79 @@ const ArchiveNew = () => {
         {/* ── 이벤트 기본 정보 카드 ── */}
         <div className="editor-header-card">
           <h2>외부 이벤트 정보</h2>
-          <p className="event-meta" style={{ color: 'rgba(255,255,255,0.8)' }}>
+          <p className="event-meta">
             CONTENIDO가 주최하지 않은 외부 행사의 아카이브를 직접 작성합니다.
           </p>
 
           <div style={{ marginTop: '20px' }}>
             <div className="form-row">
               <div className="form-group" style={{ flex: 2 }}>
-                <label style={{ color: 'white' }}>이벤트 제목 *</label>
+                <label>이벤트 제목 *</label>
                 <input
                   type="text"
                   value={formData.eventSnapshot.title}
                   onChange={e => updateField('eventSnapshot.title', e.target.value)}
                   placeholder="예: 서울 청년주간 부스 운영"
-                  style={{ background: 'rgba(255,255,255,0.9)' }}
                   required
                 />
               </div>
               <div className="form-group">
-                <label style={{ color: 'white' }}>팀 / 주최</label>
+                <label>팀 / 주최</label>
                 <input
                   type="text"
                   value={formData.eventSnapshot.team}
                   onChange={e => updateField('eventSnapshot.team', e.target.value)}
                   placeholder="예: 대외협력팀"
-                  style={{ background: 'rgba(255,255,255,0.9)' }}
                 />
               </div>
             </div>
 
             <div className="form-row">
               <div className="form-group">
-                <label style={{ color: 'white' }}>날짜 *</label>
+                <label>날짜 *</label>
                 <input type="date" value={formData.eventSnapshot.date}
                   onChange={e => updateField('eventSnapshot.date', e.target.value)}
-                  style={{ background: 'rgba(255,255,255,0.9)' }} required />
+                  required />
               </div>
               <div className="form-group">
-                <label style={{ color: 'white' }}>시작 시간</label>
+                <label>시작 시간</label>
                 <input type="time" value={formData.eventSnapshot.startTime}
-                  onChange={e => updateField('eventSnapshot.startTime', e.target.value)}
-                  style={{ background: 'rgba(255,255,255,0.9)' }} />
+                  onChange={e => updateField('eventSnapshot.startTime', e.target.value)} />
               </div>
               <div className="form-group">
-                <label style={{ color: 'white' }}>종료 시간</label>
+                <label>종료 시간</label>
                 <input type="time" value={formData.eventSnapshot.endTime}
-                  onChange={e => updateField('eventSnapshot.endTime', e.target.value)}
-                  style={{ background: 'rgba(255,255,255,0.9)' }} />
+                  onChange={e => updateField('eventSnapshot.endTime', e.target.value)} />
               </div>
             </div>
 
             <div className="form-row">
               <div className="form-group">
-                <label style={{ color: 'white' }}>장소</label>
+                <label>장소</label>
                 <input type="text" value={formData.eventSnapshot.place}
                   onChange={e => updateField('eventSnapshot.place', e.target.value)}
-                  placeholder="예: 서울시청 광장"
-                  style={{ background: 'rgba(255,255,255,0.9)' }} />
+                  placeholder="예: 서울시청 광장" />
               </div>
               <div className="form-group">
-                <label style={{ color: 'white' }}>참가비 (원)</label>
+                <label>참가비 (원)</label>
                 <input type="number" value={formData.eventSnapshot.participation_fee}
                   onChange={e => updateField('eventSnapshot.participation_fee', parseInt(e.target.value) || 0)}
-                  placeholder="0"
-                  style={{ background: 'rgba(255,255,255,0.9)' }} />
+                  placeholder="0" />
               </div>
             </div>
 
             <div className="form-group">
-              <label style={{ color: 'white' }}>이벤트 설명</label>
+              <label>이벤트 설명</label>
               <textarea rows="4" value={formData.eventSnapshot.contents}
                 onChange={e => updateField('eventSnapshot.contents', e.target.value)}
-                placeholder="이벤트에 대한 간단한 설명을 입력하세요..."
-                style={{ background: 'rgba(255,255,255,0.9)' }} />
+                placeholder="이벤트에 대한 간단한 설명을 입력하세요." />
             </div>
           </div>
         </div>
 
         {/* ── 참가자 정보 ── */}
         <section className="form-section">
-          <SectionHeader num="👥" title="참가자 정보" />
+          <SectionHeader num="A" title="참가자 정보" />
 
           <div className="form-row">
             <div className="form-group">
@@ -358,7 +351,7 @@ const ArchiveNew = () => {
 
         {/* ── 참가자 후기 (수기) ── */}
         <section className="form-section">
-          <SectionHeader num="⭐" title="참가자 후기 (수기 작성)" />
+          <SectionHeader num="B" title="참가자 후기 (수기 작성)" />
 
           <div style={{ background: '#F0F8FF', padding: '15px', borderRadius: '8px', marginBottom: '20px' }}>
             <p style={{ color: '#0A84FE', fontWeight: '600', marginBottom: '6px' }}>

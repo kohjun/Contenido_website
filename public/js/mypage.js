@@ -126,7 +126,11 @@ async function fetchUserInfo() {
     }
     updateElement('user-department', `부서 : ${departmentDisplay[data.department] || data.department || '-'}`);
     updateElement('user-team', `팀 이름 : ${teamDisplay[data.team] || data.team || '-'}`);
-    updateElement('user-createdAt', `가입일 : ${new Date(data.createdAt).toLocaleDateString()||'-'}`);
+    const createdDate = data.createdAt ? new Date(data.createdAt) : null;
+    const createdStr = (createdDate && !isNaN(createdDate.getTime()))
+      ? `${createdDate.getFullYear()}.${String(createdDate.getMonth() + 1).padStart(2, '0')}.${String(createdDate.getDate()).padStart(2, '0')}`
+      : '-';
+    updateElement('user-createdAt', `가입일 : ${createdStr}`);
 
     // 추가정보 입력 / 수정 버튼 토글
     // 핵심 필드(이름/성별/전화/선호지역)가 모두 있으면 "수정" 모드, 없으면 "입력" 모드
@@ -145,7 +149,7 @@ async function fetchUserInfo() {
 
 
     // 활동 정보 업데이트
-    updateElement('user-active', `활성상태 : ${data.active ? '✅활동 , * CONTENIDO 동아리 부원임을 인증하는 마크.*'  : '❌비활동 , *비활동부원 또는 게스트*'}`);
+    updateElement('user-active', `활성상태 : ${data.active ? '활동 중' : '비활동 (게스트)'}`);
     updateElement('user-warningcount', `경고 횟수 : ${data.warningCount || 0}`);
     updateElement('user-totalcount', `총 참가 횟수 : ${data.participationCount?.totalCount || 0}`);
     updateElement('user-regularcount', `정기 참가 횟수 : ${data.participationCount?.regularCount || 0}`);
@@ -366,32 +370,37 @@ function displayEvents(containerId, events, emptyMessage) {
           const ageStr = info.age ? `${info.age}세` : '';
           const meta = [gStr, ageStr].filter(Boolean).join(' ');
           const statusKOR = g.status === 'approved' ? '승인' : (g.status === 'pending' ? '대기' : g.status);
-          return `${info.name || '지인'}(${meta} · ${statusKOR})`;
+          return `${info.name || '지인'}(${meta} ${statusKOR})`;
         }).join(', ');
-        companionBadge = `<div style="margin-top: 6px; font-size: 0.82rem; color: #0284c7; font-weight: bold;">👥 초대된 동반 지인 (${guestApps.length}명): ${names}</div>`;
+        companionBadge = `<div class="companion-summary">초대된 동반 지인 (${guestApps.length}명): ${names}</div>`;
       }
 
       // 초대장 보내기 버튼 (지인 동반 허용 이벤트인 경우에만 생성!)
       const myApp = event.appliedParticipants.find(p => String(p.userId || p.userId?._id) === String(currentUserId) && !p.isGuest);
       if (event.allowCompanions && myApp && (myApp.status === 'pending' || myApp.status === 'approved')) {
         inviteBtn = `
-          <div class="event-actions" style="margin-top: 10px;">
-            <button type="button" class="invitation-btn" style="background: linear-gradient(135deg, #0284c7, #0369a1); color: #ffffff; border: none; border-radius: 10px; padding: 8px 14px; font-weight: 700; font-size: 0.84rem; cursor: pointer; box-shadow: 0 4px 10px rgba(2, 132, 199, 0.25);" onclick="event.stopPropagation(); openInvitationModal('${event._id}')">
-              ✉️ 지인 초대장 보내기
+          <div class="event-actions">
+            <button type="button" class="invitation-btn" onclick="event.stopPropagation(); openInvitationModal('${event._id}')">
+              지인 초대장 보내기
             </button>
           </div>
         `;
       }
     }
 
+    const evDate = event.date ? new Date(event.date) : null;
+    const evDateStr = (evDate && !isNaN(evDate.getTime()))
+      ? `${evDate.getFullYear()}.${String(evDate.getMonth() + 1).padStart(2, '0')}.${String(evDate.getDate()).padStart(2, '0')}`
+      : '-';
+
     return `
       <div class="event-item">
         <div class="event-content" onclick="goToEventDetails('${event._id}')">
           <div class="event-title">${event.title}</div>
           <div class="event-details">
-            <div>일시: ${new Date(event.date).toLocaleDateString()} ${event.startTime} ~ ${event.endTime}</div>
-            <div>장소: ${event.place}</div>
-            <div>참가비: ${event.participation_fee.toLocaleString()}원</div>
+            <div>일시 ${evDateStr} ${event.startTime} - ${event.endTime}</div>
+            <div>장소 ${event.place}</div>
+            <div>참가비 ${event.participation_fee.toLocaleString()}원</div>
             ${companionBadge}
             <div class="event-status ${getStatusClass(event, containerId)}">
               ${getEventStatus(event, containerId)}

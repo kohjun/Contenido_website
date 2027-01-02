@@ -192,8 +192,13 @@ body {
 /* ── 2) Main Container ── */
 .main-content {
   margin-left: 288px;
-  padding: 20px 28px 40px;
+  padding: 20px 28px 48px;
   min-height: 100dvh;
+}
+
+.org-shell {
+  max-width: 1080px;
+  margin: 0 auto;
 }
 
 .mobile-toggle-btn {
@@ -236,18 +241,100 @@ body {
 /* ── 3) Organization Chart ── */
 .header-controls {
   background: var(--c-surface);
-  margin-bottom: 18px;
-  padding: 20px 24px;
+  margin-bottom: 14px;
+  padding: 18px 22px;
   border-radius: var(--r-lg, 16px);
   border: 1px solid var(--c-border);
   display: flex;
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
-  gap: 14px;
+  gap: 12px;
 }
 
-.header-title-area { text-align: left; }
+.header-title-area {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+  text-align: left;
+}
+
+.org-total-badge {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--c-text-muted);
+}
+
+.header-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.org-filter-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.org-dept-tabs {
+  display: inline-flex;
+  gap: 3px;
+  padding: 3px;
+  background: #ECF1F6;
+  border-radius: var(--r-md, 10px);
+  flex-wrap: wrap;
+}
+
+.org-dept-tab {
+  height: 32px;
+  padding: 0 13px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--c-text-muted);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+.org-dept-tab:hover { color: var(--c-text); }
+.org-dept-tab.is-active {
+  background: var(--c-surface);
+  color: var(--c-text);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+}
+
+.org-search-wrap {
+  position: relative;
+  width: 260px;
+  max-width: 100%;
+  display: flex;
+  align-items: center;
+}
+.org-search-wrap svg {
+  position: absolute;
+  left: 11px;
+  color: var(--c-text-faint);
+  pointer-events: none;
+}
+.org-search-input {
+  width: 100%;
+  height: 38px;
+  padding: 0 12px 0 34px;
+  border: 1px solid rgba(15, 23, 42, 0.13);
+  border-radius: var(--r-md, 10px);
+  background: var(--c-surface);
+  color: var(--c-text);
+  font-family: inherit;
+  font-size: 0.84rem;
+  outline: none;
+}
+.org-search-input:focus { border-color: var(--c-brand); }
 
 .header-controls h1 {
   font-size: var(--fs-xl, 1.5rem);
@@ -327,19 +414,23 @@ body {
 }
 
 .president {
-  max-width: 560px;
-  margin: 0 auto 20px;
+  width: 100%;
+  margin: 0 0 16px;
 }
 .president .member-list {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
   gap: 10px;
 }
 
 .departments {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
+  align-items: start;
+}
+.departments.is-single {
+  grid-template-columns: 1fr;
 }
 
 .teams { display: flex; flex-direction: column; gap: 12px; }
@@ -355,11 +446,24 @@ body {
   font-size: 0.9rem;
   font-weight: 700;
   margin: 0 0 10px;
-  padding-bottom: 7px;
+  padding-bottom: 8px;
   border-bottom: 1px solid var(--c-border-subtle);
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.team-title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.team-sublabel {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--c-text-muted);
 }
 
 .member-list {
@@ -463,7 +567,6 @@ body {
 }
 
 .work-memo-display {
-  min-height: 28px;
   padding: 6px 9px;
   background-color: var(--c-surface-2);
   border-radius: 6px;
@@ -472,6 +575,9 @@ body {
   color: var(--c-text-soft);
   white-space: pre-wrap;
   word-break: break-word;
+}
+.work-memo-display.is-empty {
+  display: none;
 }
 .memo-text { color: var(--c-text); }
 .memo-empty { color: var(--c-text-faint); }
@@ -537,7 +643,14 @@ body {
   text-align: center;
 }
 
+@media (max-width: 1100px) {
+  .departments { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
 @media (max-width: 768px) {
   .departments { grid-template-columns: 1fr; gap: 12px; }
   .header-controls { padding: 16px; }
+  .org-search-wrap { width: 100%; }
+  .org-dept-tabs { width: 100%; }
+  .org-dept-tab { flex: 1; padding: 0 8px; font-size: 0.78rem; }
 }

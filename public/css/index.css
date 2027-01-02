@@ -16,7 +16,7 @@ img { max-width: 100%; height: auto; }
 .home-shell {
   width: min(calc(100% - 32px), var(--page-max, 960px));
   max-width: var(--page-max, 960px);
-  margin: 24px auto 20px;
+  margin: 16px auto 20px;
 }
 
 /* ========= 1) Hero Anchor ========= */
@@ -29,11 +29,11 @@ body.home-page .container {
   border-radius: var(--r-xl, 20px);
   box-shadow: var(--sh-sm);
   width: 100%;
-  max-width: 720px;
+  max-width: 640px;
   aspect-ratio: 3.2 / 4;
   min-height: auto;
   margin: 0 auto;
-  padding: 39% clamp(20px, 4vw, 36px) 28px;
+  padding: 0 0 24px;
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
@@ -42,14 +42,22 @@ body.home-page .container {
   overflow: hidden;
 }
 
+/* CONTENIDO 로고(배경 높이 ~58.5%) 바로 아래(61.5%)에 버튼이 오도록 컨테이너 폭 비례 스페이서 적용 */
+body.home-page .container::before {
+  content: '';
+  display: block;
+  width: 100%;
+  padding-top: 77%;
+  flex-shrink: 0;
+}
+
 /* ========= 2) Action Buttons (1 Primary + 3 Quiet Outlined) ========= */
 .action-buttons {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
-  margin: 20px auto 0;
-  width: 100%;
-  max-width: 392px;
+  margin: 0 auto;
+  width: min(calc(100% - 36px), 392px);
 }
 
 .action-buttons button {
@@ -111,7 +119,7 @@ body.home-page .container {
   display: flex;
   justify-content: center;
   gap: 12px;
-  margin: 22px 0 6px;
+  margin: 16px 0 4px;
 }
 
 .social-links a {
@@ -226,7 +234,7 @@ footer {
   body.home-page .container {
     width: 100%;
     max-width: 100%;
-    padding: 56vh 18px 28px;
+    padding: calc((100dvh - var(--nav-top-h, 60px)) * 0.62) 18px 28px;
     border-radius: 0;
     border-left: none;
     border-right: none;
@@ -236,10 +244,15 @@ footer {
     aspect-ratio: auto;
   }
 
+  body.home-page .container::before {
+    display: none;
+  }
+
   .action-buttons {
+    width: 100%;
     max-width: 344px;
     gap: 8px;
-    margin-top: 16px;
+    margin-top: 0;
   }
 
   footer {

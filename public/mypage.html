@@ -3,122 +3,121 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>마이페이지 · Contenido</title>
+  <title>마이페이지 - Contenido</title>
   <link rel="icon" href="/images/Contenido_Logo.ico" type="image/x-icon">
-  <link rel="stylesheet" href="/css/design-system.css?v=20261119" />
-  <link rel="stylesheet" href="/css/mypage.css?v=20261119" />
-  <script src="/js/utils/nav-injector.js?v=20261119" defer></script>
-  <!-- html2pdf.js 라이브러리 추가 -->
+  <link rel="stylesheet" href="/css/design-system.css?v=20270102_4" />
+  <link rel="stylesheet" href="/css/mypage.css?v=20270102_4" />
+  <script src="/js/utils/nav-injector.js?v=20270102_4" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 </head>
 
 <body>
+  <main class="container">
+    <header class="mypage-header">
+      <h1>마이페이지</h1>
+      <div class="profile-actions-row">
+        <button type="button" id="issue-certificate-btn" style="display: none;">활동증명서 발급</button>
+        <button type="button" id="additional-info">추가정보 입력</button>
+      </div>
+    </header>
 
-  <div class="container">
-    <!-- 내 정보 페이지 제목 -->
-    <h3>기본 정보</h3>
-    <hr>
+    <!-- 2열 정보 카드 그리드 -->
+    <section class="mypage-info-grid" aria-label="내 정보">
+      <!-- 프로필 정보 -->
+      <div class="info-card">
+        <h4>프로필 정보</h4>
+        <div class="user-info" id="user-info" style="display: none;">
+          <div class="profile-badge-row">
+            <img src="/images/basic_Image.png" alt="프로필 이미지" id="user-image" />
+            <div id="user-badge">
+              <div id="user-badge-role"></div>
+            </div>
+          </div>
+          <p><strong id="user-name"></strong></p>
+          <p id="user-nickname"></p>
+          <p id="user-generation" style="display: none;"></p>
+          <p id="user-department"></p>
+          <p id="user-team"></p>
+          <p id="user-createdAt"></p>
+        </div>
+      </div>
 
-    <!-- 사용자 정보 카드 -->
-    <div class="info-card">
-      <h4>프로필 정보</h4>
-      <div class="user-info" id="user-info" style="display: none;">
-        <div class="profile-badge-row">
-          <img src="/images/basic_Image.png" alt="User Profile" id="user-image" />
-          <div id="user-badge">
-            <!-- 뱃지 이미지와 역할명이 JS에서 동적으로 들어감 -->
-            <div id="user-badge-role"></div>
+      <!-- 활동 정보 -->
+      <div class="info-card">
+        <h4>활동 정보</h4>
+        <div class="user-info" id="activity-info" style="display: none;">
+          <p id="user-active"></p>
+          <p id="user-warningcount"></p>
+          <p id="user-regularcount"></p>
+          <p id="user-totalcount"></p>
+        </div>
+      </div>
+
+      <!-- 개인 정보 -->
+      <div class="info-card">
+        <h4>
+          <span>개인 정보</span>
+          <button type="button" id="toggle-personal-info">보기</button>
+        </h4>
+        <div id="birthdate-input-container" style="display: none;">
+          <input type="password" id="birthdate-input" placeholder="생년월일 6자리 (예: 991022)">
+          <button type="button" id="confirm-birthdate">확인</button>
+        </div>
+        <div class="user-info" id="personal-info" style="display: none;">
+          <p id="user-email"></p>
+          <p id="user-phonenumber"></p>
+          <p id="user-gender"></p>
+          <p id="user-birthdate"></p>
+          <p id="user-preferred-activity"></p>
+        </div>
+      </div>
+
+      <!-- 계정 / 로그인 -->
+      <div class="info-card" id="account-link-card">
+        <h4>계정 및 로그인</h4>
+        <div class="user-info" id="account-link-info">
+          <p id="link-email"></p>
+          <p id="link-kakao-status"></p>
+          <p id="link-password-status"></p>
+          <div id="link-actions"></div>
+        </div>
+        <div id="link-password-form" style="display:none; margin-top:12px;">
+          <input type="password" id="link-current-password" placeholder="현재 비밀번호 (변경 시)" style="display:none;" />
+          <input type="password" id="link-password-input" placeholder="설정할 비밀번호 (8자 이상)" />
+          <div class="link-form-actions">
+            <button type="button" id="link-password-submit" class="link-btn link-btn--primary">저장</button>
+            <button type="button" id="link-password-cancel" class="link-btn link-btn--ghost">취소</button>
           </div>
         </div>
-        <p>
-          <strong id="user-name"></strong>
-        </p>
-        <p id="user-nickname"></p>
-        <p id="user-generation" style="display: none;"></p>
-        <p id="user-department"></p>
-        <p id="user-team"></p>
-        <p id="user-createdAt"></p>
       </div>
-      <div class="profile-actions-row">
-        <button id="additional-info">추가정보 입력</button>
-        <button id="issue-certificate-btn" style="display: none;">활동증명서 발급</button>
-      </div>
-    </div>
+    </section>
 
-    <!-- 개인정보 카드 -->
-    <div class="info-card">
-      <h4>개인 정보 <button id="toggle-personal-info">보기</button></h4>
-      <div id="birthdate-input-container" style="display: none;">
-        <input type="password" id="birthdate-input" placeholder="생년월일 (예: 991022)">
-        <button id="confirm-birthdate">확인</button>
-      </div>
-      <div class="user-info" id="personal-info" style="display: none;">
-        <p id="user-email"></p>
-        <p id="user-phonenumber"></p>
-        <p id="user-gender"></p>
-        <p id="user-birthdate"></p>
-        <p id="user-preferred-activity"></p>
-      </div>
-    </div>
-
-    <!-- 활동 정보 카드 -->
-    <div class="info-card">
-      <h4>활동 정보</h4>
-      <div class="user-info" id="activity-info" style="display: none;">
-        <p id="user-active"></p>
-        <p id="user-warningcount"></p>
-        <p id="user-regularcount"></p>
-        <p id="user-totalcount"></p>
-      </div>
-    </div>
-
-    <!-- 계정/로그인 연동 카드 -->
-    <div class="info-card" id="account-link-card">
-      <h4>계정 / 로그인</h4>
-      <div class="user-info" id="account-link-info">
-        <p id="link-email"></p>
-        <p id="link-kakao-status"></p>
-        <p id="link-password-status"></p>
-        <div id="link-actions" style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;"></div>
-      </div>
-      <div id="link-password-form" style="display:none; margin-top:12px;">
-        <input type="password" id="link-current-password" placeholder="현재 비밀번호 (변경 시)" style="display:none; margin-bottom:6px;" />
-        <input type="password" id="link-password-input" placeholder="설정할 비밀번호 (8자 이상)" style="margin-bottom:6px;" />
-        <div style="display:flex; gap:8px;">
-          <button id="link-password-submit" class="link-btn link-btn--primary">저장</button>
-          <button id="link-password-cancel" type="button" class="link-btn link-btn--ghost">취소</button>
+    <!-- 내 이벤트 (신청 / 참여 탭 통합) -->
+    <section class="mypage-events-section" aria-label="내 이벤트 기록">
+      <div class="mypage-events-header">
+        <h2>내 이벤트</h2>
+        <div class="mypage-events-tabs" role="tablist" aria-label="이벤트 기록 분류">
+          <button type="button" class="mp-tab is-active" data-mp-panel="applied-events" role="tab" aria-selected="true">신청한 이벤트</button>
+          <button type="button" class="mp-tab" data-mp-panel="participated-events" role="tab" aria-selected="false">참여한 이벤트</button>
         </div>
       </div>
-    </div>
 
-    <hr>
-    <h3>신청한 이벤트</h3>
-    
-    <div id="applied-events" class="events-container">
-      <!-- 신청한 이벤트가 여기에 동적으로 추가됩니다 -->
-    </div>
-    <hr>
-    <h3>참여한 이벤트</h3>
-    
-    <div id="participated-events" class="events-container">
-      <!-- 참여한 이벤트가 여기에 동적으로 추가됩니다 -->
-    </div>
+      <div id="applied-events" class="events-container is-active" role="tabpanel"></div>
+      <div id="participated-events" class="events-container" role="tabpanel" hidden></div>
+    </section>
 
-    <div class="button-container">
-      <!-- 버튼 내용 추가 -->
-    </div>
-    <br>
-  </div> <!-- Close container div, wait, container is closed? Yes, it was closed around here, or did we need it inside? Let's check: the container was closed by </div>, but let's verify if there is an unmatched </div>. Let's look at lines 95-107. Yes, </div> closes the container. -->
+    <div class="button-container"></div>
+  </main>
 
-  <!-- 활동증명서 발급 모달 -->
+  <!-- 활동증명서 발급 모달 (#certificate-print-area 구조 원형 유지) -->
   <div id="certificate-modal" class="cert-modal-overlay" style="display: none;">
     <div class="cert-modal-card">
       <div class="cert-modal-header">
         <h4>활동증명서 발급</h4>
         <div class="cert-modal-actions">
-          <button id="cert-btn-print" class="cert-action-btn print-btn">인쇄(출력)</button>
-          <button id="cert-btn-pdf" class="cert-action-btn pdf-btn">PDF 저장</button>
-          <button id="cert-btn-close" class="cert-action-btn close-btn">닫기</button>
+          <button type="button" id="cert-btn-print" class="cert-action-btn print-btn">인쇄(출력)</button>
+          <button type="button" id="cert-btn-pdf" class="cert-action-btn pdf-btn">PDF 저장</button>
+          <button type="button" id="cert-btn-close" class="cert-action-btn close-btn">닫기</button>
         </div>
       </div>
       <div class="cert-modal-body">
@@ -222,8 +221,49 @@
     </div>
   </div>
 
-  <!-- Script -->
-  <script src="/js/utils/invitation-modal.js?v=20261119"></script>
-  <script src="/js/mypage.js?v=20261204"></script>
+  <script>
+    (function () {
+      const tabs = document.querySelectorAll('.mp-tab');
+      const panels = [
+        document.getElementById('applied-events'),
+        document.getElementById('participated-events')
+      ].filter(Boolean);
+
+      function activate(panelId) {
+        tabs.forEach((t) => {
+          const active = t.dataset.mpPanel === panelId;
+          t.classList.toggle('is-active', active);
+          t.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        panels.forEach((p) => {
+          const active = p.id === panelId;
+          p.classList.toggle('is-active', active);
+          p.hidden = !active;
+        });
+      }
+
+      const initial = new URLSearchParams(window.location.search).get('tab') === 'participated'
+        ? 'participated-events'
+        : 'applied-events';
+      activate(initial);
+
+      tabs.forEach((t) => {
+        t.addEventListener('click', () => {
+          const target = t.dataset.mpPanel;
+          activate(target);
+          try {
+            const params = new URLSearchParams(window.location.search);
+            if (target === 'participated-events') params.set('tab', 'participated');
+            else params.delete('tab');
+            const qs = params.toString();
+            window.history.replaceState(null, '', `${window.location.pathname}${qs ? `?${qs}` : ''}`);
+          } catch (_) {}
+        });
+      });
+    })();
+  </script>
+
+  <script src="/js/utils/invitation-modal.js?v=20270102_4"></script>
+  <script src="/js/mypage.js?v=20270102_4"></script>
 </body>
 </html>

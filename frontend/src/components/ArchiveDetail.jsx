@@ -266,60 +266,42 @@ const ArchiveDetail = () => {
     <div className="archive-detail-container">
       <div className="detail-header">
         <div className="header-left">
-          <button className="btn-back" onClick={() => navigate('/archives')}>← 뒤로</button>
-          <span className="breadcrumb">아카이브 › {displayEvent.title}</span>
+          <button type="button" className="btn-back" onClick={() => navigate('/archives')}>목록으로</button>
+          <span className="breadcrumb">{displayEvent.title}</span>
         </div>
         <div className="header-right">
           {mode === 'view' ? (
             <>
-              <button className="btn-secondary" onClick={() => window.print()}>PDF 다운로드</button>
+              <button type="button" className="btn-secondary" onClick={() => window.print()}>PDF 다운로드</button>
               {!isArchived && (
-                <button className="btn-secondary" onClick={() => setMode('edit')}>편집</button>
+                <button type="button" className="btn-primary" onClick={() => setMode('edit')}>편집</button>
               )}
               {isArchived && (
-                <div style={{
-                  display: 'inline-block',
-                  background: '#10B981',
-                  color: '#fff',
-                  fontSize: '13px',
-                  fontWeight: '600',
-                  padding: '8px 16px',
-                  borderRadius: '8px',
-                  marginLeft: '8px'
-                }}>
-                  ✓ 최종 아카이브 완료
-                </div>
+                <span className="archive-complete-badge">아카이브 완료</span>
               )}
             </>
           ) : (
             <>
-              <button className="btn-secondary" onClick={() => {
+              <button type="button" className="btn-secondary" onClick={() => {
                 if (confirm('편집을 취소하시겠습니까?\n저장하지 않은 내용은 사라집니다.')) {
                   setMode('view');
                 }
               }}>취소</button>
-              <button 
-                className="btn-secondary" 
-                onClick={handleTempSave} 
+              <button
+                type="button"
+                className="btn-secondary"
+                onClick={handleTempSave}
                 disabled={saving}
-                style={{
-                  background: '#F59E0B',
-                  color: '#fff',
-                  border: 'none'
-                }}
               >
-                {saving ? '저장 중...' : '💾 임시 저장'}
+                {saving ? '저장 중...' : '임시 저장'}
               </button>
-              <button 
-                className="btn-primary" 
-                onClick={handleFinalSave} 
+              <button
+                type="button"
+                className="btn-primary"
+                onClick={handleFinalSave}
                 disabled={finalizing}
-                style={{
-                  background: 'linear-gradient(135deg, #10B981 0%, #059669 100%)',
-                  fontWeight: '700'
-                }}
               >
-                {finalizing ? '최종 저장 중...' : '🔒 최종 아카이브 저장'}
+                {finalizing ? '최종 저장 중...' : '최종 아카이브 저장'}
               </button>
             </>
           )}
@@ -376,7 +358,15 @@ const ArchiveViewer = ({ event, data }) => {
           <div className="sidebar-section">
             <div className="sidebar-title">현장 사진</div>
             <div className="sidebar-images">
-              {data.media.images.map((url, i) => <img key={i} src={url} alt={`현장 ${i + 1}`} />)}
+              {data.media.images.map((url, i) => (
+                <img
+                  key={i}
+                  src={url}
+                  alt={`현장 ${i + 1}`}
+                  loading="lazy"
+                  onClick={() => window.open(url, '_blank', 'noopener,noreferrer')}
+                />
+              ))}
             </div>
           </div>
         )}

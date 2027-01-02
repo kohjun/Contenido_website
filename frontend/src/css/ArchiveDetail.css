@@ -77,11 +77,11 @@
 
 /* ── 에디터: 총괄 스태프 섹션 강조 ── */
 .form-section:first-of-type {
-  background: linear-gradient(135deg, #F2F8FF 0%, #EEF6FF 100%);
-  border-radius: 16px;
-  padding: 24px;
-  border: 1.5px solid #B4D9FF;
-  margin-bottom: 32px;
+  background: #F4F7FA;
+  border-radius: 12px;
+  padding: 20px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  margin-bottom: 28px;
 }
 
 /* ========== Header ========== */
@@ -237,16 +237,17 @@
 
 .sidebar-images img {
   width: 100%;
-  aspect-ratio: 1;
+  aspect-ratio: 4 / 3;
   object-fit: cover;
-  border-radius: 10px;
+  border-radius: 8px;
   cursor: pointer;
-  border: 1px solid #E5EFFB;
-  transition: transform 0.2s ease;
+  border: 1px solid rgba(15, 23, 42, 0.09);
+  background: #F1F5F9;
+  transition: border-color 140ms ease;
 }
 
 .sidebar-images img:hover {
-  transform: scale(1.04);
+  border-color: #0A84FE;
 }
 
 .viewer-content {
@@ -338,13 +339,13 @@
 }
 
 .timeline-table thead {
-  background: linear-gradient(135deg, #0A84FE 0%, #0068D6 100%);
-  color: #FFFFFF;
+  background: #F4F7FA;
+  color: #0F172A;
 }
 
 .budget-table thead {
-  background: #0B2A5B;
-  color: #FFFFFF;
+  background: #F4F7FA;
+  color: #0F172A;
 }
 
 .timeline-table th,
@@ -475,14 +476,14 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 32px;
-  height: 32px;
-  background: linear-gradient(135deg, #0A84FE 0%, #0068D6 100%);
+  width: 28px;
+  height: 28px;
+  background: #0A84FE;
   color: #FFFFFF;
-  border-radius: 50%;
-  font-size: 14px;
+  border-radius: 8px;
+  font-size: 13px;
   font-weight: 700;
-  margin-right: 12px;
+  margin-right: 10px;
   vertical-align: middle;
 }
 
@@ -630,11 +631,11 @@
 
 .media-preview-item {
   position: relative;
-  aspect-ratio: 16/9;
-  border-radius: 12px;
+  aspect-ratio: 4 / 3;
+  border-radius: 10px;
   overflow: hidden;
-  border: 1.5px solid #E5EFFB;
-  background: #F4F8FE;
+  border: 1px solid rgba(15, 23, 42, 0.09);
+  background: #F1F5F9;
 }
 
 .media-preview-item img,

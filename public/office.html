@@ -5,84 +5,102 @@
   <title>운영진 조직도 - Contenido</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" href="/images/Contenido_Logo.ico" type="image/x-icon">
-  <link rel="stylesheet" href="/css/design-system.css?v=20270102_3" />
-  <link rel="stylesheet" href="/css/office.css?v=20270102_3" />
+  <link rel="stylesheet" href="/css/design-system.css?v=20270102_4" />
+  <link rel="stylesheet" href="/css/office.css?v=20270102_4" />
 </head>
 <body>
   <div id="sidebar-container"></div>
 
   <main class="main-content" id="main-content">
-    <div class="header-controls">
-      <div class="header-title-area">
-        <h1>운영진 조직도</h1>
-      </div>
-    </div>
-
-    <div class="org-chart">
-      <div class="department president">
-        <div class="dept-header">
-          <h2>회장단 <span class="member-count"></span></h2>
+    <div class="org-shell">
+      <div class="header-controls">
+        <div class="header-title-area">
+          <h1>운영진 조직도</h1>
+          <span class="org-total-badge c-tabular" id="org-total-count"></span>
         </div>
-        <div class="member-list" id="administration"></div>
+        <div class="header-actions" id="org-header-actions"></div>
       </div>
 
-      <div class="departments">
-        <div class="department dept-operation">
+      <div class="org-filter-toolbar">
+        <div class="org-dept-tabs" id="org-dept-tabs" role="tablist" aria-label="부서 필터">
+          <button type="button" class="org-dept-tab is-active" data-dept="all" role="tab" aria-selected="true">전체</button>
+          <button type="button" class="org-dept-tab" data-dept="president" role="tab" aria-selected="false">회장단</button>
+          <button type="button" class="org-dept-tab" data-dept="operation" role="tab" aria-selected="false">운영부</button>
+          <button type="button" class="org-dept-tab" data-dept="promotion" role="tab" aria-selected="false">홍보부</button>
+          <button type="button" class="org-dept-tab" data-dept="planning" role="tab" aria-selected="false">기획부</button>
+        </div>
+        <div class="org-search-wrap">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="search" id="org-search-input" class="org-search-input" placeholder="이름, 연락처, 업무 메모 검색" />
+        </div>
+      </div>
+
+      <div class="org-chart">
+        <div class="department president" data-dept-key="president">
           <div class="dept-header">
-            <h2>운영부 <span class="member-count"></span></h2>
+            <h2>회장단 <span class="member-count"></span></h2>
           </div>
-          <div class="teams">
-            <div class="team">
-              <h3>운영팀 <span class="member-count"></span></h3>
-              <div class="member-list" id="operationTeam"></div>
-            </div>
-            <div class="team">
-              <h3>대외협력팀 <span class="member-count"></span></h3>
-              <div class="member-list" id="cooperationTeam"></div>
-            </div>
-            <div class="team">
-              <h3>인사팀 <span class="member-count"></span></h3>
-              <div class="member-list" id="HumanResourceTeam"></div>
-            </div>
-          </div>
+          <div class="member-list" id="administration"></div>
         </div>
 
-        <div class="department dept-promotion">
-          <div class="dept-header">
-            <h2>홍보부 <span class="member-count"></span></h2>
+        <div class="departments">
+          <div class="department dept-operation" data-dept-key="operation">
+            <div class="dept-header">
+              <h2>운영부 <span class="member-count"></span></h2>
+            </div>
+            <div class="teams">
+              <div class="team">
+                <h3><span class="team-title-wrap"><span>운영팀</span></span> <span class="member-count"></span></h3>
+                <div class="member-list" id="operationTeam"></div>
+              </div>
+              <div class="team">
+                <h3><span class="team-title-wrap"><span>대외협력팀</span></span> <span class="member-count"></span></h3>
+                <div class="member-list" id="cooperationTeam"></div>
+              </div>
+              <div class="team">
+                <h3><span class="team-title-wrap"><span>인사팀</span></span> <span class="member-count"></span></h3>
+                <div class="member-list" id="HumanResourceTeam"></div>
+              </div>
+            </div>
           </div>
-          <div class="teams">
-            <div class="team">
-              <h3>홍보팀 <span class="member-count"></span></h3>
-              <div class="member-list" id="marketingTeam"></div>
-            </div>
-            <div class="team">
-              <h3>디자인팀 <span class="member-count"></span></h3>
-              <div class="member-list" id="designTeam"></div>
-            </div>
-            <div class="team">
-              <h3>영상제작팀 <span class="member-count"></span></h3>
-              <div class="member-list" id="videoTeam"></div>
-            </div>
-          </div>
-        </div>
 
-        <div class="department dept-planning">
-          <div class="dept-header">
-            <h2>기획부 <span class="member-count"></span></h2>
+          <div class="department dept-promotion" data-dept-key="promotion">
+            <div class="dept-header">
+              <h2>홍보부 <span class="member-count"></span></h2>
+            </div>
+            <div class="teams">
+              <div class="team">
+                <h3><span class="team-title-wrap"><span>홍보팀</span></span> <span class="member-count"></span></h3>
+                <div class="member-list" id="marketingTeam"></div>
+              </div>
+              <div class="team">
+                <h3><span class="team-title-wrap"><span>디자인팀</span></span> <span class="member-count"></span></h3>
+                <div class="member-list" id="designTeam"></div>
+              </div>
+              <div class="team">
+                <h3><span class="team-title-wrap"><span>영상제작팀</span></span> <span class="member-count"></span></h3>
+                <div class="member-list" id="videoTeam"></div>
+              </div>
+            </div>
           </div>
-          <div class="teams">
-            <div class="team">
-              <h3>기획팀 <span class="member-count"></span></h3>
-              <div class="member-list" id="PlanningTeam"></div>
+
+          <div class="department dept-planning" data-dept-key="planning">
+            <div class="dept-header">
+              <h2>기획부 <span class="member-count"></span></h2>
             </div>
-            <div class="team">
-              <h3>정기모임팀 <span class="member-count"></span></h3>
-              <div class="member-list" id="regularTeam"></div>
-            </div>
-            <div class="team">
-              <h3>스태프팀 <span class="member-count"></span></h3>
-              <div class="member-list" id="staffTeam"></div>
+            <div class="teams">
+              <div class="team">
+                <h3><span class="team-title-wrap"><span>기획팀</span></span> <span class="member-count"></span></h3>
+                <div class="member-list" id="PlanningTeam"></div>
+              </div>
+              <div class="team">
+                <h3><span class="team-title-wrap"><span>정기모임팀</span></span> <span class="member-count"></span></h3>
+                <div class="member-list" id="regularTeam"></div>
+              </div>
+              <div class="team">
+                <h3><span class="team-title-wrap"><span>스태프팀</span></span> <span class="member-count"></span></h3>
+                <div class="member-list" id="staffTeam"></div>
+              </div>
             </div>
           </div>
         </div>
@@ -90,8 +108,8 @@
     </div>
   </main>
 
-  <script src="/js/office/sidebar.js?v=20270102_3"></script>
-  <script src="/js/office/organization.js?v=20261204"></script>
+  <script src="/js/office/sidebar.js?v=20270102_4"></script>
+  <script src="/js/office/organization.js?v=20270102_4"></script>
   <script>
     document.addEventListener('DOMContentLoaded', function() {
       const container = document.getElementById('sidebar-container');

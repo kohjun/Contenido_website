@@ -3,35 +3,38 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>신청자 관리 · Contenido</title>
+  <title>신청자 관리 - Contenido</title>
   <link rel="icon" href="/images/Contenido_Logo.ico" type="image/x-icon">
-  <link rel="stylesheet" href="/css/design-system.css?v=20261119" />
-  <link rel="stylesheet" href="/css/event-status-staff.css?v=20261119" />
-  <script src="/js/utils/nav-injector.js?v=20261119" defer></script>
+  <link rel="stylesheet" href="/css/design-system.css?v=20270102_4" />
+  <link rel="stylesheet" href="/css/event-status-staff.css?v=20270102_4" />
+  <script src="/js/utils/nav-injector.js?v=20270102_4" defer></script>
 </head>
 <body>
-  <div class="container">
+  <main class="container">
     <!-- 헤더 -->
     <header class="ess-header">
-      <button onclick="window.location.href='event-staff.html'" class="ess-back-btn">
-        ← 이벤트 관리
-      </button>
       <h1>신청자 관리</h1>
+      <button type="button" onclick="window.location.href='event-staff.html'" class="ess-back-btn">
+        이벤트 관리
+      </button>
     </header>
 
     <!-- 이벤트 요약 -->
     <section class="event-summary" id="event-summary">
-      <h2 id="es-title">로딩 중…</h2>
+      <h2 id="es-title">불러오는 중...</h2>
       <div class="es-meta" id="es-meta"></div>
       <div class="es-tags" id="es-tags"></div>
     </section>
 
     <!-- 통계 카드 그리드 -->
-    <section class="stats-grid" id="stats-grid"></section>
+    <section class="stats-grid" id="stats-grid" aria-label="신청 현황 요약"></section>
 
-    <!-- 분포도 차트들 (성비 / 연령 / 지역) -->
-    <section class="dist-section">
-      <h3 class="dist-section-title">📊 신청자 분포</h3>
+    <!-- 분포도 차트들 (접고 열 수 있는 토글 통합) -->
+    <details class="dist-section" open>
+      <summary class="dist-section-summary">
+        <span class="dist-section-title">신청자 분포</span>
+        <svg class="dist-chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+      </summary>
       <div class="dist-grid">
         <div class="dist-card" id="dist-gender">
           <div class="dist-card-title">성비</div>
@@ -46,64 +49,74 @@
           <div class="dist-card-body"></div>
         </div>
       </div>
-    </section>
+    </details>
 
-    <!-- 필터 탭 -->
-    <nav class="filter-tabs" id="filter-tabs">
-      <button class="filter-tab is-active" data-status="all">
-        전체 <span class="ft-count" id="count-all">0</span>
-      </button>
-      <button class="filter-tab" data-status="approved">
-        승인 <span class="ft-count" id="count-approved">0</span>
-      </button>
-      <button class="filter-tab" data-status="pending">
-        대기 <span class="ft-count" id="count-pending">0</span>
-      </button>
-      <button class="filter-tab" data-status="rejected">
-        거절 <span class="ft-count" id="count-rejected">0</span>
-      </button>
-      <button class="filter-tab" data-status="cancelled">
-        취소 <span class="ft-count" id="count-cancelled">0</span>
-      </button>
-    </nav>
+    <!-- 필터 + 정렬 + 다운로드 통합 컨트롤 바 -->
+    <div class="ess-controls">
+      <nav class="filter-tabs" id="filter-tabs" role="tablist" aria-label="신청 상태 필터">
+        <button type="button" class="filter-tab is-active" data-status="all" role="tab" aria-selected="true">
+          전체 <span class="ft-count c-tabular" id="count-all">0</span>
+        </button>
+        <button type="button" class="filter-tab" data-status="approved" role="tab" aria-selected="false">
+          승인 <span class="ft-count c-tabular" id="count-approved">0</span>
+        </button>
+        <button type="button" class="filter-tab" data-status="pending" role="tab" aria-selected="false">
+          대기 <span class="ft-count c-tabular" id="count-pending">0</span>
+        </button>
+        <button type="button" class="filter-tab" data-status="rejected" role="tab" aria-selected="false">
+          거절 <span class="ft-count c-tabular" id="count-rejected">0</span>
+        </button>
+        <button type="button" class="filter-tab" data-status="cancelled" role="tab" aria-selected="false">
+          취소 <span class="ft-count c-tabular" id="count-cancelled">0</span>
+        </button>
+      </nav>
 
-    <!-- 정렬 + 다운로드 툴바 -->
-    <div class="toolbar">
-      <div class="left">
-        <label for="sort-select">정렬</label>
-        <select id="sort-select" class="sort-select">
-          <option value="appliedAt-desc">신청일 최신순</option>
-          <option value="appliedAt-asc">신청일 오래된순</option>
-          <option value="name">이름 가나다순</option>
-          <option value="status">상태순 (승인→대기→거절→취소)</option>
-          <option value="age-young">어린 사람 순</option>
-          <option value="age-old">나이 많은 순</option>
-          <option value="count-desc">정기 참여횟수 많은 순</option>
-          <option value="count-asc">정기 참여횟수 적은 순</option>
-        </select>
+      <div class="toolbar">
+        <div class="left">
+          <label for="sort-select">정렬</label>
+          <select id="sort-select" class="sort-select">
+            <option value="appliedAt-desc">신청일 최신순</option>
+            <option value="appliedAt-asc">신청일 오래된순</option>
+            <option value="name">이름 가나다순</option>
+            <option value="status">상태순 (승인 / 대기 / 거절 / 취소)</option>
+            <option value="age-young">어린 사람 순</option>
+            <option value="age-old">나이 많은 순</option>
+            <option value="count-desc">정기 참여횟수 많은 순</option>
+            <option value="count-asc">정기 참여횟수 적은 순</option>
+          </select>
+        </div>
+        <button type="button" onclick="downloadExcel()" class="download-btn">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>Excel 다운로드</span>
+        </button>
       </div>
-      <button onclick="downloadExcel()" class="download-btn">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-          <path d="M12 16l4-5h-3V4h-2v7H8l4 5zm-9 2h18v2H3v-2z"/>
-        </svg>
-        Excel 다운로드
-      </button>
     </div>
 
     <!-- 신청자 카드 리스트 -->
     <div id="participant-list" class="participant-list">
-      <div class="empty">신청자를 불러오는 중…</div>
+      <div class="participant-card" aria-hidden="true">
+        <div class="c-skeleton" style="height:18px;width:36%;"></div>
+        <div class="c-skeleton" style="height:13px;width:62%;"></div>
+        <div class="c-skeleton" style="height:13px;width:48%;"></div>
+      </div>
+      <div class="participant-card" aria-hidden="true">
+        <div class="c-skeleton" style="height:18px;width:32%;"></div>
+        <div class="c-skeleton" style="height:13px;width:58%;"></div>
+        <div class="c-skeleton" style="height:13px;width:44%;"></div>
+      </div>
     </div>
-  </div>
+  </main>
 
-  <!-- 지원서 모달 (현재 사용 안 함, 백업용) -->
+  <!-- 지원서 모달 -->
   <div id="application-modal" class="modal">
-    <div class="modal-content">
-      <button class="close-modal" onclick="closeModal()" aria-label="닫기">&times;</button>
+    <div class="modal-content" role="dialog" aria-modal="true" aria-label="지원서 내용">
+      <button type="button" class="close-modal" onclick="closeModal()" aria-label="닫기">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
       <div id="application-content"></div>
     </div>
   </div>
 
-  <script src="/js/event-status.js?v=20261209"></script>
+  <script src="/js/event-status.js?v=20270102_4"></script>
 </body>
 </html>

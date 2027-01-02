@@ -131,7 +131,7 @@ async function fetchEventStatus() {
                    : partResp.status === 401 ? '로그인이 필요합니다. 다시 로그인해 주세요.'
                    : (err.message || '신청자 목록을 불러오지 못했습니다.');
       const list = document.getElementById('participant-list');
-      if (list) list.innerHTML = `<div class="empty">⚠️ ${escapeHtml(reason)} (HTTP ${partResp.status})</div>`;
+      if (list) list.innerHTML = `<div class="empty">${escapeHtml(reason)} (HTTP ${partResp.status})</div>`;
       console.warn('[event-status] 신청자 조회 실패:', partResp.status, err.message || '');
       return;
     }
@@ -158,13 +158,14 @@ function renderEventSummary(event) {
   if (titleEl) titleEl.textContent = event.title || '-';
 
   if (metaEl) {
-    const dateStr = new Date(event.date).toLocaleDateString('ko-KR', {
-      year: 'numeric', month: 'long', day: 'numeric'
-    });
+    const d = new Date(event.date);
+    const dateStr = isNaN(d.getTime())
+      ? '-'
+      : `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
     const parts = [
-      `<span>날짜: ${escapeHtml(dateStr)}</span>`,
-      `<span>시간: ${escapeHtml(event.startTime || '')} ~ ${escapeHtml(event.endTime || '')}</span>`,
-      `<span>장소: ${escapeHtml(event.place || '')}</span>`,
+      `<span>날짜 ${escapeHtml(dateStr)}</span>`,
+      `<span>시간 ${escapeHtml(event.startTime || '')} - ${escapeHtml(event.endTime || '')}</span>`,
+      `<span>장소 ${escapeHtml(event.place || '')}</span>`,
     ];
     if (event.isSelective) {
       parts.push('<span class="selective-tag">선발 이벤트</span>');
@@ -302,7 +303,7 @@ function renderGenderDist(participants) {
       <span class="legend-item"><span class="dot dot-female"></span>여 <b>${female}</b> (${pct(female)}%)</span>
       ${other ? `<span class="legend-item"><span class="dot dot-other"></span>기타 <b>${other}</b> (${pct(other)}%)</span>` : ''}
     </div>
-    <div class="ratio-summary">평균 나이 <b>${avgAge}</b>세 · 총 ${total}명</div>
+    <div class="ratio-summary"><span>평균 나이 <b>${avgAge}</b>세</span><span>총 ${total}명</span></div>
   `;
 }
 

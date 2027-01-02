@@ -9,11 +9,65 @@ class OrganizationChart {
         return `<img src="${secureProfileImage}" class="member-avatar" alt="${user.name}" onerror="this.src='/images/basic_Image.png'">`;
     }
 
+    static activeDeptFilter = 'all';
+    static searchQuery = '';
+
     static async init() {
         await this.syncSystemConfig();
         this.apply2027Layout();
+        this.setupFilters();
         await this.loadData();
         await this.setupEditModeButton();
+    }
+
+    static setupFilters() {
+        const tabs = document.querySelectorAll('#org-dept-tabs .org-dept-tab');
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                this.activeDeptFilter = tab.dataset.dept || 'all';
+                tabs.forEach(t => {
+                    const active = t === tab;
+                    t.classList.toggle('is-active', active);
+                    t.setAttribute('aria-selected', active ? 'true' : 'false');
+                });
+                this.applyFilters();
+            });
+        });
+
+        const searchInput = document.getElementById('org-search-input');
+        if (searchInput) {
+            searchInput.addEventListener('input', () => {
+                this.searchQuery = searchInput.value.trim().toLowerCase();
+                this.applyFilters();
+            });
+        }
+    }
+
+    static applyFilters() {
+        const dept = this.activeDeptFilter;
+        const q = this.searchQuery;
+        const deptsWrap = document.querySelector('.departments');
+
+        document.querySelectorAll('.department[data-dept-key]').forEach(el => {
+            const key = el.dataset.deptKey;
+            const visible = dept === 'all' || dept === key;
+            el.style.display = visible ? '' : 'none';
+        });
+
+        if (deptsWrap) {
+            const visibleSubDepts = Array.from(deptsWrap.querySelectorAll('.department')).filter(el => el.style.display !== 'none').length;
+            deptsWrap.classList.toggle('is-single', visibleSubDepts === 1);
+            deptsWrap.style.display = visibleSubDepts === 0 ? 'none' : '';
+        }
+
+        document.querySelectorAll('.member').forEach(card => {
+            if (!q) {
+                card.style.display = '';
+                return;
+            }
+            const text = (card.textContent || '').toLowerCase();
+            card.style.display = text.includes(q) ? '' : 'none';
+        });
     }
 
     static async syncSystemConfig() {
@@ -41,9 +95,9 @@ class OrganizationChart {
         const opTag = document.querySelector('.dept-operation .dept-tag');
         if (opTag) opTag.textContent = 'OPERATION · 정원 5명(+웹관리)';
         const opTeamH3 = document.querySelector('#operationTeam')?.closest('.team')?.querySelector('h3');
-        if (opTeamH3) opTeamH3.innerHTML = '운영팀 <small style="font-weight:500;font-size:0.74rem;color:#64748b;">(총무·서기·모집·웹)</small> <span class="member-count"></span>';
+        if (opTeamH3) opTeamH3.innerHTML = '<span class="team-title-wrap"><span>운영팀</span><small class="team-sublabel">총무 / 서기 / 모집 / 웹</small></span><span class="member-count"></span>';
         const hrTeamH3 = document.querySelector('#HumanResourceTeam')?.closest('.team')?.querySelector('h3');
-        if (hrTeamH3) hrTeamH3.innerHTML = '인사팀 <small style="font-weight:500;font-size:0.74rem;color:#64748b;">(인사관리 2명)</small> <span class="member-count"></span>';
+        if (hrTeamH3) hrTeamH3.innerHTML = '<span class="team-title-wrap"><span>인사팀</span><small class="team-sublabel">인사관리 2명</small></span><span class="member-count"></span>';
 
         // 대외협력팀: 운영부 -> 홍보부 이관
         const coopBox = document.getElementById('cooperationTeam')?.closest('.team');
@@ -51,34 +105,33 @@ class OrganizationChart {
         if (coopBox && promoTeamsWrap) {
             promoTeamsWrap.appendChild(coopBox);
             const coopH3 = coopBox.querySelector('h3');
-            if (coopH3) coopH3.innerHTML = '대외협력팀 <small style="font-weight:500;font-size:0.74rem;color:#64748b;">(1명)</small> <span class="member-count"></span>';
+            if (coopH3) coopH3.innerHTML = '<span class="team-title-wrap"><span>대외협력팀</span><small class="team-sublabel">정원 1명</small></span><span class="member-count"></span>';
         }
 
         // 홍보부: 디자인 1, 대외협력 1, 서포터즈 1~2 (3~4명) / 영상제작팀은 스태프팀 내 통합
         const promoTag = document.querySelector('.dept-promotion .dept-tag');
-        if (promoTag) promoTag.textContent = 'PROMOTION · 정원 3~4명';
+        if (promoTag) promoTag.textContent = 'PROMOTION';
         const mktH3 = document.querySelector('#marketingTeam')?.closest('.team')?.querySelector('h3');
-        if (mktH3) mktH3.innerHTML = '홍보·서포터즈 <small style="font-weight:500;font-size:0.74rem;color:#64748b;">(1~2명)</small> <span class="member-count"></span>';
+        if (mktH3) mktH3.innerHTML = '<span class="team-title-wrap"><span>홍보·서포터즈</span><small class="team-sublabel">정원 1~2명</small></span><span class="member-count"></span>';
         const dsnH3 = document.querySelector('#designTeam')?.closest('.team')?.querySelector('h3');
-        if (dsnH3) dsnH3.innerHTML = '디자인팀 <small style="font-weight:500;font-size:0.74rem;color:#64748b;">(1명)</small> <span class="member-count"></span>';
+        if (dsnH3) dsnH3.innerHTML = '<span class="team-title-wrap"><span>디자인팀</span><small class="team-sublabel">정원 1명</small></span><span class="member-count"></span>';
         const videoBox = document.getElementById('videoTeam')?.closest('.team');
         if (videoBox) videoBox.style.display = 'none';
 
         // 기획부: 스태프 A팀(8~10), 스태프 B팀(8~10), 기획팀(6), 정기모임팀(8) (총 30명)
         const planTag = document.querySelector('.dept-planning .dept-tag');
-        if (planTag) planTag.textContent = 'PLANNING · 정원 30명';
+        if (planTag) planTag.textContent = 'PLANNING';
         const planH3 = document.querySelector('#PlanningTeam')?.closest('.team')?.querySelector('h3');
-        if (planH3) planH3.innerHTML = '기획팀 <small style="font-weight:500;font-size:0.74rem;color:#64748b;">(6명)</small> <span class="member-count"></span>';
+        if (planH3) planH3.innerHTML = '<span class="team-title-wrap"><span>기획팀</span><small class="team-sublabel">정원 6명</small></span><span class="member-count"></span>';
         const regH3 = document.querySelector('#regularTeam')?.closest('.team')?.querySelector('h3');
-        if (regH3) regH3.innerHTML = '정기모임팀 <small style="font-weight:500;font-size:0.74rem;color:#64748b;">(8명)</small> <span class="member-count"></span>';
+        if (regH3) regH3.innerHTML = '<span class="team-title-wrap"><span>정기모임팀</span><small class="team-sublabel">정원 8명</small></span><span class="member-count"></span>';
         const staffH3 = document.querySelector('#staffTeam')?.closest('.team')?.querySelector('h3');
-        if (staffH3) staffH3.innerHTML = '스태프팀 <small style="font-weight:500;font-size:0.74rem;color:#64748b;">(A·B팀 각 8~10명, 영상촬영 포함)</small> <span class="member-count"></span>';
+        if (staffH3) staffH3.innerHTML = '<span class="team-title-wrap"><span>스태프팀</span><small class="team-sublabel">A·B팀 각 8~10명 (영상촬영 포함)</small></span><span class="member-count"></span>';
     }
 
     static async setupEditModeButton() {
-        const header = document.querySelector('.header-controls');
-        // 이미 버튼이 있으면 중복 생성 방지
-        if (header.querySelector('.edit-btn')) return;
+        const header = document.getElementById('org-header-actions') || document.querySelector('.header-controls');
+        if (!header || header.querySelector('.edit-btn')) return;
 
         // 사용자 정보 가져오기
         let userInfo;
@@ -414,35 +467,38 @@ class OrganizationChart {
                         
                         <!-- 업무 메모 섹션 -->
                         <div class="work-memo-section">
-                            <div class="work-memo-display" id="memo-display-${user.id}">
-                                ${user.workMemo ? `<span class="memo-text">${user.workMemo}</span>` : '<span class="memo-empty">업무 메모를 작성해보세요</span>'}
+                            <div class="work-memo-display ${user.workMemo ? '' : 'is-empty'}" id="memo-display-${user.id}">
+                                ${user.workMemo ? `<span class="memo-text">${user.workMemo}</span>` : ''}
                             </div>
                             <textarea 
                                 class="work-memo-edit hidden" 
                                 id="memo-edit-${user.id}"
                                 maxlength="500"
-                                placeholder="담당 업무, 주요 역할 등을 입력하세요..."
+                                placeholder="담당 업무, 주요 역할 입력"
                             >${user.workMemo || ''}</textarea>
                             
                             <div class="work-memo-actions">
                                 <button 
+                                    type="button"
                                     class="btn-edit-memo" 
                                     onclick="OrganizationChart.editMemo('${user.id}')"
                                 >
-                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                         <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
                                         <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
                                     </svg>
-                                    수정
+                                    ${user.workMemo ? '메모 수정' : '메모 추가'}
                                 </button>
                                 <div class="memo-edit-buttons hidden" id="memo-buttons-${user.id}">
                                     <button 
+                                        type="button"
                                         class="btn-save-memo" 
                                         onclick="OrganizationChart.saveMemo('${user.id}')"
                                     >
                                         저장
                                     </button>
                                     <button 
+                                        type="button"
                                         class="btn-cancel-memo" 
                                         onclick="OrganizationChart.cancelMemoEdit('${user.id}')"
                                     >
@@ -452,8 +508,6 @@ class OrganizationChart {
                             </div>
                         </div>
                     `;
-                    memberDiv.draggable = true;
-                    memberDiv.addEventListener('dragstart', this.onDragStart.bind(this));
                     teamContainer.appendChild(memberDiv);
                 });
             });
@@ -525,8 +579,9 @@ class OrganizationChart {
                 this.setupTeamLeaderEdit();
             }
 
-            // 인원수 업데이트 추가
+            // 인원수 업데이트 및 현재 필터 재적용
             this.updateMemberCounts();
+            this.applyFilters();
         } catch (error) {
             console.error('데이터 로드 중 오류:', error);
             alert('데이터를 불러오는데 실패했습니다.');
@@ -534,17 +589,24 @@ class OrganizationChart {
     }
 
     static updateMemberCounts() {
-        // 각 팀의 인원수 업데이트
+        // 각 팀의 실제 멤버 인원수 업데이트 (스태프 하위 그룹 포함 정확 집계)
         document.querySelectorAll('.team').forEach(team => {
-            const memberCount = team.querySelector('.member-list').children.length;
-            team.querySelector('.member-count').textContent = memberCount;
+            const memberCount = team.querySelectorAll('.member-list .member').length;
+            const countEl = team.querySelector('.member-count');
+            if (countEl) countEl.textContent = memberCount;
         });
 
         // 각 부서의 인원수 업데이트
+        let grandTotal = 0;
         document.querySelectorAll('.department').forEach(dept => {
             const memberCount = dept.querySelectorAll('.member-list .member').length;
-            dept.querySelector('h2 .member-count').textContent = memberCount;
+            const countEl = dept.querySelector('h2 .member-count');
+            if (countEl) countEl.textContent = memberCount;
+            grandTotal += memberCount;
         });
+
+        const totalBadge = document.getElementById('org-total-count');
+        if (totalBadge) totalBadge.textContent = `총 ${grandTotal}명`;
     }
 
     static async canManageLeaders() {
@@ -649,9 +711,11 @@ class OrganizationChart {
             if (result.success) {
                 // UI 업데이트
                 if (workMemo) {
+                    displayEl.classList.remove('is-empty');
                     displayEl.innerHTML = `<span class="memo-text">${workMemo}</span>`;
                 } else {
-                    displayEl.innerHTML = '<span class="memo-empty">업무 메모를 작성해보세요</span>';
+                    displayEl.classList.add('is-empty');
+                    displayEl.innerHTML = '';
                 }
                 
                 // 편집 모드 종료

@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { MapPin, Phone, Calendar, Plus, X, Upload, Percent, Users, Search } from 'lucide-react';
+import { MapPin, Phone, Calendar, Plus, X, Upload, Percent, Users, Search, Check } from 'lucide-react';
 
-// 스타일 정의 (Tone-on-Tone Azure #0A84FE · 중복 제거 및 리본 버그 수정)
 const styles = `
   @font-face {
     font-family: 'GmarketSansMedium';
@@ -11,37 +10,98 @@ const styles = `
     font-display: swap;
   }
 
+  @keyframes ppSkeletonPulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.45; }
+  }
+
   .partnership-page {
     --pp-brand: #0A84FE;
     --pp-brand-strong: #006FE0;
-    --pp-navy: #0F172A;
     --pp-ink: #0F172A;
+    --pp-soft-ink: #334155;
     --pp-muted: #64748B;
-    --pp-soft: #DCEEFF;
+    --pp-faint: #94A3B8;
     --pp-tint: #F4F7FA;
     --pp-border: rgba(15, 23, 42, 0.09);
     --pp-border-subtle: rgba(15, 23, 42, 0.06);
     font-family: 'GmarketSansMedium', system-ui, -apple-system, sans-serif;
     background: #F6F8FB;
     min-height: 100vh;
-    padding: 28px 16px 80px;
+    padding: 20px 16px 72px;
     color: var(--pp-ink);
   }
   .partnership-page * { font-family: inherit; box-sizing: border-box; }
 
-  /* ----- 플랫 헤더 (960px 통일) ----- */
-  .page-header {
+  .pp-shell {
     max-width: 960px;
-    margin: 0 auto 18px;
-    padding: 24px 28px;
+    margin: 0 auto;
+  }
+
+  .pp-skeleton {
+    background: #E8EEF5;
+    border-radius: 8px;
+    animation: ppSkeletonPulse 1.4s ease-in-out infinite;
+  }
+
+  /* ----- Top Bar (Unified One-App Header) ----- */
+  .pp-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .pp-logo {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+  }
+  .pp-logo img {
+    height: 24px;
+    width: auto;
+    display: block;
+  }
+  .pp-btn-outline {
+    height: 34px;
+    padding: 0 12px;
+    background: #FFFFFF;
+    color: var(--pp-soft-ink);
+    border: 1px solid rgba(15, 23, 42, 0.14);
+    border-radius: 8px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+  }
+  .pp-btn-outline:hover {
+    background: var(--pp-tint);
+    border-color: rgba(15, 23, 42, 0.26);
+    color: var(--pp-ink);
+  }
+
+  /* ----- Page Header Card ----- */
+  .page-header {
+    margin-bottom: 18px;
+    padding: 22px 24px;
     border-radius: 16px;
     background: #FFFFFF;
     border: 1px solid var(--pp-border);
     display: flex;
-    align-items: baseline;
+    align-items: center;
     justify-content: space-between;
     flex-wrap: wrap;
+    gap: 14px;
+  }
+  .page-header-left {
+    display: flex;
+    align-items: baseline;
     gap: 10px;
+    flex-wrap: wrap;
   }
   .page-header h1 {
     margin: 0;
@@ -53,52 +113,53 @@ const styles = `
   .page-subtitle {
     margin: 0;
     color: var(--pp-muted);
-    font-size: 0.86rem;
+    font-size: 0.85rem;
     font-weight: 600;
     font-variant-numeric: tabular-nums;
   }
-
-  /* ----- 필터 / 검색 ----- */
-  .filter-section {
-    max-width: 960px;
-    margin: 0 auto 20px;
-    padding: 18px 20px;
-    background: #FFFFFF;
-    border: 1px solid var(--pp-border);
-    border-radius: 16px;
-  }
-  .no-permission-message {
-    background: var(--pp-tint);
-    color: var(--pp-muted);
-    border-radius: 8px;
-    padding: 10px 13px;
-    font-size: 0.82rem;
-    margin-bottom: 12px;
-  }
-  .filter-header {
-    display: flex;
-    justify-content: space-between;
+  .btn-add-partner {
+    display: inline-flex;
     align-items: center;
-    margin-bottom: 12px;
+    gap: 6px;
+    height: 38px;
+    padding: 0 15px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    background: var(--pp-brand);
+    color: #FFFFFF;
+    font-weight: 600;
+    font-size: 0.84rem;
+    transition: background-color 140ms ease;
+  }
+  .btn-add-partner:hover { background: var(--pp-brand-strong); }
+
+  /* ----- Filter Toolbar (Directly Above Grid) ----- */
+  .filter-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
     flex-wrap: wrap;
-    gap: 10px;
+    margin-bottom: 16px;
   }
   .category-filters {
     display: inline-flex;
     gap: 3px;
     padding: 3px;
-    background: var(--pp-tint);
+    background: #ECF1F6;
     border-radius: 10px;
     flex-wrap: wrap;
   }
   .filter-btn {
-    padding: 7px 13px;
+    height: 32px;
+    padding: 0 13px;
     border: none;
     border-radius: 7px;
     background: transparent;
     color: var(--pp-muted);
     font-weight: 600;
-    font-size: 0.84rem;
+    font-size: 0.82rem;
     cursor: pointer;
     transition: background-color 140ms ease, color 140ms ease;
   }
@@ -108,58 +169,56 @@ const styles = `
     color: var(--pp-ink);
     box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
   }
-  .btn-add-partner {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 9px 15px;
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-    background: var(--pp-brand);
-    color: #FFFFFF;
-    font-weight: 600;
-    font-size: 0.85rem;
-    transition: background-color 140ms ease;
+  .search-box {
+    position: relative;
+    width: 268px;
+    max-width: 100%;
   }
-  .btn-add-partner:hover:not(:disabled) { background: var(--pp-brand-strong); }
-  .btn-add-partner:disabled {
-    opacity: 0.45;
-    cursor: not-allowed;
-    background: #CBD5E1;
-    color: #475569;
-  }
-  .search-box { position: relative; }
   .search-box input {
     width: 100%;
-    padding: 10px 40px 10px 14px;
-    border: 1px solid rgba(15, 23, 42, 0.14);
+    height: 38px;
+    padding: 0 34px 0 36px;
+    border: 1px solid rgba(15, 23, 42, 0.13);
     border-radius: 10px;
     background: #FFFFFF;
-    font-size: 0.88rem;
+    font-size: 0.84rem;
     color: var(--pp-ink);
     outline: none;
+    transition: border-color 140ms ease;
   }
-  .search-box input:focus {
-    border-color: var(--pp-brand);
-    box-shadow: 0 0 0 3px rgba(10, 132, 254, 0.18);
-  }
+  .search-box input::placeholder { color: var(--pp-faint); }
+  .search-box input:focus { border-color: var(--pp-brand); }
   .search-icon {
     position: absolute;
-    right: 13px;
+    left: 11px;
     top: 50%;
     transform: translateY(-50%);
-    opacity: 0.5;
+    color: var(--pp-faint);
     pointer-events: none;
   }
+  .search-clear {
+    position: absolute;
+    right: 6px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 24px;
+    height: 24px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--pp-faint);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  .search-clear:hover { background: var(--pp-tint); color: var(--pp-ink); }
 
-  /* ----- 카드 그리드 (960px 통일) ----- */
+  /* ----- Partner Grid ----- */
   .partners-grid {
-    max-width: 960px;
-    margin: 0 auto;
     display: grid;
     gap: 16px;
-    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   .partnership-card {
     position: relative;
@@ -168,310 +227,377 @@ const styles = `
     overflow: hidden;
     background: #FFFFFF;
     border: 1px solid var(--pp-border);
-    border-radius: 16px;
+    border-radius: 14px;
     transition: border-color 140ms ease, background-color 140ms ease;
   }
   .partnership-card:hover {
-    border-color: rgba(15, 23, 42, 0.2);
+    border-color: rgba(10, 132, 254, 0.32);
     background: #FCFDFF;
   }
 
-  .discount-ribbon {
-    position: absolute;
-    top: 10px;
-    left: 10px;
-    z-index: 2;
-  }
-  .discount-text {
-    display: inline-flex;
-    align-items: center;
-    padding: 4px 10px;
-    border-radius: 6px;
-    color: #FFFFFF;
-    font-weight: 700;
-    font-size: 0.78rem;
-    background: var(--pp-brand);
-    font-variant-numeric: tabular-nums;
-  }
-
+  /* 4:3 포스터·매장 사진 공통 프레임 */
   .card-image {
     position: relative;
     width: 100%;
-    height: 180px;
+    aspect-ratio: 4 / 3;
     overflow: hidden;
-    background: var(--pp-tint);
+    background: #F1F5F9;
+    border-bottom: 1px solid var(--pp-border-subtle);
   }
   .card-image img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: center;
     display: block;
+  }
+  .card-image.is-contain {
+    padding: 8px;
+  }
+  .card-image.is-contain img {
+    object-fit: contain;
+    border-radius: 6px;
+  }
+  .card-image-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    color: var(--pp-faint);
+    font-size: 0.76rem;
   }
 
   .card-content {
-    padding: 16px;
+    padding: 15px 16px 16px;
     display: flex;
     flex-direction: column;
     gap: 10px;
     flex: 1;
   }
-  .card-header {
+  .card-top-meta {
     display: flex;
+    align-items: center;
     justify-content: space-between;
-    align-items: flex-start;
-    gap: 8px;
+    gap: 6px;
   }
-  .partner-name {
-    margin: 0;
-    font-size: 1.04rem;
+  .card-badges {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+  .category-badge {
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: var(--pp-tint);
+    color: #475569;
+  }
+  .discount-badge {
+    font-size: 0.72rem;
     font-weight: 700;
-    color: var(--pp-ink);
-    line-height: 1.35;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: #EEF6FF;
+    color: #0062CC;
+    font-variant-numeric: tabular-nums;
   }
   .btn-delete {
     flex-shrink: 0;
-    width: 28px;
-    height: 28px;
+    width: 26px;
+    height: 26px;
     border: none;
-    border-radius: 7px;
-    background: #FEF2F2;
-    color: #DC2626;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--pp-faint);
     cursor: pointer;
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    transition: background-color 140ms ease, color 140ms ease;
   }
-  .btn-delete:hover { background: #DC2626; color: #FFFFFF; }
-  .partnership-date {
+  .btn-delete:hover { background: #FEF2F2; color: #DC2626; }
+
+  .partner-name {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--pp-ink);
+    line-height: 1.38;
+    letter-spacing: -0.015em;
+    word-break: keep-all;
+  }
+
+  .info-grid {
     display: flex;
-    align-items: center;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .info-item {
+    display: flex;
+    align-items: flex-start;
     gap: 6px;
-    color: var(--pp-muted);
-    font-size: 0.78rem;
+    color: var(--pp-soft-ink);
+    font-size: 0.8rem;
+    line-height: 1.4;
+  }
+  .info-item .icon {
+    width: 14px;
+    height: 14px;
+    color: var(--pp-faint);
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .info-text {
+    flex: 1;
+    min-width: 0;
     font-variant-numeric: tabular-nums;
   }
-  .partnership-date .icon { width: 14px; height: 14px; flex-shrink: 0; }
 
-  .info-grid { display: flex; flex-direction: column; gap: 6px; }
-  .info-item { display: flex; align-items: center; gap: 7px; color: #334155; font-size: 0.84rem; }
-  .info-item .icon { width: 15px; height: 15px; color: var(--pp-muted); flex-shrink: 0; }
-  .info-text { flex: 1; }
-
-  .partner-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+  .partner-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
   .tag {
-    padding: 3px 8px;
-    border-radius: 6px;
+    padding: 2px 7px;
+    border-radius: 5px;
     background: var(--pp-tint);
-    color: #475569;
-    font-size: 0.73rem;
+    color: var(--pp-muted);
+    font-size: 0.7rem;
     font-weight: 600;
   }
+
   .benefits-section {
     background: var(--pp-tint);
-    border-radius: 10px;
-    padding: 11px 13px;
-    font-size: 0.82rem;
-    color: #334155;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 0.8rem;
+    color: var(--pp-soft-ink);
     line-height: 1.5;
   }
   .benefits-section h4 {
-    margin: 0 0 5px;
-    font-size: 0.82rem;
+    margin: 0 0 4px;
+    font-size: 0.76rem;
     font-weight: 700;
     color: var(--pp-ink);
   }
-  .benefits-section ul { margin: 0; padding-left: 16px; }
-  .benefits-section li { font-size: 0.8rem; color: #334155; line-height: 1.5; }
+  .benefits-section ul { margin: 0; padding-left: 15px; }
+  .benefits-section li { font-size: 0.78rem; color: var(--pp-soft-ink); line-height: 1.45; }
 
   .card-actions {
     display: flex;
-    gap: 8px;
+    gap: 6px;
     margin-top: auto;
-    padding-top: 6px;
+    padding-top: 10px;
+    border-top: 1px solid var(--pp-border-subtle);
   }
   .btn-action {
     flex: 1;
+    height: 34px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 5px;
-    padding: 9px 10px;
+    padding: 0 10px;
     border-radius: 8px;
-    font-weight: 600;
-    font-size: 0.82rem;
-    cursor: pointer;
-    transition: background-color 140ms ease, border-color 140ms ease;
-  }
-  .btn-icon { width: 15px; height: 15px; }
-  .btn-location {
-    background: var(--pp-brand);
-    border: 1px solid var(--pp-brand);
-    color: #FFFFFF;
-  }
-  .btn-location:hover { background: var(--pp-brand-strong); border-color: var(--pp-brand-strong); }
-  .btn-contact {
     background: #FFFFFF;
-    color: #334155;
-    border: 1px solid rgba(15, 23, 42, 0.14);
+    color: var(--pp-soft-ink);
+    border: 1px solid rgba(15, 23, 42, 0.13);
+    font-weight: 600;
+    font-size: 0.78rem;
+    cursor: pointer;
+    transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
   }
-  .btn-contact:hover { background: var(--pp-tint); color: var(--pp-ink); }
-
-  .loading-container {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    min-height: 60vh;
-    gap: 14px;
-    color: var(--pp-muted);
+  .btn-action:hover {
+    background: var(--pp-tint);
+    border-color: rgba(15, 23, 42, 0.24);
+    color: var(--pp-ink);
   }
-  .loading-spinner {
-    width: 44px;
-    height: 44px;
-    border: 4px solid #D8ECFF;
-    border-top-color: #0A84FE;
-    border-radius: 50%;
-    animation: spin 0.9s linear infinite;
+  .btn-action.is-copied {
+    background: #ECFDF5;
+    border-color: rgba(5, 150, 105, 0.28);
+    color: #059669;
   }
-  @keyframes spin { to { transform: rotate(360deg); } }
+  .btn-icon { width: 14px; height: 14px; flex-shrink: 0; }
 
   .no-results {
     grid-column: 1 / -1;
     text-align: center;
-    padding: 56px 20px;
-    color: #64748B;
+    padding: 52px 20px;
+    color: var(--pp-muted);
     background: #FFFFFF;
-    border: 1px dashed #B4D9FF;
-    border-radius: 20px;
+    border: 1px solid var(--pp-border);
+    border-radius: 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
   }
+  .no-results p { margin: 0; font-size: 0.88rem; }
 
-  /* ----- 모달 ----- */
+  /* ----- Modal (Flat, Restrained) ----- */
   .modal-overlay {
     position: fixed;
     inset: 0;
-    background: rgba(11, 25, 44, 0.48);
-    backdrop-filter: blur(4px);
-    -webkit-backdrop-filter: blur(4px);
+    background: rgba(15, 23, 42, 0.44);
     display: flex;
     align-items: center;
     justify-content: center;
     z-index: 1000;
-    padding: 20px;
+    padding: 16px;
     overscroll-behavior: contain;
   }
   .modal-content {
     background: #FFFFFF;
-    border-radius: 22px;
+    border-radius: 16px;
     width: 100%;
-    max-width: 580px;
-    max-height: 90vh;
+    max-width: 540px;
+    max-height: 88dvh;
     overflow-y: auto;
-    border: 1px solid var(--pp-border-subtle);
-    box-shadow: 0 24px 60px rgba(10, 48, 102, 0.24);
+    border: 1px solid var(--pp-border);
+    box-shadow: 0 18px 40px rgba(15, 23, 42, 0.16);
   }
   .modal-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 20px 24px;
+    padding: 16px 20px;
     border-bottom: 1px solid var(--pp-border-subtle);
   }
-  .modal-header h2 { font-size: 1.3rem; font-weight: 800; color: var(--pp-navy); margin: 0; }
+  .modal-header h2 { font-size: 1.05rem; font-weight: 700; color: var(--pp-ink); margin: 0; }
   .btn-close {
-    width: 34px;
-    height: 34px;
+    width: 30px;
+    height: 30px;
     border: none;
-    border-radius: 10px;
-    background: #EEF5FD;
-    color: #516278;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--pp-muted);
     cursor: pointer;
-    transition: background-color 0.15s ease, color 0.15s ease;
     display: inline-flex;
     align-items: center;
     justify-content: center;
   }
-  .btn-close:hover { background: #DC2626; color: #FFFFFF; }
-  .modal-body { padding: 22px 24px; }
-  .form-group { margin-bottom: 18px; }
-  .form-group label { display: block; font-weight: 700; color: var(--pp-navy); font-size: 0.85rem; margin-bottom: 7px; }
+  .btn-close:hover { background: var(--pp-tint); color: var(--pp-ink); }
+  .modal-body { padding: 18px 20px; }
+  .form-row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .form-group { margin-bottom: 14px; }
+  .form-group label {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-weight: 600;
+    color: var(--pp-soft-ink);
+    font-size: 0.82rem;
+    margin-bottom: 6px;
+  }
   .form-group input, .form-group select, .form-group textarea {
     width: 100%;
-    padding: 10px 13px;
-    border: 1.5px solid var(--pp-border);
-    border-radius: 12px;
-    background: #FAFDFE;
-    font-size: 0.92rem;
+    padding: 9px 12px;
+    border: 1px solid rgba(15, 23, 42, 0.14);
+    border-radius: 8px;
+    background: #FFFFFF;
+    font-size: 0.88rem;
     color: var(--pp-ink);
-    transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    transition: border-color 140ms ease;
   }
   .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
     border-color: var(--pp-brand);
-    background: #FFFFFF;
-    box-shadow: 0 0 0 4px rgba(10, 132, 254, 0.12);
     outline: none;
   }
   .image-upload-area {
-    border: 2px dashed #B4D9FF;
-    border-radius: 14px;
-    padding: 24px;
+    border: 1.5px dashed rgba(15, 23, 42, 0.18);
+    border-radius: 10px;
+    padding: 20px;
     text-align: center;
     cursor: pointer;
     background: var(--pp-tint);
-    transition: border-color 0.15s ease, background-color 0.15s ease;
+    transition: border-color 140ms ease;
   }
-  .image-upload-area:hover, .image-upload-area.has-image { border-color: var(--pp-brand); background: var(--pp-soft); }
+  .image-upload-area:hover, .image-upload-area.has-image { border-color: var(--pp-brand); }
   .image-upload-area.has-image { padding: 0; border-style: solid; overflow: hidden; }
-  .preview-image { width: 100%; max-height: 200px; object-fit: cover; display: block; }
-  .upload-placeholder { display: flex; flex-direction: column; align-items: center; gap: 10px; color: var(--pp-muted); }
-  .upload-icon { width: 42px; height: 42px; color: var(--pp-brand); }
-  .facilities-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .preview-image { width: 100%; aspect-ratio: 4 / 3; max-height: 220px; object-fit: cover; display: block; }
+  .upload-placeholder { display: flex; flex-direction: column; align-items: center; gap: 8px; color: var(--pp-muted); font-size: 0.82rem; }
+  .upload-icon { width: 28px; height: 28px; color: var(--pp-muted); }
+  .facilities-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
   .facility-checkbox {
     display: flex;
     align-items: center;
     gap: 8px;
-    border: 1.5px solid var(--pp-border-subtle);
-    border-radius: 10px;
-    padding: 8px 10px;
+    border: 1px solid var(--pp-border-subtle);
+    border-radius: 8px;
+    padding: 7px 10px;
     cursor: pointer;
-    font-size: 0.84rem;
-    transition: border-color 0.15s ease, background-color 0.15s ease;
+    font-size: 0.8rem;
+    background: var(--pp-tint);
   }
-  .facility-checkbox:hover { border-color: #80BEFF; background: var(--pp-tint); }
-  .facility-checkbox input { width: auto; accent-color: var(--pp-brand); }
+  .facility-checkbox:hover { border-color: rgba(15, 23, 42, 0.2); }
+  .facility-checkbox input { width: auto; accent-color: var(--pp-brand); margin: 0; }
   .modal-actions {
     display: flex;
-    gap: 10px;
-    padding: 18px 24px;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 14px 20px;
     border-top: 1px solid var(--pp-border-subtle);
   }
   .btn-cancel, .btn-submit {
-    flex: 1;
-    padding: 12px 18px;
-    border: none;
-    border-radius: 12px;
-    font-weight: 700;
+    height: 38px;
+    padding: 0 18px;
+    border-radius: 8px;
+    font-size: 0.84rem;
+    font-weight: 600;
     cursor: pointer;
-    transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
   }
-  .btn-cancel { background: #EEF5FD; color: #516278; }
-  .btn-cancel:hover { background: #D8ECFF; color: var(--pp-navy); }
+  .btn-cancel {
+    background: #FFFFFF;
+    color: var(--pp-soft-ink);
+    border: 1px solid rgba(15, 23, 42, 0.14);
+  }
+  .btn-cancel:hover { background: var(--pp-tint); color: var(--pp-ink); }
   .btn-submit {
     background: var(--pp-brand);
     color: #FFFFFF;
+    border: none;
   }
   .btn-submit:hover { background: var(--pp-brand-strong); }
 
-  @media (max-width: 768px) {
-    .partnership-page { padding: 22px 14px 80px; }
-    .page-header { padding: 30px 18px 26px; border-radius: 22px; }
-    .filter-header { flex-direction: column; align-items: stretch; }
-    .category-filters { justify-content: center; }
+  @media (max-width: 900px) {
+    .partners-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .search-box { width: 100%; }
+  }
+  @media (max-width: 600px) {
+    .partnership-page { padding: 14px 12px 64px; }
+    .page-header { padding: 18px; }
     .partners-grid { grid-template-columns: 1fr; }
-    .facilities-grid { grid-template-columns: 1fr; }
+    .category-filters { width: 100%; }
+    .filter-btn { flex: 1; padding: 0 8px; font-size: 0.78rem; }
+    .form-row-2, .facilities-grid { grid-template-columns: 1fr; }
   }
 `;
 
-// 제휴 추가 모달 컴포넌트
+const formatDateYMD = (dateVal) => {
+  if (!dateVal) return '-';
+  const d = new Date(dateVal);
+  if (Number.isNaN(d.getTime())) return '-';
+  return `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
+};
+
+const normalizeUrl = (src) => {
+  if (!src || typeof src !== 'string') return null;
+  const t = src.trim();
+  if (!t) return null;
+  if (/^(https?:\/\/|data:|\/)/i.test(t)) return t;
+  return `/${t}`;
+};
+
 const AddPartnerModal = ({ isOpen, onClose, onAdd }) => {
   const [formData, setFormData] = useState({
     placeName: '',
@@ -504,25 +630,20 @@ const AddPartnerModal = ({ isOpen, onClose, onAdd }) => {
     if (file) {
       setImageFile(file);
       const reader = new FileReader();
-      reader.onloadend = () => {
-        setImagePreview(reader.result);
-      };
+      reader.onloadend = () => setImagePreview(reader.result);
       reader.readAsDataURL(file);
     }
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    
     if (!formData.placeName || !formData.addressName || !formData.phoneNumber) {
-      alert('필수 항목을 모두 입력해주세요.');
+      alert('필수 항목을 모두 입력해 주세요.');
       return;
     }
 
     try {
       const submitData = new FormData();
-      
-      // 기본 정보
       submitData.append('placeId', formData.placeId || `custom_${Date.now()}`);
       submitData.append('placeName', formData.placeName);
       submitData.append('addressName', formData.addressName);
@@ -536,11 +657,7 @@ const AddPartnerModal = ({ isOpen, onClose, onAdd }) => {
       submitData.append('memo', formData.memo);
       submitData.append('discountRate', formData.discountRate);
       submitData.append('partnershipDate', formData.partnershipDate);
-      
-      // 이미지 파일
-      if (imageFile) {
-        submitData.append('image', imageFile);
-      }
+      if (imageFile) submitData.append('image', imageFile);
 
       const response = await fetch('/savedPlaces', {
         method: 'POST',
@@ -550,10 +667,8 @@ const AddPartnerModal = ({ isOpen, onClose, onAdd }) => {
 
       if (response.ok) {
         const result = await response.json();
-        alert('제휴가 추가되었습니다.');
         onAdd(result.place);
         onClose();
-        // 폼 초기화
         setFormData({
           placeName: '',
           category: '식당/카페',
@@ -571,20 +686,20 @@ const AddPartnerModal = ({ isOpen, onClose, onAdd }) => {
         setImageFile(null);
         setImagePreview('');
       } else {
-        const error = await response.json();
-        alert(`추가 실패: ${error.message}`);
+        const error = await response.json().catch(() => ({}));
+        alert(`추가 실패: ${error.message || '요청을 처리하지 못했습니다.'}`);
       }
     } catch (error) {
       console.error('Error adding partner:', error);
-      alert('제휴 추가 중 오류가 발생했습니다.');
+      alert('제휴 추가 중 네트워크 오류가 발생했습니다.');
     }
   };
 
   const handleFacilityToggle = (facility) => {
-    setFormData(prev => ({
+    setFormData((prev) => ({
       ...prev,
       facilities: prev.facilities.includes(facility)
-        ? prev.facilities.filter(f => f !== facility)
+        ? prev.facilities.filter((f) => f !== facility)
         : [...prev.facilities, facility]
     }));
   };
@@ -593,34 +708,28 @@ const AddPartnerModal = ({ isOpen, onClose, onAdd }) => {
 
   return (
     <div className="modal-overlay" onClick={onClose}>
-      <div className="modal-content" onClick={(e) => e.stopPropagation()}>
+      <div className="modal-content" role="dialog" aria-modal="true" aria-label="제휴 추가" onClick={(e) => e.stopPropagation()}>
         <div className="modal-header">
-          <h2>제휴 추가하기</h2>
-          <button className="btn-close" onClick={onClose}>
-            <X size={24} />
+          <h2>제휴 추가</h2>
+          <button type="button" className="btn-close" onClick={onClose} aria-label="닫기">
+            <X size={18} />
           </button>
         </div>
-        
+
         <form onSubmit={handleSubmit}>
           <div className="modal-body">
-            {/* 이미지 업로드 */}
             <div className="form-group">
-              <label>제휴 이미지</label>
-              <div 
+              <label>대표 이미지</label>
+              <div
                 className={`image-upload-area ${imagePreview ? 'has-image' : ''}`}
                 onClick={() => document.getElementById('image-input').click()}
               >
                 {imagePreview ? (
-                  <img src={imagePreview} alt="Preview" className="preview-image" />
+                  <img src={imagePreview} alt="미리보기" className="preview-image" />
                 ) : (
                   <div className="upload-placeholder">
                     <Upload className="upload-icon" />
-                    <div>
-                      <p style={{margin: 0, fontWeight: 600}}>클릭하여 이미지 업로드</p>
-                      <p style={{margin: '4px 0 0', fontSize: '0.85rem', color: '#999'}}>
-                        JPG, PNG, GIF (최대 5MB)
-                      </p>
-                    </div>
+                    <span>클릭해 이미지 업로드 (JPG, PNG / 최대 5MB)</span>
                   </div>
                 )}
               </div>
@@ -629,58 +738,52 @@ const AddPartnerModal = ({ isOpen, onClose, onAdd }) => {
                 type="file"
                 accept="image/*"
                 onChange={handleImageChange}
-                style={{display: 'none'}}
+                style={{ display: 'none' }}
               />
             </div>
 
-            <div className="form-group">
-              <label>장소명 *</label>
-              <input
-                type="text"
-                value={formData.placeName}
-                onChange={(e) => setFormData({...formData, placeName: e.target.value})}
-                placeholder="예: 카페 콘텐츠"
-                required
-              />
+            <div className="form-row-2">
+              <div className="form-group">
+                <label>장소명 *</label>
+                <input
+                  type="text"
+                  value={formData.placeName}
+                  onChange={(e) => setFormData({ ...formData, placeName: e.target.value })}
+                  placeholder="예: 카페 콘텐츠"
+                  required
+                />
+              </div>
+              <div className="form-group">
+                <label>카테고리</label>
+                <select
+                  value={formData.category}
+                  onChange={(e) => setFormData({ ...formData, category: e.target.value })}
+                >
+                  {categories.map((cat) => (
+                    <option key={cat} value={cat}>{cat}</option>
+                  ))}
+                </select>
+              </div>
             </div>
 
-            <div className="form-group">
-              <label>카테고리</label>
-              <select
-                value={formData.category}
-                onChange={(e) => setFormData({...formData, category: e.target.value})}
-              >
-                {categories.map(cat => (
-                  <option key={cat} value={cat}>{cat}</option>
-                ))}
-              </select>
-            </div>
-
-            {/* 할인율 입력 */}
-            <div className="form-group">
-              <label>
-                <Percent size={16} style={{display: 'inline', marginRight: '4px'}} />
-                할인율 (선택)
-              </label>
-              <input
-                type="text"
-                value={formData.discountRate}
-                onChange={(e) => setFormData({...formData, discountRate: e.target.value})}
-                placeholder="예: 10%, 20% 등"
-              />
-            </div>
-
-            {/* 제휴일 입력 */}
-            <div className="form-group">
-              <label>
-                <Calendar size={16} style={{display: 'inline', marginRight: '4px'}} />
-                제휴 시작일
-              </label>
-              <input
-                type="date"
-                value={formData.partnershipDate}
-                onChange={(e) => setFormData({...formData, partnershipDate: e.target.value})}
-              />
+            <div className="form-row-2">
+              <div className="form-group">
+                <label><Percent size={14} />할인율 (선택)</label>
+                <input
+                  type="text"
+                  value={formData.discountRate}
+                  onChange={(e) => setFormData({ ...formData, discountRate: e.target.value })}
+                  placeholder="예: 10% 할인"
+                />
+              </div>
+              <div className="form-group">
+                <label><Calendar size={14} />제휴 시작일</label>
+                <input
+                  type="date"
+                  value={formData.partnershipDate}
+                  onChange={(e) => setFormData({ ...formData, partnershipDate: e.target.value })}
+                />
+              </div>
             </div>
 
             <div className="form-group">
@@ -688,49 +791,50 @@ const AddPartnerModal = ({ isOpen, onClose, onAdd }) => {
               <input
                 type="text"
                 value={formData.addressName}
-                onChange={(e) => setFormData({...formData, addressName: e.target.value})}
+                onChange={(e) => setFormData({ ...formData, addressName: e.target.value })}
                 placeholder="예: 서울시 강남구 테헤란로 123"
                 required
               />
             </div>
 
-            <div className="form-group">
-              <label>연락처 *</label>
-              <input
-                type="tel"
-                value={formData.phoneNumber}
-                onChange={(e) => setFormData({...formData, phoneNumber: e.target.value})}
-                placeholder="예: 02-1234-5678"
-                required
-              />
-            </div>
-
-            <div className="form-group">
-              <label>수용 인원</label>
-              <select
-                value={formData.capacity}
-                onChange={(e) => setFormData({...formData, capacity: e.target.value})}
-              >
-                {capacityOptions.map(cap => (
-                  <option key={cap} value={cap}>{cap}명</option>
-                ))}
-              </select>
+            <div className="form-row-2">
+              <div className="form-group">
+                <label>연락처 *</label>
+                <input
+                  type="tel"
+                  value={formData.phoneNumber}
+                  onChange={(e) => setFormData({ ...formData, phoneNumber: e.target.value })}
+                  placeholder="예: 02-1234-5678"
+                  required
+                />
+              </div>
+              <div className="form-group">
+                <label>수용 인원</label>
+                <select
+                  value={formData.capacity}
+                  onChange={(e) => setFormData({ ...formData, capacity: e.target.value })}
+                >
+                  {capacityOptions.map((cap) => (
+                    <option key={cap} value={cap}>{cap}명</option>
+                  ))}
+                </select>
+              </div>
             </div>
 
             <div className="form-group">
               <label>제휴 혜택</label>
               <textarea
                 value={formData.memo}
-                onChange={(e) => setFormData({...formData, memo: e.target.value})}
-                placeholder="한 줄당 하나의 혜택을 입력하세요&#10;예:&#10;10% 할인&#10;웰컴 드링크 제공"
-                rows="4"
+                onChange={(e) => setFormData({ ...formData, memo: e.target.value })}
+                placeholder="한 줄에 하나씩 입력 (예: 음료 10% 할인)"
+                rows="3"
               />
             </div>
 
             <div className="form-group">
               <label>편의시설</label>
               <div className="facilities-grid">
-                {facilitiesOptions.map(facility => (
+                {facilitiesOptions.map((facility) => (
                   <label key={facility} className="facility-checkbox">
                     <input
                       type="checkbox"
@@ -745,12 +849,8 @@ const AddPartnerModal = ({ isOpen, onClose, onAdd }) => {
           </div>
 
           <div className="modal-actions">
-            <button type="button" onClick={onClose} className="btn-cancel">
-              취소
-            </button>
-            <button type="submit" className="btn-submit">
-              추가하기
-            </button>
+            <button type="button" onClick={onClose} className="btn-cancel">취소</button>
+            <button type="submit" className="btn-submit">제휴 등록</button>
           </div>
         </form>
       </div>
@@ -758,36 +858,50 @@ const AddPartnerModal = ({ isOpen, onClose, onAdd }) => {
   );
 };
 
-// 제휴 파트너 카드 컴포넌트
 const PartnershipCard = ({ partner, onDelete, hasPermission }) => {
-  const handlePhoneClick = (phone) => {
-    if (phone) {
-      alert(`연락처: ${phone}`);
+  const [imgFailed, setImgFailed] = useState(false);
+  const [isContain, setIsContain] = useState(false);
+  const [copied, setCopied] = useState(false);
+
+  const imgSrc = !imgFailed ? normalizeUrl(partner.imageUrl) : null;
+
+  const handleImageLoad = (e) => {
+    const { naturalWidth, naturalHeight } = e.currentTarget;
+    if (!naturalWidth || !naturalHeight) return;
+    const ratio = naturalWidth / naturalHeight;
+    setIsContain(ratio > 1.85 || ratio < 0.72);
+  };
+
+  const handlePhoneCopy = async () => {
+    const phone = partner.phoneNumber;
+    if (!phone) return;
+    try {
+      if (navigator.clipboard) {
+        await navigator.clipboard.writeText(phone);
+        setCopied(true);
+        setTimeout(() => setCopied(false), 1800);
+      } else {
+        window.location.href = `tel:${phone}`;
+      }
+    } catch (_) {
+      window.location.href = `tel:${phone}`;
     }
   };
 
   const handleDelete = async () => {
-    if (!hasPermission) {
-      alert('삭제 권한이 없습니다.');
-      return;
-    }
-
-    if (!confirm(`"${partner.placeName}"을(를) 삭제하시겠습니까?`)) {
-      return;
-    }
+    if (!hasPermission) return;
+    if (!confirm(`"${partner.placeName}" 제휴를 삭제하시겠습니까?`)) return;
 
     try {
       const response = await fetch(`/savedPlaces/${partner._id}`, {
         method: 'DELETE',
         credentials: 'include'
       });
-
       if (response.ok) {
-        alert('제휴가 삭제되었습니다.');
         onDelete(partner._id);
       } else {
-        const error = await response.json();
-        alert(`삭제 실패: ${error.message}`);
+        const error = await response.json().catch(() => ({}));
+        alert(`삭제 실패: ${error.message || '요청을 처리하지 못했습니다.'}`);
       }
     } catch (error) {
       console.error('Error deleting partner:', error);
@@ -795,70 +909,72 @@ const PartnershipCard = ({ partner, onDelete, hasPermission }) => {
     }
   };
 
-  const mapUrl = `https://map.naver.com/p/search/${encodeURIComponent(partner.placeName + ' ' + partner.addressName)}`;
-  const partnershipDate = partner.partnershipDate 
-    ? new Date(partner.partnershipDate).toLocaleDateString('ko-KR', {year: 'numeric', month: 'long', day: 'numeric'})
-    : partner.createdAt 
-      ? new Date(partner.createdAt).toLocaleDateString('ko-KR', {year: 'numeric', month: 'long', day: 'numeric'})
-      : '-';
-  const capacity = partner.capacity?.replace('~', '') || '10';
-  const benefits = partner.memo ? partner.memo.split('\n').filter(b => b.trim()) : [];
+  const mapUrl = `https://map.naver.com/p/search/${encodeURIComponent(`${partner.placeName || ''} ${partner.addressName || ''}`)}`;
+  const dateText = formatDateYMD(partner.partnershipDate || partner.createdAt);
+  const capacity = partner.capacity ? partner.capacity.replace('~', '') : '10';
+  const benefits = partner.memo ? partner.memo.split('\n').filter((b) => b.trim()) : [];
 
   return (
-    <div className="partnership-card">
-      {/* 할인율 깃발 (있는 경우에만 표시) */}
-      {partner.discountRate && (
-        <div className="discount-ribbon">
-          <div className="discount-text">{partner.discountRate}</div>
-        </div>
-      )}
-      
-      <div className="card-image">
-        <img 
-          src={partner.imageUrl || '/images/placeholder.png'}
-          alt={partner.placeName}
-          onError={(e) => e.target.src = '/images/placeholder.png'}
-        />
+    <article className="partnership-card">
+      <div className={`card-image ${imgSrc && isContain ? 'is-contain' : ''}`}>
+        {imgSrc ? (
+          <img
+            src={imgSrc}
+            alt={partner.placeName}
+            loading="lazy"
+            decoding="async"
+            onLoad={handleImageLoad}
+            onError={() => setImgFailed(true)}
+          />
+        ) : (
+          <div className="card-image-placeholder" aria-hidden="true">
+            <MapPin size={26} />
+            <span>이미지 없음</span>
+          </div>
+        )}
       </div>
-      
+
       <div className="card-content">
-        <div className="card-header">
-          <h3 className="partner-name">{partner.placeName}</h3>
+        <div className="card-top-meta">
+          <div className="card-badges">
+            {partner.category && <span className="category-badge">{partner.category}</span>}
+            {partner.discountRate && <span className="discount-badge">{partner.discountRate}</span>}
+          </div>
           {hasPermission && (
-            <button className="btn-delete" onClick={handleDelete} title="삭제">
-              <X size={16} />
+            <button type="button" className="btn-delete" onClick={handleDelete} aria-label="제휴 삭제">
+              <X size={15} />
             </button>
           )}
         </div>
-        
-        <div className="partnership-date">
-          <Calendar className="icon" />
-          <span>제휴일: {partnershipDate}</span>
-        </div>
-        
+
+        <h3 className="partner-name">{partner.placeName}</h3>
+
         <div className="info-grid">
           <div className="info-item">
             <MapPin className="icon" />
-            <span className="info-text">{partner.addressName}</span>
+            <span className="info-text">{partner.addressName || '-'}</span>
           </div>
-          
           <div className="info-item">
             <Users className="icon" />
             <span className="info-text">수용 {capacity}명</span>
           </div>
+          <div className="info-item">
+            <Calendar className="icon" />
+            <span className="info-text">제휴일 {dateText}</span>
+          </div>
         </div>
-        
+
         {partner.facilities && partner.facilities.length > 0 && (
           <div className="partner-tags">
-            {partner.facilities.slice(0, 5).map((facility, index) => (
+            {partner.facilities.slice(0, 4).map((facility, index) => (
               <span key={index} className="tag">{facility}</span>
             ))}
-            {partner.facilities.length > 5 && (
-              <span className="tag">+{partner.facilities.length - 5}</span>
+            {partner.facilities.length > 4 && (
+              <span className="tag">+{partner.facilities.length - 4}</span>
             )}
           </div>
         )}
-        
+
         {benefits.length > 0 && (
           <div className="benefits-section">
             <h4>제휴 혜택</h4>
@@ -869,29 +985,33 @@ const PartnershipCard = ({ partner, onDelete, hasPermission }) => {
             </ul>
           </div>
         )}
-        
+
         <div className="card-actions">
-          <button 
-            className="btn-action btn-location" 
-            onClick={() => window.open(mapUrl, '_blank')}
+          <button
+            type="button"
+            className="btn-action"
+            onClick={() => window.open(mapUrl, '_blank', 'noopener,noreferrer')}
           >
             <MapPin className="btn-icon" />
-            위치 보기
+            <span>위치 보기</span>
           </button>
-          <button 
-            className="btn-action btn-contact"
-            onClick={() => handlePhoneClick(partner.phoneNumber)}
-          >
-            <Phone className="btn-icon" />
-            연락하기
-          </button>
+          {partner.phoneNumber && (
+            <button
+              type="button"
+              className={`btn-action ${copied ? 'is-copied' : ''}`}
+              onClick={handlePhoneCopy}
+              title={partner.phoneNumber}
+            >
+              {copied ? <Check className="btn-icon" /> : <Phone className="btn-icon" />}
+              <span>{copied ? '번호 복사됨' : '연락처 복사'}</span>
+            </button>
+          )}
         </div>
       </div>
-    </div>
+    </article>
   );
 };
 
-// 메인 대외협력팀 페이지 컴포넌트
 const PartnershipPage = () => {
   const [partners, setPartners] = useState([]);
   const [filteredPartners, setFilteredPartners] = useState([]);
@@ -925,13 +1045,10 @@ const PartnershipPage = () => {
 
   const checkPermission = async () => {
     try {
-      const response = await fetch('/savedPlaces/check-permission', {
-        credentials: 'include'
-      });
-      
+      const response = await fetch('/savedPlaces/check-permission', { credentials: 'include' });
       if (response.ok) {
         const data = await response.json();
-        setHasPermission(data.hasPermission);
+        setHasPermission(Boolean(data.hasPermission));
       }
     } catch (error) {
       console.error('Error checking permission:', error);
@@ -940,22 +1057,15 @@ const PartnershipPage = () => {
 
   const fetchPartners = async () => {
     try {
-      const response = await fetch('/savedPlaces', {
-        credentials: 'include'
-      });
-      
+      const response = await fetch('/savedPlaces', { credentials: 'include' });
       if (response.status === 401) {
-        alert('로그인이 필요합니다.');
         window.location.href = '/login.html';
         return;
       }
-      
       if (response.ok) {
         const data = await response.json();
-        setPartners(data);
-        setFilteredPartners(data);
-      } else {
-        console.error('Failed to fetch partners');
+        setPartners(Array.isArray(data) ? data : []);
+        setFilteredPartners(Array.isArray(data) ? data : []);
       }
     } catch (error) {
       console.error('Error fetching partners:', error);
@@ -968,25 +1078,26 @@ const PartnershipPage = () => {
     let filtered = partners;
 
     if (selectedCategory !== 'all') {
-      filtered = filtered.filter(p => {
-        const categoryMap = {
-          '음식점': '식당/카페',
-          '카페': '식당/카페',
-          '술집': '술집/모임',
-          '주점': '술집/모임',
-          '레저': '이벤트/체험',
-          '체육': '이벤트/체험'
-        };
+      const categoryMap = {
+        '음식점': '식당/카페',
+        '카페': '식당/카페',
+        '술집': '술집/모임',
+        '주점': '술집/모임',
+        '레저': '이벤트/체험',
+        '체육': '이벤트/체험'
+      };
+      filtered = filtered.filter((p) => {
         const displayCategory = categoryMap[p.category] || p.category || '기타';
         return displayCategory === selectedCategory;
       });
     }
 
-    if (searchTerm) {
-      filtered = filtered.filter(p => 
-        p.placeName?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        p.addressName?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        p.memo?.toLowerCase().includes(searchTerm.toLowerCase())
+    if (searchTerm.trim()) {
+      const q = searchTerm.trim().toLowerCase();
+      filtered = filtered.filter((p) =>
+        p.placeName?.toLowerCase().includes(q) ||
+        p.addressName?.toLowerCase().includes(q) ||
+        p.memo?.toLowerCase().includes(q)
       );
     }
 
@@ -996,46 +1107,52 @@ const PartnershipPage = () => {
   const categories = ['all', '식당/카페', '이벤트/체험', '술집/모임'];
 
   const handleAddPartner = (newPartner) => {
-    setPartners(prev => [newPartner, ...prev]);
+    setPartners((prev) => [newPartner, ...prev]);
   };
 
   const handleDeletePartner = (partnerId) => {
-    setPartners(prev => prev.filter(p => p._id !== partnerId));
+    setPartners((prev) => prev.filter((p) => p._id !== partnerId));
   };
-
-  if (loading) {
-    return (
-      <>
-        <style>{styles}</style>
-        <div className="loading-container">
-          <div className="loading-spinner"></div>
-          <p>로딩 중...</p>
-        </div>
-      </>
-    );
-  }
 
   return (
     <>
       <style>{styles}</style>
       <div className="partnership-page">
-        <div className="page-header">
-          <h1>제휴 파트너</h1>
-          <p className="page-subtitle">총 {partners.length}곳</p>
-        </div>
+        <div className="pp-shell">
+          <header className="pp-topbar">
+            <a href="/" className="pp-logo" aria-label="홈으로 이동">
+              <img src="/images/HomeLogo.png" alt="Contenido" />
+            </a>
+            <a href="/" className="pp-btn-outline">홈으로 이동</a>
+          </header>
 
-        <div className="filter-section">
-          {!hasPermission && (
-            <div className="no-permission-message">
-              제휴 추가 및 삭제는 대외협력팀 또는 관리자만 가능합니다.
+          <div className="page-header">
+            <div className="page-header-left">
+              <h1>제휴 파트너</h1>
+              <p className="page-subtitle">
+                {loading ? '' : `${filteredPartners.length} / ${partners.length}곳`}
+              </p>
             </div>
-          )}
-          
-          <div className="filter-header">
-            <div className="category-filters">
-              {categories.map(category => (
+            {hasPermission && (
+              <button
+                type="button"
+                className="btn-add-partner"
+                onClick={() => setIsModalOpen(true)}
+              >
+                <Plus size={16} />
+                <span>제휴 추가</span>
+              </button>
+            )}
+          </div>
+
+          <div className="filter-toolbar">
+            <div className="category-filters" role="tablist" aria-label="제휴 카테고리">
+              {categories.map((category) => (
                 <button
                   key={category}
+                  type="button"
+                  role="tab"
+                  aria-selected={selectedCategory === category}
                   className={`filter-btn ${selectedCategory === category ? 'active' : ''}`}
                   onClick={() => setSelectedCategory(category)}
                 >
@@ -1043,51 +1160,76 @@ const PartnershipPage = () => {
                 </button>
               ))}
             </div>
-            
-            <button 
-              className="btn-add-partner" 
-              onClick={() => setIsModalOpen(true)}
-              disabled={!hasPermission}
-              title={hasPermission ? '제휴 추가하기' : '권한이 없습니다'}
-            >
-              <Plus size={20} />
-              제휴 추가하기
-            </button>
-          </div>
 
-          <div className="search-box">
-            <input
-              type="text"
-              placeholder="파트너명, 위치 검색..."
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-            />
-            <Search className="search-icon" size={18} color="#0A84FE" />
-          </div>
-        </div>
-
-        <div className="partners-grid">
-          {filteredPartners.length > 0 ? (
-            filteredPartners.map(partner => (
-              <PartnershipCard 
-                key={partner._id} 
-                partner={partner}
-                onDelete={handleDeletePartner}
-                hasPermission={hasPermission}
+            <div className="search-box">
+              <Search className="search-icon" size={15} />
+              <input
+                type="text"
+                placeholder="장소명, 주소, 혜택 검색"
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
               />
-            ))
+              {searchTerm && (
+                <button
+                  type="button"
+                  className="search-clear"
+                  onClick={() => setSearchTerm('')}
+                  aria-label="검색어 지우기"
+                >
+                  <X size={14} />
+                </button>
+              )}
+            </div>
+          </div>
+
+          {loading ? (
+            <div className="partners-grid" aria-busy="true">
+              {Array.from({ length: 6 }).map((_, i) => (
+                <div key={i} className="partnership-card" aria-hidden="true">
+                  <div className="card-image pp-skeleton" />
+                  <div className="card-content">
+                    <div className="pp-skeleton" style={{ height: 18, width: '40%' }} />
+                    <div className="pp-skeleton" style={{ height: 20, width: '78%' }} />
+                    <div className="pp-skeleton" style={{ height: 14, width: '65%' }} />
+                    <div className="pp-skeleton" style={{ height: 34, width: '100%', marginTop: 8 }} />
+                  </div>
+                </div>
+              ))}
+            </div>
           ) : (
-            <div className="no-results">
-              <p>검색 결과가 없습니다.</p>
+            <div className="partners-grid">
+              {filteredPartners.length > 0 ? (
+                filteredPartners.map((partner) => (
+                  <PartnershipCard
+                    key={partner._id}
+                    partner={partner}
+                    onDelete={handleDeletePartner}
+                    hasPermission={hasPermission}
+                  />
+                ))
+              ) : (
+                <div className="no-results">
+                  <p>조건에 맞는 제휴 파트너가 없습니다.</p>
+                  {(selectedCategory !== 'all' || searchTerm) && (
+                    <button
+                      type="button"
+                      className="pp-btn-outline"
+                      onClick={() => { setSelectedCategory('all'); setSearchTerm(''); }}
+                    >
+                      필터 초기화
+                    </button>
+                  )}
+                </div>
+              )}
             </div>
           )}
-        </div>
 
-        <AddPartnerModal 
-          isOpen={isModalOpen}
-          onClose={() => setIsModalOpen(false)}
-          onAdd={handleAddPartner}
-        />
+          <AddPartnerModal
+            isOpen={isModalOpen}
+            onClose={() => setIsModalOpen(false)}
+            onAdd={handleAddPartner}
+          />
+        </div>
       </div>
     </>
   );

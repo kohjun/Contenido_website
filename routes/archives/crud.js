@@ -12,6 +12,33 @@ const { checkPlanningAccess } = require('./_shared');
 const { generateAndUploadPdf } = require('./pdf');
 
 
+// 이미지 URL 정규화 및 중복 제거 (이벤트 이미지 → 스냅샷 → 아카이브 미디어 순)
+function normalizeImagePath(src) {
+  if (!src || typeof src !== 'string') return null;
+  const trimmed = src.trim();
+  if (!trimmed) return null;
+  if (/^(https?:\/\/|data:|\/)/i.test(trimmed)) return trimmed;
+  return `/${trimmed}`;
+}
+
+function collectArchiveImages(eventImages, archive) {
+  const candidates = [
+    ...(Array.isArray(eventImages) ? eventImages : []),
+    ...(Array.isArray(archive?.eventSnapshot?.images) ? archive.eventSnapshot.images : []),
+    ...(Array.isArray(archive?.media?.images) ? archive.media.images : []),
+  ];
+  const seen = new Set();
+  const result = [];
+  for (const raw of candidates) {
+    const normalized = normalizeImagePath(raw);
+    if (normalized && !seen.has(normalized)) {
+      seen.add(normalized);
+      result.push(normalized);
+    }
+  }
+  return result;
+}
+
 // ─────────────────────────────────────────────────────────────
 // GET /ended-events  —  종료된 이벤트 목록 (페이지네이션)
 // ─────────────────────────────────────────────────────────────
@@ -41,14 +68,17 @@ router.get('/ended-events',
 
       const eventsWithStatus = await Promise.all(
         events.map(async (event) => {
-          const archive = await Archive.findOne({ eventId: event._id });
+          const archive = await Archive.findOne({ eventId: event._id })
+            .select('archived eventSnapshot.images media.images');
+          const images = collectArchiveImages(event.images, archive);
           return {
             _id: event._id,
             title: event.title,
             date: event.date,
             place: event.place,
             team: event.team,
-            images : event.images,
+            images,
+            thumbnail: images[0] || null,
             hasArchive: !!archive,
             archived: archive?.archived || false,
             externalEvent: false,
@@ -66,19 +96,24 @@ router.get('/ended-events',
         ];
       }
       const externalArchives = await Archive.find(externalQuery)
-        .select('eventSnapshot archived archivedAt')
+        .select('eventSnapshot media.images archived archivedAt')
         .sort({ 'eventSnapshot.date': -1 });
 
-      const externalEvents = externalArchives.map(a => ({
-        _id: a._id,
-        title: a.eventSnapshot?.title || '제목 없음',
-        date:  a.eventSnapshot?.date  || null,
-        place: a.eventSnapshot?.place || '',
-        team:  a.eventSnapshot?.team  || '외부',
-        hasArchive: true,
-        archived: a.archived,
-        externalEvent: true,
-      }));
+      const externalEvents = externalArchives.map(a => {
+        const images = collectArchiveImages(a.eventSnapshot?.images, a);
+        return {
+          _id: a._id,
+          title: a.eventSnapshot?.title || '제목 없음',
+          date:  a.eventSnapshot?.date  || null,
+          place: a.eventSnapshot?.place || '',
+          team:  a.eventSnapshot?.team  || '외부',
+          images,
+          thumbnail: images[0] || null,
+          hasArchive: true,
+          archived: a.archived,
+          externalEvent: true,
+        };
+      });
 
       // 3. 합산 + 날짜 정렬 + 상태 필터
       let allEvents = [...eventsWithStatus, ...externalEvents]

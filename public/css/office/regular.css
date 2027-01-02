@@ -4,11 +4,11 @@
    ===================================================================== */
 
 .regular-dashboard {
-  max-width: 1200px;
+  max-width: 1080px;
   margin: 0 auto;
-  padding: 6px 4px 48px;
+  padding: 4px 0 48px;
   font-family: var(--ff-base, 'GmarketSansMedium', sans-serif);
-  color: var(--c-text, #0C1E38);
+  color: var(--c-text, #0F172A);
 }
 
 .regular-dashboard .regular-header {
@@ -66,21 +66,17 @@
 /* ── 비교표 카드 ── */
 .regular-dashboard .comparison-card {
   background: var(--c-surface);
-  border: 1px solid var(--brand-200);
-  border-radius: 20px;
-  padding: 20px;
-  margin-bottom: 22px;
-  box-shadow: var(--sh-xs);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-lg, 16px);
+  padding: 18px 20px;
+  margin-bottom: 18px;
 }
 
 .regular-dashboard .comparison-card-title {
-  font-size: 1.02rem;
+  font-size: 0.98rem;
   font-weight: 700;
-  color: var(--brand-700);
+  color: var(--c-text);
   margin: 0 0 12px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
 }
 
 .regular-dashboard .comparison-table-wrap { overflow-x: auto; }
@@ -93,25 +89,25 @@
 
 .regular-dashboard .comparison-table th,
 .regular-dashboard .comparison-table td {
-  padding: 10px 12px;
-  border: 1px solid var(--c-border);
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--c-border-subtle);
   text-align: left;
 }
 
 .regular-dashboard .comparison-table th {
-  background: var(--brand-50);
-  color: var(--brand-800);
+  background: var(--c-surface-2);
+  color: var(--c-text);
   font-weight: 700;
 }
 
 .regular-dashboard .comparison-table td.staff-col {
-  background: var(--c-surface-2);
+  background: var(--c-surface);
   color: var(--c-text-soft);
 }
 
 .regular-dashboard .comparison-table td.regular-col {
   background: var(--brand-50);
-  color: var(--brand-800);
+  color: var(--c-brand-deep);
   font-weight: 600;
 }
 
@@ -119,34 +115,32 @@
 .regular-dashboard .guide-sections-wrapper {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 16px;
 }
 
 .regular-dashboard .stage-card {
   background: var(--c-surface);
   border: 1px solid var(--c-border);
-  border-radius: 20px;
-  padding: 22px;
-  box-shadow: var(--sh-xs);
+  border-radius: var(--r-lg, 16px);
+  padding: 20px;
 }
 
 .regular-dashboard .stage-card-header {
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin-bottom: 16px;
+  gap: 10px;
+  margin-bottom: 14px;
   padding-bottom: 12px;
   border-bottom: 1px solid var(--c-border-subtle);
 }
 
 .regular-dashboard .stage-badge {
-  background: var(--brand-100);
-  color: var(--brand-700);
-  border: 1px solid var(--brand-200);
+  background: var(--brand-50);
+  color: var(--c-brand-deep);
   font-weight: 700;
-  font-size: 0.78rem;
-  padding: 4px 12px;
-  border-radius: var(--r-pill);
+  font-size: 0.76rem;
+  padding: 3px 10px;
+  border-radius: var(--r-xs, 6px);
 }
 
 .regular-dashboard .stage-title {
@@ -204,12 +198,11 @@
 
 .regular-dashboard .discussion-box {
   background: var(--brand-50);
-  border: 1px solid var(--brand-200);
-  border-radius: 12px;
-  padding: 12px 14px;
+  border-radius: var(--r-sm, 8px);
+  padding: 11px 13px;
 }
-.regular-dashboard .discussion-box .box-label { color: var(--brand-700); }
-.regular-dashboard .discussion-box ul { margin: 0; padding-left: 18px; font-size: 0.83rem; color: var(--brand-900); line-height: 1.55; }
+.regular-dashboard .discussion-box .box-label { color: var(--c-brand-deep); }
+.regular-dashboard .discussion-box ul { margin: 0; padding-left: 18px; font-size: 0.82rem; color: var(--c-text-soft); line-height: 1.55; }
 .regular-dashboard .discussion-box li { margin-bottom: 4px; }
 .regular-dashboard .discussion-box li:last-child { margin-bottom: 0; }
 
