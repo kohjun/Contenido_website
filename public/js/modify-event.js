@@ -279,40 +279,40 @@ async function loadEventContent(eventId) {
             if (verifyStatus === 'none') {
               if (isAppPeriod) {
                 applicationSection.innerHTML = `
-                  <p class="status-text">신청 기간 동안 번개 모임 인증 제출이 가능합니다. 번개 진행 후 인증을 완료해주세요.</p>
-                  <button onclick="openLightningVerifyModal()" class="submit-button" style="background-color: #0A84FE; display: block; width: 100%; margin-top: 10px;">인증하기 (⚡)</button>
+                  <p class="status-text">신청 기간 동안 번개 모임 인증을 제출할 수 있습니다.</p>
+                  <button onclick="openLightningVerifyModal()" class="submit-button" style="background-color: #0A84FE; display: block; width: 100%; margin-top: 10px;">번개 인증하기</button>
                 `;
               } else if (isBeforeApp) {
                 applicationSection.innerHTML = `
-                  <p class="status-text">참가 확정되었습니다. 신청 시작 시간부터 인증하실 수 있습니다.</p>
+                  <p class="status-text">참가 확정되었습니다. 신청 시작 시간부터 인증할 수 있습니다.</p>
                   <button class="submit-button" disabled style="background-color: #cbd5e1; color: #64748b; display: block; width: 100%; margin-top: 10px;">인증 대기 (신청 기간 전)</button>
                 `;
               } else {
                 applicationSection.innerHTML = `
-                  <p class="status-text" style="color: #ef4444;">⚠️ 참가 확정되었으나 신청 기간 내에 인증을 제출하지 않았습니다. (인증 미제출)</p>
-                  <button class="submit-button" disabled style="background-color: #fca5a5; color: #b91c1c; display: block; width: 100%; margin-top: 10px;">인증 마감됨</button>
+                  <p class="status-text" style="color: #DC2626;">참가 확정되었으나 신청 기간 내에 인증을 제출하지 않았습니다.</p>
+                  <button class="submit-button" disabled style="background-color: #FEE2E2; color: #B91C1C; display: block; width: 100%; margin-top: 10px;">인증 마감됨</button>
                 `;
               }
             } else if (verifyStatus === 'pending') {
               applicationSection.innerHTML = `
-                <p class="status-text">인증이 성공적으로 제출되었습니다. 운영진의 2차 승인을 기다려주세요.</p>
+                <p class="status-text">인증이 제출되었습니다. 운영진의 2차 승인을 기다려 주세요.</p>
                 <button class="submit-button" disabled style="background-color: #e2e8f0; color: #64748b; display: block; width: 100%; margin-top: 10px;">인증 제출 완료 (2차 승인 대기)</button>
               `;
             } else if (verifyStatus === 'approved') {
               applicationSection.innerHTML = `
-                <p class="status-text" style="color: #059669;">✨ 2차 승인이 완료되어 정상 참여 처리되었습니다. (경고 면제)</p>
-                <button class="submit-button" disabled style="background-color: #a7f3d0; color: #065f46; display: block; width: 100%; margin-top: 10px;">2차 승인 완료 (인증 성공)</button>
+                <p class="status-text" style="color: #059669;">2차 승인이 완료되어 정상 참여 처리되었습니다. (경고 면제)</p>
+                <button class="submit-button" disabled style="background-color: #ECFDF5; color: #065F46; display: block; width: 100%; margin-top: 10px;">2차 승인 완료</button>
               `;
             } else if (verifyStatus === 'rejected') {
               if (isAppPeriod) {
                 applicationSection.innerHTML = `
-                  <p class="status-text" style="color: #dc2626;">⚠️ 인증이 반려되었습니다. (사유: ${escapeHtml(rejectReason)})</p>
-                  <button onclick="openLightningVerifyModal()" class="submit-button" style="background-color: #dc2626; display: block; width: 100%; margin-top: 10px;">다시 인증하기</button>
+                  <p class="status-text" style="color: #DC2626;">인증이 반려되었습니다. (사유: ${escapeHtml(rejectReason)})</p>
+                  <button onclick="openLightningVerifyModal()" class="submit-button" style="background-color: #DC2626; display: block; width: 100%; margin-top: 10px;">다시 인증하기</button>
                 `;
               } else {
                 applicationSection.innerHTML = `
-                  <p class="status-text" style="color: #dc2626;">⚠️ 인증이 반려되었습니다. (사유: ${escapeHtml(rejectReason)})</p>
-                  <button class="submit-button" disabled style="background-color: #fca5a5; color: #b91c1c; display: block; width: 100%; margin-top: 10px;">인증 반려됨 (경고 부여 대상)</button>
+                  <p class="status-text" style="color: #DC2626;">인증이 반려되었습니다. (사유: ${escapeHtml(rejectReason)})</p>
+                  <button class="submit-button" disabled style="background-color: #FEE2E2; color: #B91C1C; display: block; width: 100%; margin-top: 10px;">인증 반려됨 (경고 부여 대상)</button>
                 `;
               }
             }
@@ -742,7 +742,7 @@ function buildEditForm() {
 
     <!-- 1. 기본 정보 -->
     <div class="edit-card">
-      <h3 class="edit-section-title">📋 기본 정보</h3>
+      <h3 class="edit-section-title">기본 정보</h3>
       <div class="field">
         <label class="field-label" for="edit-event-title">이벤트 제목</label>
         <input type="text" id="edit-event-title" class="input" value="${_escA(e.title)}">
@@ -769,7 +769,7 @@ function buildEditForm() {
 
     <!-- 2. 일정 -->
     <div class="edit-card">
-      <h3 class="edit-section-title">📅 일정</h3>
+      <h3 class="edit-section-title">일정</h3>
       <div class="edit-row">
         <div class="field">
           <label class="field-label" for="edit-event-date">행사 날짜</label>
@@ -801,7 +801,7 @@ function buildEditForm() {
 
     <!-- 3. 참가비 -->
     <div class="edit-card">
-      <h3 class="edit-section-title">💰 참가비</h3>
+      <h3 class="edit-section-title">참가비</h3>
       <div class="edit-fee-toggle">
         <label class="${e.feeType !== 'range' ? 'is-active' : ''}" data-mode="fixed">
           <input type="radio" name="edit-fee-type" value="fixed" ${e.feeType !== 'range' ? 'checked' : ''}> 정액
@@ -830,13 +830,13 @@ function buildEditForm() {
 
     <!-- 4. 내용 -->
     <div class="edit-card">
-      <h3 class="edit-section-title">📝 이벤트 내용</h3>
+      <h3 class="edit-section-title">이벤트 내용</h3>
       <textarea id="edit-event-contents" class="textarea" rows="6">${_escT(e.contents)}</textarea>
     </div>
 
     <!-- 5. 태그 -->
     <div class="edit-card">
-      <h3 class="edit-section-title">🏷️ 태그 <small>카테고리별 하나씩 (다시 클릭하면 해제)</small></h3>
+      <h3 class="edit-section-title">태그 <small>카테고리별 하나씩 (다시 클릭하면 해제)</small></h3>
       <div class="edit-tag-picker">
         ${tagPickerHtml}
       </div>
@@ -876,7 +876,7 @@ function buildEditForm() {
 
     <!-- 7. 옵션 -->
     <div class="edit-card">
-      <h3 class="edit-section-title">⚙️ 옵션</h3>
+      <h3 class="edit-section-title">옵션</h3>
       <label class="edit-check">
         <input type="checkbox" id="edit-hasParticipantRules" ${e.hasParticipantRules ? 'checked' : ''}>
         <div>
@@ -1450,7 +1450,7 @@ function renderGuestApplicationForm(currentEvent, inviterData, inviteToken) {
   if (currentEvent.isSelective && Array.isArray(currentEvent.additionalQuestions) && currentEvent.additionalQuestions.length > 0) {
     questionsHtml = `
       <div class="application-form" style="margin-top: 16px;">
-        <h4 style="margin: 0 0 10px; font-size: 0.95rem; color: #1e293b;">📋 추가 질문</h4>
+        <h4 style="margin: 0 0 10px; font-size: 0.95rem; color: #0F172A;">추가 질문</h4>
         ${currentEvent.additionalQuestions.map((q, idx) => `
           <div class="question-section" style="margin-bottom: 10px;">
             <p class="question-text" style="font-size: 0.85rem; font-weight: bold; margin-bottom: 4px;">Q${idx + 1}. ${escapeHtml(q.questionText)}</p>
@@ -1464,14 +1464,13 @@ function renderGuestApplicationForm(currentEvent, inviterData, inviteToken) {
   const safeInviteToken = escapeHtml(inviteToken || '');
 
   applicationSection.innerHTML = `
-    <div class="guest-app-container" style="background: #ffffff; border: 2px solid #38bdf8; border-radius: 20px; padding: 20px; box-shadow: 0 10px 25px rgba(2, 132, 199, 0.15); margin-top: 16px;">
-      <div style="background: linear-gradient(135deg, #e0f2fe, #bae6fd); border-radius: 14px; padding: 14px; text-align: center; margin-bottom: 16px;">
-        <span style="font-size: 0.78rem; font-weight: bold; color: #0284c7; letter-spacing: 0.5px;">💌 CONTENIDO 지인 초대장</span>
-        <h3 style="margin: 6px 0 2px; font-size: 1.1rem; color: #0f172a; font-weight: 800;">초대한 부원: ${escapeHtml(inviterData.displayLabel)}</h3>
-        <small style="color: #64748b; font-size: 0.75rem;">(초대자 정보는 수정할 수 없도록 고정되어 있습니다)</small>
+    <div class="guest-app-container" style="background: #FFFFFF; border: 1px solid rgba(15, 23, 42, 0.09); border-radius: 16px; padding: 20px; margin-top: 16px;">
+      <div style="background: #EEF6FF; border-radius: 10px; padding: 14px; text-align: center; margin-bottom: 16px;">
+        <h3 style="margin: 0 0 4px; font-size: 1.05rem; color: #0F172A; font-weight: 700;">초대한 부원: ${escapeHtml(inviterData.displayLabel)}</h3>
+        <small style="color: #64748B; font-size: 0.78rem;">초대자 정보는 수정할 수 없습니다.</small>
       </div>
 
-      <h4 style="margin: 0 0 12px; font-size: 0.95rem; color: #0f172a; font-weight: 700;">✍️ 지인 참가 신청서 작성</h4>
+      <h4 style="margin: 0 0 12px; font-size: 0.94rem; color: #0F172A; font-weight: 700;">지인 참가 신청서</h4>
       <form id="guest-app-form" onsubmit="submitGuestApplication(event, '${currentEvent._id}', '${inviterData.inviterId}', '${safeInviteToken}')">
         <div style="display: flex; flex-direction: column; gap: 10px; text-align: left;">
           <div>
@@ -1549,8 +1548,8 @@ function renderGuestApplicationForm(currentEvent, inviterData, inviteToken) {
             </div>
           </div>
 
-          <button type="submit" class="submit-button" style="margin-top: 14px; width: 100%; background: linear-gradient(135deg, #0284c7, #0369a1); color: #fff; border: none; border-radius: 10px; padding: 12px; font-size: 0.95rem; font-weight: bold; cursor: pointer; box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3);">
-            지인 동반 신청 완료하기
+          <button type="submit" class="submit-button" style="margin-top: 14px; width: 100%; background: #0A84FE; color: #FFFFFF; border: none; border-radius: 10px; padding: 12px; font-size: 0.92rem; font-weight: 600; cursor: pointer;">
+            지인 동반 신청하기
           </button>
         </div>
       </form>

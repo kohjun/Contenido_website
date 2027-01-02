@@ -380,7 +380,7 @@ const ArchiveNew = () => {
                   <select value={review.rating}
                     onChange={e => updateReview(idx, 'rating', parseFloat(e.target.value))}>
                     {[5, 4.5, 4, 3.5, 3, 2.5, 2, 1.5, 1].map(v => (
-                      <option key={v} value={v}>{'⭐'.repeat(Math.floor(v))}{'☆'.repeat(5 - Math.ceil(v))} ({v}점)</option>
+                      <option key={v} value={v}>{v}점 / 5점</option>
                     ))}
                   </select>
                 </div>
@@ -836,7 +836,7 @@ const ArchiveNew = () => {
                 {formData.media.images.map((url, i) => (
                   <div key={i} className="media-preview-item">
                     <img src={url} alt={`업로드 ${i + 1}`} />
-                    <button type="button" className="media-remove-btn" onClick={() => removeMedia('images', i)}>✕</button>
+                    <button type="button" className="media-remove-btn" aria-label="이미지 삭제" onClick={() => removeMedia('images', i)}>×</button>
                   </div>
                 ))}
               </div>
@@ -864,7 +864,7 @@ const ArchiveNew = () => {
                   <div key={i} className="media-preview-item">
                     <video src={url} controls />
                     <span className="video-indicator">VIDEO</span>
-                    <button type="button" className="media-remove-btn" onClick={() => removeMedia('videos', i)}>✕</button>
+                    <button type="button" className="media-remove-btn" aria-label="영상 삭제" onClick={() => removeMedia('videos', i)}>×</button>
                   </div>
                 ))}
               </div>
@@ -891,7 +891,7 @@ const ArchiveNew = () => {
         <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '12px', padding: '20px 0 40px' }}>
           <button className="btn-secondary" onClick={() => navigate('/archives')}>취소</button>
           <button className="btn-primary" onClick={handleSave} disabled={saving}>
-            {saving ? '저장 중... (PDF 생성 중)' : '💾 저장 (PDF 자동 생성)'}
+            {saving ? '저장 중 (PDF 생성)...' : '아카이브 저장'}
           </button>
         </div>
 

@@ -112,7 +112,7 @@
           <input type="checkbox" value="${event._id}">
           <div class="kakao-share-item-info">
             <div class="kakao-share-item-title">${escapeHtml(event.title)}</div>
-            <div class="kakao-share-item-date">📅 ${dateStr} | 📍 ${escapeHtml(event.place || '장소 미정')}</div>
+            <div class="kakao-share-item-date">${dateStr} ${escapeHtml(event.place || '장소 미정')}</div>
           </div>
         `;
 
@@ -250,7 +250,7 @@
 
       Kakao.Share.sendDefault({
         objectType: 'list',
-        headerTitle: `콘테니도 ${now.getFullYear()}년 ${monthNum}월 이벤트 목록 🚀`,
+        headerTitle: `콘테니도 ${now.getFullYear()}년 ${monthNum}월 이벤트 목록`,
         headerLink: {
           mobileWebUrl: eventsLink,
           webUrl: eventsLink,

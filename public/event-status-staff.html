@@ -5,34 +5,41 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>신청자 관리 - Contenido</title>
   <link rel="icon" href="/images/Contenido_Logo.ico" type="image/x-icon">
-  <link rel="stylesheet" href="/css/design-system.css?v=20270102_4" />
-  <link rel="stylesheet" href="/css/event-status-staff.css?v=20270102_4" />
-  <script src="/js/utils/nav-injector.js?v=20270102_4" defer></script>
+  <link rel="stylesheet" href="/css/design-system.css?v=20270102_7" />
+  <link rel="stylesheet" href="/css/event-status-staff.css?v=20270102_7" />
+  <script src="/js/utils/nav-injector.js?v=20270102_7" defer></script>
 </head>
 <body>
-  <main class="container">
-    <!-- 헤더 -->
+  <main class="ess-page">
+    <!-- 상단 헤더 -->
     <header class="ess-header">
-      <h1>신청자 관리</h1>
-      <button type="button" onclick="window.location.href='event-staff.html'" class="ess-back-btn">
-        이벤트 관리
-      </button>
+      <div class="ess-header-main">
+        <h1 id="es-title">신청자 관리</h1>
+        <div class="es-meta" id="es-meta"></div>
+        <div class="es-tags" id="es-tags"></div>
+      </div>
+      <div class="ess-header-actions">
+        <button type="button" onclick="window.location.href='event-staff.html'" class="ess-back-btn">
+          이벤트 관리
+        </button>
+      </div>
     </header>
 
-    <!-- 이벤트 요약 -->
-    <section class="event-summary" id="event-summary">
-      <h2 id="es-title">불러오는 중...</h2>
-      <div class="es-meta" id="es-meta"></div>
-      <div class="es-tags" id="es-tags"></div>
+    <!-- 4칸 단일 행 KPI 스트립 -->
+    <section class="stats-strip" id="stats-grid" aria-label="신청 현황 요약">
+      <div class="stat-cell"><div class="c-skeleton" style="height:44px;"></div></div>
+      <div class="stat-cell"><div class="c-skeleton" style="height:44px;"></div></div>
+      <div class="stat-cell"><div class="c-skeleton" style="height:44px;"></div></div>
+      <div class="stat-cell"><div class="c-skeleton" style="height:44px;"></div></div>
     </section>
 
-    <!-- 통계 카드 그리드 -->
-    <section class="stats-grid" id="stats-grid" aria-label="신청 현황 요약"></section>
-
-    <!-- 분포도 차트들 (접고 열 수 있는 토글 통합) -->
-    <details class="dist-section" open>
+    <!-- 신청자 분포 (기본 접힘 + 요약 미리보기 토글) -->
+    <details class="dist-section" id="dist-section">
       <summary class="dist-section-summary">
-        <span class="dist-section-title">신청자 분포</span>
+        <div class="dist-summary-left">
+          <span class="dist-section-title">신청자 분포</span>
+          <span class="dist-inline-preview c-tabular" id="dist-inline-preview"></span>
+        </div>
         <svg class="dist-chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
       </summary>
       <div class="dist-grid">
@@ -72,39 +79,50 @@
       </nav>
 
       <div class="toolbar">
-        <div class="left">
-          <label for="sort-select">정렬</label>
-          <select id="sort-select" class="sort-select">
+        <div class="toolbar-sort">
+          <label for="sort-select" class="sr-only">정렬 기준</label>
+          <select id="sort-select" class="sort-select" aria-label="정렬 기준">
             <option value="appliedAt-desc">신청일 최신순</option>
             <option value="appliedAt-asc">신청일 오래된순</option>
             <option value="name">이름 가나다순</option>
-            <option value="status">상태순 (승인 / 대기 / 거절 / 취소)</option>
-            <option value="age-young">어린 사람 순</option>
+            <option value="status">상태순</option>
+            <option value="age-young">어린 순</option>
             <option value="age-old">나이 많은 순</option>
-            <option value="count-desc">정기 참여횟수 많은 순</option>
-            <option value="count-asc">정기 참여횟수 적은 순</option>
+            <option value="count-desc">참여 많은 순</option>
+            <option value="count-asc">참여 적은 순</option>
           </select>
         </div>
         <button type="button" onclick="downloadExcel()" class="download-btn">
           <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          <span>Excel 다운로드</span>
+          <span>명단 다운로드</span>
         </button>
       </div>
     </div>
 
-    <!-- 신청자 카드 리스트 -->
-    <div id="participant-list" class="participant-list">
-      <div class="participant-card" aria-hidden="true">
-        <div class="c-skeleton" style="height:18px;width:36%;"></div>
-        <div class="c-skeleton" style="height:13px;width:62%;"></div>
-        <div class="c-skeleton" style="height:13px;width:48%;"></div>
+    <!-- 신청자 리스트 (단일 표면, 중첩 테두리 없음, 컬러 좌측 바 없음) -->
+    <section class="participant-sheet" aria-label="신청자 목록">
+      <div class="participant-sheet-head" aria-hidden="true">
+        <span>신청자</span>
+        <span>연락처 / 신청일시</span>
+        <span>참여</span>
+        <span>상태</span>
+        <span class="head-actions">관리</span>
       </div>
-      <div class="participant-card" aria-hidden="true">
-        <div class="c-skeleton" style="height:18px;width:32%;"></div>
-        <div class="c-skeleton" style="height:13px;width:58%;"></div>
-        <div class="c-skeleton" style="height:13px;width:44%;"></div>
+      <div id="participant-list" class="participant-list">
+        <div class="participant-row-skeleton" aria-hidden="true">
+          <div class="c-skeleton" style="height:18px;width:30%;"></div>
+          <div class="c-skeleton" style="height:14px;width:55%;"></div>
+        </div>
+        <div class="participant-row-skeleton" aria-hidden="true">
+          <div class="c-skeleton" style="height:18px;width:26%;"></div>
+          <div class="c-skeleton" style="height:14px;width:48%;"></div>
+        </div>
+        <div class="participant-row-skeleton" aria-hidden="true">
+          <div class="c-skeleton" style="height:18px;width:34%;"></div>
+          <div class="c-skeleton" style="height:14px;width:52%;"></div>
+        </div>
       </div>
-    </div>
+    </section>
   </main>
 
   <!-- 지원서 모달 -->
@@ -117,6 +135,6 @@
     </div>
   </div>
 
-  <script src="/js/event-status.js?v=20270102_4"></script>
+  <script src="/js/event-status.js?v=20270102_7"></script>
 </body>
 </html>

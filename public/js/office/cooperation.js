@@ -189,8 +189,8 @@ window.CooperationMap = {
             <div class="place-info">
                 <div class="place-name">${place.place_name}</div>
                 <div class="place-address">${place.address_name}</div>
-                ${place.phone ? `<div class="place-phone">📞 ${place.phone}</div>` : ''}
-                ${place.category_name ? `<div class="place-category">🏷️ ${place.category_name}</div>` : ''}
+                ${place.phone ? `<div class="place-phone">전화 ${place.phone}</div>` : ''}
+                ${place.category_name ? `<div class="place-category">${place.category_name}</div>` : ''}
             </div>
             <div class="action-buttons">
                 <button onclick="window.CooperationMap.savePlace(${JSON.stringify(place).replace(/"/g, '&quot;')})" class="action-button save-button">저장</button>
@@ -209,8 +209,8 @@ window.CooperationMap = {
             <div class="info-window">
                 <h3>${place.place_name}</h3>
                 <p>${place.address_name}</p>
-                ${place.phone ? `<p>📞 ${place.phone}</p>` : ''}
-                ${place.road_address_name ? `<p>🚗 ${place.road_address_name}</p>` : ''}
+                ${place.phone ? `<p>전화 ${place.phone}</p>` : ''}
+                ${place.road_address_name ? `<p>${place.road_address_name}</p>` : ''}
             </div>
         `;
 
@@ -352,8 +352,8 @@ window.CooperationMap = {
                 <div class="info-window">
                     <h3>${place.placeName || '이름 없음'}</h3>
                     <p class="road-address">${place.roadAddressName || place.addressName || '주소 없음'}</p>
-                    ${place.phoneNumber ? `<p class="phone">📞 ${place.phoneNumber}</p>` : ''}
-                    ${place.discountRate ? `<p class="discount">🏷️ 혜택: ${place.discountRate}</p>` : ''}
+                    ${place.phoneNumber ? `<p class="phone">전화 ${place.phoneNumber}</p>` : ''}
+                    ${place.discountRate ? `<p class="discount">혜택 ${place.discountRate}</p>` : ''}
                     ${place.memo ? `<p class="memo">${place.memo}</p>` : ''}
                 </div>
             `
@@ -388,11 +388,11 @@ window.CooperationMap = {
                 <div class="place-info">
                     <div class="place-name">${place.placeName || '이름 없음'}</div>
                     <div class="place-address">${place.addressName || '주소 없음'}</div>
-                    ${place.phoneNumber ? `<div class="place-phone">📞 ${place.phoneNumber}</div>` : ''}
-                    ${place.category ? `<div class="place-category">🏷️ ${place.category}</div>` : ''}
-                    <div class="place-capacity">👥 ${this.formatCapacity(place.capacity)}</div>
-                    ${place.discountRate ? `<div class="place-discount">🏷️ 혜택/대관료: ${place.discountRate}</div>` : ''}
-                    ${place.memo ? `<div class="place-memo">📝 ${place.memo}</div>` : ''}
+                    ${place.phoneNumber ? `<div class="place-phone">전화 ${place.phoneNumber}</div>` : ''}
+                    ${place.category ? `<div class="place-category">${place.category}</div>` : ''}
+                    <div class="place-capacity">수용 ${this.formatCapacity(place.capacity)}</div>
+                    ${place.discountRate ? `<div class="place-discount">혜택/대관료 ${place.discountRate}</div>` : ''}
+                    ${place.memo ? `<div class="place-memo">${place.memo}</div>` : ''}
                     <div class="facility-tags" style="margin-top: 8px;">${facilityTags}</div>
                 </div>
                 <div class="action-buttons">
@@ -464,8 +464,8 @@ window.CooperationMap = {
                     <div class="info-window">
                         <h3>${place.placeName || '이름 없음'}</h3>
                         <p class="road-address">${place.roadAddressName || place.addressName || '주소 없음'}</p>
-                        ${place.phoneNumber ? `<p class="phone">📞 ${place.phoneNumber}</p>` : ''}
-                        ${place.discountRate ? `<p class="discount">🏷️ 혜택: ${place.discountRate}</p>` : ''}
+                        ${place.phoneNumber ? `<p class="phone">전화 ${place.phoneNumber}</p>` : ''}
+                        ${place.discountRate ? `<p class="discount">혜택 ${place.discountRate}</p>` : ''}
                         ${place.memo ? `<p class="memo">${place.memo}</p>` : ''}
                     </div>
                 `
@@ -536,10 +536,10 @@ window.CooperationMap = {
             const isExpanded = sidebarPanel.classList.toggle('expanded');
             if (toggleBtn) {
                 if (isExpanded) {
-                    toggleBtn.innerHTML = '<span class="icon">🗺️</span> <span class="text">지도 보기</span>';
+                    toggleBtn.innerHTML = '<svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon><line x1="8" y1="2" x2="8" y2="18"></line><line x1="16" y1="6" x2="16" y2="22"></line></svg> <span class="text">지도 보기</span>';
                     toggleBtn.classList.add('map-mode');
                 } else {
-                    toggleBtn.innerHTML = '<span class="icon">☰</span> <span class="text">리스트로 보기</span>';
+                    toggleBtn.innerHTML = '<svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg> <span class="text">리스트로 보기</span>';
                     toggleBtn.classList.remove('map-mode');
                 }
             }
@@ -552,7 +552,7 @@ window.CooperationMap = {
         if (sidebarPanel) {
             sidebarPanel.classList.remove('expanded');
             if (toggleBtn) {
-                toggleBtn.innerHTML = '<span class="icon">☰</span> <span class="text">리스트로 보기</span>';
+                toggleBtn.innerHTML = '<svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg> <span class="text">리스트로 보기</span>';
                 toggleBtn.classList.remove('map-mode');
             }
         }
@@ -749,13 +749,13 @@ window.CooperationMap = {
             
             const eventTitleSafe = event.title.replace(/'/g, "\\'");
             const eventPlaceSafe = event.place ? event.place.replace(/'/g, "\\'") : '';
-            const dateStr = event.date ? new Date(event.date).toISOString().substring(0, 10) : '-';
+            const dateStr = event.date ? new Date(event.date).toISOString().substring(0, 10).replace(/-/g, '.') : '-';
 
             let actionHtml = '';
             let mappingInfoHtml = '';
 
             if (event.isMapped && event.savedPlace) {
-                mappingInfoHtml = `<div class="event-meta-info" style="color: var(--c-brand); font-weight: 600;">🔗 연동된 제휴처: ${event.savedPlace.placeName}</div>`;
+                mappingInfoHtml = `<div class="event-meta-info" style="color: var(--c-brand); font-weight: 600;">연동 제휴처 ${event.savedPlace.placeName}</div>`;
                 actionHtml = `<button class="action-btn map-btn" style="flex: 1;" onclick="window.CooperationMap.focusMappedPlace('${event.savedPlace._id}')">위치 보기</button>`;
             } else {
                 actionHtml = `<button class="action-btn link-btn" style="flex: 1;" onclick="window.CooperationMap.startMappingMode('${event._id}', '${eventTitleSafe}', '${eventPlaceSafe}')">지도에서 연동</button>`;
@@ -769,8 +769,8 @@ window.CooperationMap = {
                             ${event.isMapped ? '연동 완료' : '미연동'}
                         </span>
                     </div>
-                    <div class="event-meta-info">📅 일시: ${dateStr}</div>
-                    <div class="event-meta-info">📍 등록 장소: ${event.place || '없음'}</div>
+                    <div class="event-meta-info">일시 ${dateStr}</div>
+                    <div class="event-meta-info">등록 장소 ${event.place || '없음'}</div>
                     ${mappingInfoHtml}
                 </div>
                 <div class="place-actions" style="margin-top: 8px; display: flex; gap: 8px;">
@@ -846,8 +846,8 @@ window.CooperationMap = {
                         <div class="info-window">
                             <h3>${place.placeName || '이름 없음'}</h3>
                             <p class="road-address">${place.roadAddressName || place.addressName || '주소 없음'}</p>
-                            ${place.phoneNumber ? `<p class="phone">📞 ${place.phoneNumber}</p>` : ''}
-                            ${place.discountRate ? `<p class="discount">🏷️ 혜택: ${place.discountRate}</p>` : ''}
+                            ${place.phoneNumber ? `<p class="phone">전화 ${place.phoneNumber}</p>` : ''}
+                            ${place.discountRate ? `<p class="discount">혜택 ${place.discountRate}</p>` : ''}
                             ${place.memo ? `<p class="memo">${place.memo}</p>` : ''}
                         </div>
                     `

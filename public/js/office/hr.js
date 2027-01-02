@@ -180,7 +180,7 @@ function applyPermissionToUI() {
     const banner = document.createElement('div');
     banner.id = 'readonly-banner';
     banner.style.cssText = 'background:#FEF3C7;color:#92400E;padding:10px 14px;border-radius:12px;margin-bottom:16px;font-size:0.85rem;text-align:center;border:1px solid #FDE68A;';
-    banner.textContent = '👀 읽기 전용 모드 — 회원 관리 기능은 관리자 또는 인사팀 운영진만 사용할 수 있습니다.';
+    banner.textContent = '읽기 전용 모드입니다. 회원 관리는 관리자 또는 인사팀 운영진만 사용할 수 있습니다.';
     const filterCard = document.querySelector('.filter-card');
     if (filterCard) filterCard.parentNode.insertBefore(banner, filterCard);
   }
@@ -313,45 +313,45 @@ async function loadMonthlyApply() {
         const periodLabel = cycle.label || `${d.month}월`;
         if (cycle.type === 'bi-monthly' && cycle.isFirstMonth) {
           autoBanner.style.background = '#E0F2FE';
-          autoBanner.style.borderColor = '#7DD3FC';
+          autoBanner.style.borderColor = 'rgba(2, 132, 199, 0.25)';
           autoBanner.style.color = '#0369A1';
-          autoBanner.textContent = `ℹ️ ${periodLabel} 학기 중 2개월 완화 주기 진행 중 — ${cycle.months[1]}월 신청 마감 후 두 달 모두 미신청한 부원에게 경고가 일괄 자동 부여됩니다.`;
+          autoBanner.textContent = `${periodLabel} 2개월 완화 주기 진행 중: ${cycle.months[1]}월 마감 후 두 달 모두 미신청한 부원에게 경고가 자동 부여됩니다.`;
         } else if (d.autoWarningLog) {
           const execStr = new Date(d.autoWarningLog.executedAt).toLocaleString('ko-KR');
           autoBanner.style.background = '#ECFDF5';
-          autoBanner.style.borderColor = '#A7F3D0';
+          autoBanner.style.borderColor = 'rgba(5, 150, 105, 0.25)';
           autoBanner.style.color = '#065F46';
-          autoBanner.textContent = `✅ ${periodLabel} 미신청 자동 경고 부여 완료 (${execStr} · ${d.autoWarningLog.warnedCount}명 부여 / 면제 ${d.autoWarningLog.skippedExempt || 0}명)`;
+          autoBanner.textContent = `${periodLabel} 미신청 자동 경고 완료 (${execStr}, ${d.autoWarningLog.warnedCount}명 부여 / 면제 ${d.autoWarningLog.skippedExempt || 0}명)`;
         } else if (!d.windowClosed) {
           const de = d.displayEnd || { month: d.month, day: endDay };
           autoBanner.style.background = '#EEF6FF';
-          autoBanner.style.borderColor = '#B4D9FF';
+          autoBanner.style.borderColor = 'rgba(10, 132, 254, 0.22)';
           autoBanner.style.color = '#0B2A5B';
-          autoBanner.textContent = `⚡ 자동 경고 예정: ${de.month}월 ${de.day}일 23:59 신청 마감 이후, ${periodLabel} 미신청 부원에게 경고가 일괄 자동 부여됩니다.`;
+          autoBanner.textContent = `자동 경고 예정: ${de.month}월 ${de.day}일 23:59 마감 후 ${periodLabel} 미신청 부원에게 자동 부여됩니다.`;
         } else if (d.eventCount === 0) {
           autoBanner.style.background = '#FEF3C7';
-          autoBanner.style.borderColor = '#FDE68A';
+          autoBanner.style.borderColor = 'rgba(217, 119, 6, 0.25)';
           autoBanner.style.color = '#92400E';
-          autoBanner.textContent = `⚠️ ${periodLabel} 인정 이벤트가 없어 자동 경고가 보류 중입니다. 인정 이벤트를 설정해주세요.`;
+          autoBanner.textContent = `${periodLabel} 인정 이벤트가 없어 자동 경고가 보류 중입니다. 인정 이벤트를 설정하세요.`;
         } else {
           autoBanner.style.background = '#EEF6FF';
-          autoBanner.style.borderColor = '#B4D9FF';
+          autoBanner.style.borderColor = 'rgba(10, 132, 254, 0.22)';
           autoBanner.style.color = '#0B2A5B';
-          autoBanner.textContent = `⚡ 신청 기간 마감됨 — 시스템 스케줄러가 ${periodLabel} 미신청 부원에게 자동 경고를 일괄 부여합니다.`;
+          autoBanner.textContent = `신청 마감 완료: 스케줄러가 ${periodLabel} 미신청 부원에게 자동 경고를 일괄 부여합니다.`;
         }
       } else {
         autoBanner.style.display = 'none';
       }
     }
 
-    const note = d.warnReason ? ` · <span style="color:#d97706;font-weight:500;">${_maEsc(d.warnReason)}</span>` : '';
-    const exemptNote = d.exemptCount ? ` · 신규가입 면제 ${d.exemptCount}명` : '';
+    const note = d.warnReason ? ` <span style="color:#d97706;font-weight:500;margin-left:8px;">${_maEsc(d.warnReason)}</span>` : '';
+    const exemptNote = d.exemptCount ? ` <span style="margin-left:8px;">신규가입 면제 ${d.exemptCount}명</span>` : '';
     const totalExemptNote = (d.totalExemptInNotApplied || 0) > 0 ? ` (면제 ${d.totalExemptInNotApplied}명 제외)` : '';
     if (summary) summary.innerHTML =
-      `${d.year}년 ${d.month}월 ${cycleTypeBadge} · 이벤트 ${d.eventCount}개 · ` +
-      `신청 <b style="color:#0A84FE">${d.appliedCount}</b> / ` +
-      `지각 <b style="color:#D97706">${d.lateCount || 0}</b> / ` +
-      `미신청 <b style="color:#EF4444">${d.notAppliedCount}</b>명${totalExemptNote}${exemptNote}${note}`;
+      `${d.year}년 ${d.month}월 ${cycleTypeBadge} <span style="margin-left:8px;">이벤트 ${d.eventCount}개</span> ` +
+      `<span style="margin-left:8px;">신청 <b style="color:#0A84FE">${d.appliedCount}</b></span> ` +
+      `<span style="margin-left:6px;">지각 <b style="color:#D97706">${d.lateCount || 0}</b></span> ` +
+      `<span style="margin-left:6px;">미신청 <b style="color:#EF4444">${d.notAppliedCount}</b>명${totalExemptNote}</span>${exemptNote}${note}`;
 
     const lateBadge = (iso) => {
       if (!iso) return '';
@@ -370,8 +370,8 @@ async function loadMonthlyApply() {
             }
           }
           const phone = m.phoneTail ? `<span style="color:#94A3B8;font-weight:500;font-size:.8rem;margin-left:2px;">(${_maEsc(m.phoneTail)})</span>` : '';
-          const starterStaffTag = m.isStarterStaff ? '<span class="ma-tag" style="background:#fef3c7;color:#b45309;border:1px solid #f59e0b;margin-left:4px;">⭐ 스타터-스태프 (경고 면제)</span>' : '';
-          const supporterTag = m.isSupporter ? '<span class="ma-tag" style="background:#fce7f3;color:#be185d;border:1px solid #f472b6;margin-left:4px;">🌟 서포터즈 (경고 면제)</span>' : '';
+          const starterStaffTag = m.isStarterStaff ? '<span class="ma-tag" style="background:#fef3c7;color:#b45309;border:1px solid rgba(217,119,6,0.28);margin-left:4px;">스타터-스태프 (면제)</span>' : '';
+          const supporterTag = m.isSupporter ? '<span class="ma-tag" style="background:#fce7f3;color:#be185d;border:1px solid rgba(190,24,93,0.25);margin-left:4px;">서포터즈 (면제)</span>' : '';
           const starterTag = (m.role === 'starter' && !m.isStarterStaff) ? '<span class="ma-tag">스타터</span>' : '';
           return `<li>${cb}<span class="ma-name">${_maEsc(m.name)}${phone}</span>${m.lateAt ? lateBadge(m.lateAt) : ''}${supporterTag}${starterStaffTag}${starterTag}</li>`;
         }).join('')
@@ -473,11 +473,11 @@ async function loadCandidateEvents() {
 
     const infoBox = document.getElementById('duty-events-modal-info');
     if (infoBox) {
-      infoBox.innerHTML = `💡 <b>안내:</b> 현재월(<b>${curM}월</b>)과 다음월(<b>${nextM}월</b>)의 공식 이벤트 중 마감/종료되지 않은(진행·모집 중) 이벤트 목록입니다. ${nextM}월 1일 등 행사일이 다음월이지만 ${curM}월 의무 신청으로 인정하고자 할 때 <b>[인정 월]</b>을 선택 후 [적용]해주세요.`;
+      infoBox.innerHTML = `<b>${curM}월</b>과 <b>${nextM}월</b>의 진행 중인 공식 이벤트입니다. 다음월 행사를 ${curM}월 의무 신청으로 인정하려면 <b>인정 월</b>을 선택 후 적용하세요.`;
     }
 
     if (events.length === 0) {
-      container.innerHTML = `<div style="color: #64748b; padding: 25px; text-align: center;">현재월 및 다음월(${curM}월~${nextM}월)에 진행/모집 중인(종료되지 않은) 공식 이벤트가 없습니다.</div>`;
+      container.innerHTML = `<div style="color: #64748b; padding: 25px; text-align: center;">${curM}월~${nextM}월에 진행 중인 공식 이벤트가 없습니다.</div>`;
       return;
     }
 
@@ -488,17 +488,17 @@ async function loadCandidateEvents() {
       const isThisCycle = (ev.effectiveMonth === curM);
       const isNextCycle = (ev.effectiveMonth === nextM);
       const dutyBadge = isThisCycle
-        ? `<span style="background:#ecfdf5;color:#047857;padding:3px 9px;border-radius:12px;font-size:0.75rem;font-weight:700;border:1px solid #a7f3d0;">✅ 이번 주기(${curM}월) 인정</span>`
+        ? `<span style="background:#ecfdf5;color:#047857;padding:3px 9px;border-radius:12px;font-size:0.75rem;font-weight:700;border:1px solid rgba(5,150,105,0.22);">이번 주기(${curM}월) 인정</span>`
         : `<span style="background:#f1f5f9;color:#64748b;padding:3px 9px;border-radius:12px;font-size:0.75rem;font-weight:500;">${nextM}월 이벤트</span>`;
       const customTag = isCustom
-        ? `<span style="background:#e0f2fe;color:#0369a1;padding:2px 8px;border-radius:12px;font-size:0.73rem;font-weight:600;border:1px solid #bae6fd;">[${ev.dutyMonth}월 수동지정됨 ⭐]</span>`
+        ? `<span style="background:#e0f2fe;color:#0369a1;padding:2px 8px;border-radius:12px;font-size:0.73rem;font-weight:600;border:1px solid rgba(2,132,199,0.22);">${ev.dutyMonth}월 수동지정</span>`
         : '';
       const activeBadge = !ev.isEnded
-        ? `<span style="background:#ecfdf5;color:#047857;padding:2px 7px;border-radius:10px;font-size:0.72rem;font-weight:600;border:1px solid #a7f3d0;">진행/모집중</span>`
-        : `<span style="background:#f1f5f9;color:#94a3b8;padding:2px 7px;border-radius:10px;font-size:0.72rem;">종료됨</span>`;
+        ? `<span style="background:#ecfdf5;color:#047857;padding:2px 7px;border-radius:10px;font-size:0.72rem;font-weight:600;border:1px solid rgba(5,150,105,0.22);">모집중</span>`
+        : `<span style="background:#f1f5f9;color:#94a3b8;padding:2px 7px;border-radius:10px;font-size:0.72rem;">종료</span>`;
 
       return `
-        <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px; border: 1px solid #e2e8f0; border-radius: 8px; background: #ffffff; gap: 10px; flex-wrap: wrap;">
+        <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px; border: 1px solid rgba(15, 23, 42, 0.10); border-radius: 8px; background: #ffffff; gap: 10px; flex-wrap: wrap;">
           <div style="flex: 1; min-width: 220px;">
             <div style="display: flex; align-items: center; gap: 6px; margin-bottom: 4px; flex-wrap: wrap;">
               <span style="font-weight: 700; font-size: 0.9rem; color: #1e293b;">${_maEsc(ev.title)}</span>
@@ -506,17 +506,19 @@ async function loadCandidateEvents() {
               ${dutyBadge}
               ${customTag}
             </div>
-            <div style="font-size: 0.8rem; color: #64748b;">
-              📅 행사일: <b>${dateStr}</b> · 신청자 ${ev.appliedCount || 0}명 · ${ev.team || '동아리'}
+            <div style="display: flex; gap: 12px; flex-wrap: wrap; font-size: 0.8rem; color: #64748b;">
+              <span>행사일 <b>${dateStr}</b></span>
+              <span>신청자 ${ev.appliedCount || 0}명</span>
+              <span>${ev.team || '동아리'}</span>
             </div>
           </div>
           <div style="display: flex; align-items: center; gap: 6px;">
-            <select id="sel-duty-${ev.id}" style="padding: 6px 10px; border: 1.5px solid #0284c7; border-radius: 6px; font-size: 0.82rem; background: white; font-weight: 600; color: #0f172a;">
-              <option value="${curM}" data-year="${curY}" ${(isCustom ? ev.dutyMonth === curM : ev.originalMonth === curM) ? 'selected' : ''}>⭐ 이번 주기(${curM}월) 인정으로 포함</option>
-              <option value="${nextM}" data-year="${nextY}" ${(isCustom ? ev.dutyMonth === nextM : ev.originalMonth === nextM) ? 'selected' : ''}>${nextM}월 이벤트로 분류 (다음 주기)</option>
-              <option value="default" data-year="" ${!isCustom ? 'selected' : ''}>기본값 (${ev.originalMonth}월 행사일 기준)</option>
+            <select id="sel-duty-${ev.id}" style="padding: 6px 10px; border: 1px solid rgba(10, 132, 254, 0.35); border-radius: 6px; font-size: 0.82rem; background: white; font-weight: 600; color: #0f172a;">
+              <option value="${curM}" data-year="${curY}" ${(isCustom ? ev.dutyMonth === curM : ev.originalMonth === curM) ? 'selected' : ''}>이번 주기(${curM}월) 인정</option>
+              <option value="${nextM}" data-year="${nextY}" ${(isCustom ? ev.dutyMonth === nextM : ev.originalMonth === nextM) ? 'selected' : ''}>${nextM}월 이벤트 (다음 주기)</option>
+              <option value="default" data-year="" ${!isCustom ? 'selected' : ''}>기본값 (${ev.originalMonth}월 기준)</option>
             </select>
-            <button type="button" onclick="saveEventDutyMonth('${ev.id}')" style="background: #0284c7; color: white; border: none; padding: 6px 14px; border-radius: 6px; font-size: 0.82rem; cursor: pointer; font-weight: 600; transition: background 0.2s; white-space: nowrap;">
+            <button type="button" onclick="saveEventDutyMonth('${ev.id}')" style="background: #0A84FE; color: white; border: none; padding: 6px 14px; border-radius: 6px; font-size: 0.82rem; cursor: pointer; font-weight: 600; transition: background 0.15s; white-space: nowrap;">
               적용
             </button>
           </div>
@@ -905,9 +907,8 @@ function renderTable(users) {
     tbody.innerHTML = `
       <tr><td colspan="${state.is2027Reform ? 12 : 11}">
         <div class="empty-state">
-          <div class="emoji">🔍</div>
-          <h3>조건에 맞는 회원이 없어요</h3>
-          <p>검색어나 필터를 조정해보세요</p>
+          <h3>조건에 맞는 회원이 없습니다</h3>
+          <p>검색어나 필터를 조정하세요</p>
         </div>
       </td></tr>`;
     return;
@@ -922,9 +923,8 @@ function renderCards(users) {
   if (!users.length) {
     wrap.innerHTML = `
       <div class="empty-state">
-        <div class="emoji">🔍</div>
-        <h3>조건에 맞는 회원이 없어요</h3>
-        <p>검색어나 필터를 조정해보세요</p>
+        <h3>조건에 맞는 회원이 없습니다</h3>
+        <p>검색어나 필터를 조정하세요</p>
       </div>`;
     return;
   }
@@ -938,7 +938,7 @@ function userRowHTML(u) {
   const teamCode = u.team ? (TEAM_CODE[u.team] || '') : '';
   const roleClass = `role-${(u.role || 'guest').toLowerCase()}`;
   const profile = u.profileImage || '/profile-images/default.png';
-  const date = u.createdAt ? new Date(u.createdAt).toLocaleDateString('ko-KR') : '-';
+  const date = u.createdAt ? (() => { const d = new Date(u.createdAt); return `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`; })() : '-';
   const gender = u.gender === 'male' ? '남' : u.gender === 'female' ? '여' : '-';
   const warnHasClass = (u.warningCount || 0) > 0 ? 'has-warn' : '';
 
@@ -970,7 +970,7 @@ function userRowHTML(u) {
       </td>` : ''}
       <td>
         <span class="role-pill ${roleClass} ${u.role === 'admin' ? 'is-locked' : ''}" data-id="${u.id}" data-action="role" title="${u.role === 'admin' ? '관리자 역할은 변경 불가' : '클릭하여 역할 변경'}">
-          ${ROLE_KOR[u.role] || '게스트'}${u.role === 'admin' ? ' 🔒' : ''}
+          ${ROLE_KOR[u.role] || '게스트'}
         </span>
       </td>
       <td>
@@ -1041,7 +1041,7 @@ function userCardHTML(u) {
       <div class="card-row-meta">
         ${state.is2027Reform ? `<span class="gen-pill" data-id="${u.id}" data-action="generation" style="display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;font-size:0.76rem;font-weight:700;cursor:pointer;background:${u.cohortEligible === false ? '#FEE2E2' : '#EEF6FF'};color:${u.cohortEligible === false ? '#B91C1C' : '#005EC4'};border:1px solid ${u.cohortEligible === false ? '#FCA5A5' : '#B4D9FF'};">${escapeHTML(u.generation || '-')}</span>` : ''}
         <span class="role-pill ${roleClass} ${u.role === 'admin' ? 'is-locked' : ''}" data-id="${u.id}" data-action="role">
-          ${ROLE_KOR[u.role] || '게스트'}${u.role === 'admin' ? ' 🔒' : ''}
+          ${ROLE_KOR[u.role] || '게스트'}
         </span>
         ${teamKor === '없음'
           ? `<span class="no-team" data-id="${u.id}" data-action="team">팀없음</span>`
@@ -1051,13 +1051,13 @@ function userCardHTML(u) {
               : `<span class="team-pill" data-team="${teamCode}" data-id="${u.id}" data-action="team">${teamKor}</span>`
             )}
         <span class="mini-stat ${hasWarn ? 'warn' : ''}" data-id="${u.id}" data-action="warning-list" title="경고 내역">
-          ⚠ ${u.warningCount || 0}
+          경고 ${u.warningCount || 0}
         </span>
         <span class="mini-stat">
           참가 <input type="number" min="0" class="count-input-inline"
                      data-id="${u.id}" data-field="participation" value="${u._participation}">
         </span>
-        <button class="icon-action" type="button" data-id="${u.id}" data-action="warning-add" title="경고 부여">⚠+</button>
+        <button class="icon-action" type="button" data-id="${u.id}" data-action="warning-add" title="경고 부여">경고 추가</button>
       </div>
     </div>`;
 }
@@ -1615,7 +1615,7 @@ function closeWarningHistoryModal() { closeDialog('warningHistoryModal'); }
 function renderWarningHistory(warnings) {
   const body = document.getElementById('warning-history-body');
   if (!warnings.length) {
-    body.innerHTML = '<div class="empty-state"><div class="emoji">✨</div><h3>경고 내역이 없어요</h3><p>이 회원은 깨끗합니다</p></div>';
+    body.innerHTML = '<div class="empty-state"><h3>경고 내역이 없습니다</h3></div>';
     return;
   }
   body.innerHTML = `<div class="warning-history-list">${warnings.map(w => `
@@ -1626,7 +1626,7 @@ function renderWarningHistory(warnings) {
       </div>
       <div class="warning-item-reason">${escapeHTML(w.reason || '-')}</div>
       <div class="warning-item-meta">
-        <span>부여: ${escapeHTML(w.issuedByName || '운영진')}${w.isActive ? '' : ' · <s>비활성</s>'}</span>
+        <span>부여: ${escapeHTML(w.issuedByName || '운영진')}${w.isActive ? '' : ' (비활성)'}</span>
         ${w.isActive ? `<button onclick="removeWarning('${w.id || w._id}')">삭제</button>` : ''}
       </div>
     </div>`).join('')}</div>`;

@@ -21,26 +21,56 @@ class OrganizationChart {
     }
 
     static setupFilters() {
+        const params = new URLSearchParams(window.location.search);
+        const initDept = params.get('dept');
+        const initQ = params.get('q') || '';
         const tabs = document.querySelectorAll('#org-dept-tabs .org-dept-tab');
+        const validDepts = new Set(Array.from(tabs).map(t => t.dataset.dept));
+        if (initDept && validDepts.has(initDept)) {
+            this.activeDeptFilter = initDept;
+        }
+        this.searchQuery = initQ.trim().toLowerCase();
+
         tabs.forEach(tab => {
+            const active = (tab.dataset.dept || 'all') === this.activeDeptFilter;
+            tab.classList.toggle('is-active', active);
+            tab.setAttribute('aria-selected', active ? 'true' : 'false');
             tab.addEventListener('click', () => {
                 this.activeDeptFilter = tab.dataset.dept || 'all';
                 tabs.forEach(t => {
-                    const active = t === tab;
-                    t.classList.toggle('is-active', active);
-                    t.setAttribute('aria-selected', active ? 'true' : 'false');
+                    const isAct = t === tab;
+                    t.classList.toggle('is-active', isAct);
+                    t.setAttribute('aria-selected', isAct ? 'true' : 'false');
                 });
+                this.syncFilterUrl();
                 this.applyFilters();
             });
         });
 
         const searchInput = document.getElementById('org-search-input');
         if (searchInput) {
+            if (initQ) searchInput.value = initQ;
             searchInput.addEventListener('input', () => {
                 this.searchQuery = searchInput.value.trim().toLowerCase();
+                this.syncFilterUrl();
                 this.applyFilters();
             });
         }
+    }
+
+    static syncFilterUrl() {
+        const url = new URL(window.location.href);
+        if (this.activeDeptFilter && this.activeDeptFilter !== 'all') {
+            url.searchParams.set('dept', this.activeDeptFilter);
+        } else {
+            url.searchParams.delete('dept');
+        }
+        if (this.searchQuery) {
+            url.searchParams.set('q', this.searchQuery);
+        } else {
+            url.searchParams.delete('q');
+        }
+        window.history.replaceState(null, '', url.pathname + url.search + url.hash);
     }
 
     static applyFilters() {
@@ -89,11 +119,11 @@ class OrganizationChart {
 
         // 회장단: 회장 1명, 부회장 1명 (정원 2명)
         const presTag = document.querySelector('.department.president .dept-tag');
-        if (presTag) presTag.textContent = 'EXECUTIVE · 회장 1 · 부회장 1 (2명)';
+        if (presTag) presTag.textContent = '회장 1, 부회장 1 (정원 2명)';
 
         // 운영부: 총무 1, 서기 1, 인사관리 2, 모집 1, 웹관리(미정) (5명+미정)
         const opTag = document.querySelector('.dept-operation .dept-tag');
-        if (opTag) opTag.textContent = 'OPERATION · 정원 5명(+웹관리)';
+        if (opTag) opTag.textContent = '정원 5명(+웹관리)';
         const opTeamH3 = document.querySelector('#operationTeam')?.closest('.team')?.querySelector('h3');
         if (opTeamH3) opTeamH3.innerHTML = '<span class="team-title-wrap"><span>운영팀</span><small class="team-sublabel">총무 / 서기 / 모집 / 웹</small></span><span class="member-count"></span>';
         const hrTeamH3 = document.querySelector('#HumanResourceTeam')?.closest('.team')?.querySelector('h3');
@@ -110,7 +140,7 @@ class OrganizationChart {
 
         // 홍보부: 디자인 1, 대외협력 1, 서포터즈 1~2 (3~4명) / 영상제작팀은 스태프팀 내 통합
         const promoTag = document.querySelector('.dept-promotion .dept-tag');
-        if (promoTag) promoTag.textContent = 'PROMOTION';
+        if (promoTag) promoTag.textContent = '정원 3~4명';
         const mktH3 = document.querySelector('#marketingTeam')?.closest('.team')?.querySelector('h3');
         if (mktH3) mktH3.innerHTML = '<span class="team-title-wrap"><span>홍보·서포터즈</span><small class="team-sublabel">정원 1~2명</small></span><span class="member-count"></span>';
         const dsnH3 = document.querySelector('#designTeam')?.closest('.team')?.querySelector('h3');
@@ -120,7 +150,7 @@ class OrganizationChart {
 
         // 기획부: 스태프 A팀(8~10), 스태프 B팀(8~10), 기획팀(6), 정기모임팀(8) (총 30명)
         const planTag = document.querySelector('.dept-planning .dept-tag');
-        if (planTag) planTag.textContent = 'PLANNING';
+        if (planTag) planTag.textContent = '정원 30명';
         const planH3 = document.querySelector('#PlanningTeam')?.closest('.team')?.querySelector('h3');
         if (planH3) planH3.innerHTML = '<span class="team-title-wrap"><span>기획팀</span><small class="team-sublabel">정원 6명</small></span><span class="member-count"></span>';
         const regH3 = document.querySelector('#regularTeam')?.closest('.team')?.querySelector('h3');

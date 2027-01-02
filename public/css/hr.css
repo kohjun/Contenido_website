@@ -95,7 +95,7 @@ input, select, textarea {
 
 /* ───────── layout ───────── */
 .container {
-  max-width: 1200px;
+  max-width: var(--page-max, 960px);
   margin: 0 auto;
   padding: var(--sp-6) var(--sp-5) calc(var(--sp-7) + 80px);
 }
@@ -452,8 +452,6 @@ input, select, textarea {
   color: var(--c-text-muted);
   font-size: 0.8rem;
   font-weight: 700;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
 }
 
 .user-table tr:last-child td {
@@ -1053,15 +1051,15 @@ input, select, textarea {
 
 .warning-item {
   background: var(--c-danger-soft);
-  border-left: 4px solid var(--c-danger);
+  border: 1px solid rgba(220, 38, 38, 0.20);
   border-radius: var(--r-md);
   padding: var(--sp-3) var(--sp-4);
 }
 
 .warning-item.inactive {
   background: var(--c-surface-2);
-  border-left-color: var(--c-text-soft);
-  opacity: 0.7;
+  border-color: rgba(15, 23, 42, 0.10);
+  opacity: 0.72;
 }
 
 .warning-item-top {
@@ -1299,23 +1297,21 @@ input, select, textarea {
     min-width: 0;
     width: 100%;
     margin-bottom: 4px;
-    font-size: 0.72rem;
+    font-size: 0.76rem;
     color: var(--c-text-soft);
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
     font-weight: 700;
   }
   .chip {
     padding: 7px 13px;
     font-size: 0.78rem;
     border-radius: 999px;
-    border: 1.5px solid var(--c-border-soft);
+    border: 1px solid rgba(15, 23, 42, 0.14);
     font-weight: 600;
-    transition: all 150ms ease;
+    transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
   }
-  .chip:active { transform: scale(0.96); }
+  .chip:active { transform: scale(0.98); }
   .chip.is-active {
-    box-shadow: 0 2px 6px rgba(10, 132, 254, 0.25);
+    border-color: var(--c-brand);
   }
   .chip-count {
     font-size: 0.65rem;

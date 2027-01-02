@@ -64,7 +64,7 @@ body {
 
 /* ───────── 페이지 헤더 ───────── */
 .pl-container {
-  max-width: 1080px;
+  max-width: var(--page-max, 960px);
   margin: 0 auto;
   padding: 4px 0 48px;
 }
@@ -352,19 +352,10 @@ body {
 
 /* ───────── 로딩 / 에러 ───────── */
 .pl-loading {
-  padding: 60px 20px;
+  padding: 36px 20px;
   text-align: center;
   color: var(--c-text-muted);
 }
-.pl-loading .spinner {
-  width: 40px; height: 40px;
-  border: 4px solid var(--c-brand-soft);
-  border-top-color: var(--c-brand);
-  border-radius: 50%;
-  margin: 0 auto 16px;
-  animation: pl-spin 800ms linear infinite;
-}
-@keyframes pl-spin { to { transform: rotate(360deg); } }
 .pl-error {
   background: var(--c-danger-soft);
   color: var(--c-danger);

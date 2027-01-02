@@ -5,7 +5,7 @@
 
 .staff-dashboard {
   padding: 4px 0 48px;
-  max-width: 1080px;
+  max-width: var(--page-max, 960px);
   margin: 0 auto;
   font-family: var(--ff-base, 'GmarketSansMedium', sans-serif);
   color: var(--c-text, #0F172A);

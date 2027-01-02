@@ -196,7 +196,7 @@ const ArchiveDetail = () => {
         throw new Error('저장 실패');
       }
       const result = await res.json();
-      alert('✅ 최종 아카이브가 저장되었습니다!\n\nPDF가 생성되어 네이버 클라우드에 저장되었습니다.');
+      alert('최종 아카이브가 저장되었습니다.\n\nPDF가 생성되어 네이버 클라우드에 저장되었습니다.');
       setEvent(prev => ({ ...prev, archive: result.archive }));
       setIsArchived(true);
       setMode('view');
@@ -226,38 +226,40 @@ const ArchiveDetail = () => {
     }
   };
 
-  // ✅ 권한 체크 중
+  // 권한 체크 중
   if (isCheckingAuth) {
     return (
       <div className="archive-detail-container">
-        <div style={{ 
-          display: 'flex', 
+        <div style={{
+          maxWidth: '960px',
+          margin: '0 auto',
+          padding: '48px 20px',
+          display: 'flex',
           flexDirection: 'column',
-          justifyContent: 'center', 
-          alignItems: 'center', 
-          height: '100vh',
-          gap: '16px'
+          gap: '14px'
         }}>
-          <div style={{
-            width: '40px',
-            height: '40px',
-            border: '3px solid #E2E6EA',
-            borderTopColor: '#0A84FE',
-            borderRadius: '50%',
-            animation: 'spin 0.8s linear infinite'
-          }} />
-          <p style={{ color: '#7A8391', fontSize: '14px' }}>권한 확인 중...</p>
+          <div className="c-skeleton" style={{ height: '48px', borderRadius: '10px', width: '40%' }} />
+          <div className="c-skeleton" style={{ height: '240px', borderRadius: '14px' }} />
         </div>
       </div>
     );
   }
 
-  // ✅ 권한 없음
+  // 권한 없음
   if (!isAuthorized) {
     return null;
   }
 
-  if (loading) return <div className="archive-detail-container"><div className="loading-state">이벤트를 불러오는 중...</div></div>;
+  if (loading) {
+    return (
+      <div className="archive-detail-container">
+        <div style={{ maxWidth: '960px', margin: '0 auto', padding: '48px 20px', display: 'flex', flexDirection: 'column', gap: '14px' }}>
+          <div className="c-skeleton" style={{ height: '48px', borderRadius: '10px', width: '40%' }} />
+          <div className="c-skeleton" style={{ height: '320px', borderRadius: '14px' }} />
+        </div>
+      </div>
+    );
+  }
   if (!event && id !== 'new') return <div className="archive-detail-container"><div className="error-state">이벤트를 찾을 수 없습니다.</div></div>;
 
   const displayEvent = event || { title: '새 아카이브', date: new Date(), place: '-', team: '-' };
@@ -312,8 +314,6 @@ const ArchiveDetail = () => {
         ? <ArchiveViewer event={displayEvent} data={formData} />
         : <ArchiveEditor event={displayEvent} formData={formData} setFormData={setFormData} onMediaUpload={handleMediaUpload} />
       }
-      
-      <style>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>
     </div>
   );
 };
@@ -322,9 +322,10 @@ const ArchiveDetail = () => {
 const ArchiveViewer = ({ event, data }) => {
   const snap = data.eventSnapshot || {};
   const title = snap.title || event.title;
-  const dateStr = snap.date
-    ? new Date(snap.date).toLocaleDateString('ko-KR')
-    : new Date(event.date).toLocaleDateString('ko-KR');
+  const rawDate = new Date(snap.date || event.date);
+  const dateStr = Number.isNaN(rawDate.getTime())
+    ? '-'
+    : `${rawDate.getFullYear()}.${String(rawDate.getMonth() + 1).padStart(2, '0')}.${String(rawDate.getDate()).padStart(2, '0')}`;
   const maleRatio = data.participantInfo?.totalFinal
     ? Math.round((data.participantInfo.male / data.participantInfo.totalFinal) * 100)
     : 0;
@@ -375,7 +376,7 @@ const ArchiveViewer = ({ event, data }) => {
       <div className="viewer-content">
         <div className="document-paper">
           <div className="document-header">
-            <span>CONTENIDO ARCHIVE</span>
+            <span>아카이브 문서</span>
             <span>{snap.team || event.team}</span>
           </div>
 
@@ -387,9 +388,12 @@ const ArchiveViewer = ({ event, data }) => {
           )}
 
           <h1 className="document-title">{title}</h1>
-          <p className="document-meta">
-            {snap.team || event.team} · {dateStr} · {snap.place || event.place} · {data.participantInfo?.totalFinal || 0}명 참여
-          </p>
+          <div className="document-meta">
+            <span>{snap.team || event.team}</span>
+            <span>{dateStr}</span>
+            <span>{snap.place || event.place}</span>
+            <span>{data.participantInfo?.totalFinal || 0}명 참여</span>
+          </div>
 
           {data.projectSummary && (
             <section className="document-section">
@@ -753,15 +757,17 @@ const ArchiveEditor = ({ event, formData, setFormData, onMediaUpload }) => {
       <div className="editor-content">
         <div className="editor-header-card">
           <h2>{event.title}</h2>
-          <p className="event-meta">
-            {new Date(event.date).toLocaleDateString('ko-KR')} · {event.place} · {event.team}
+          <p className="event-meta" style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
+            <span>{(() => { const d = new Date(event.date); return Number.isNaN(d.getTime()) ? '-' : `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`; })()}</span>
+            <span>{event.place}</span>
+            <span>{event.team}</span>
           </p>
         </div>
 
         <form className="archive-form">
 
           <section className="form-section">
-            <span className="section-number">★</span>
+            <span className="section-number">0</span>
             <h2>총괄 스태프</h2>
             <div className="form-group">
               <label>총괄 스태프 이름 <span style={{color:'#0A84FE'}}>*</span></label>
@@ -1084,7 +1090,7 @@ const ArchiveEditor = ({ event, formData, setFormData, onMediaUpload }) => {
             </div>
 
             <div className="form-group" style={{marginTop:20}}>
-              <label>💡 핵심 전략</label>
+              <label>핵심 전략</label>
               <div className="dynamic-list">
                 {(formData.reflection?.coreStrategies || []).map((s, i) => (
                   <div key={i} className="list-item">
@@ -1104,7 +1110,7 @@ const ArchiveEditor = ({ event, formData, setFormData, onMediaUpload }) => {
             </div>
 
             <div className="form-group" style={{marginTop:20}}>
-              <label>⚠️ 도전 과제 &amp; 대응</label>
+              <label>도전 과제 및 대응</label>
               <div className="dynamic-list">
                 {(formData.reflection?.challenges || []).map((c, i) => (
                   <div key={i} className="list-item">
@@ -1126,7 +1132,7 @@ const ArchiveEditor = ({ event, formData, setFormData, onMediaUpload }) => {
             </div>
 
             <div className="form-group" style={{marginTop:20}}>
-              <label>📝 배운 점 (한 줄씩)</label>
+              <label>배운 점 (한 줄씩)</label>
               <div className="dynamic-list">
                 {(formData.reflection?.learnings || []).map((l, i) => (
                   <div key={i} className="list-item" style={{padding:'12px 16px'}}>
@@ -1154,9 +1160,15 @@ const ArchiveEditor = ({ event, formData, setFormData, onMediaUpload }) => {
               <div className="upload-area">
                 <input type="file" multiple accept="image/*" onChange={e => onMediaUpload(e, 'images')} style={{display:'none'}} id="image-upload" />
                 <label htmlFor="image-upload" style={{cursor:'pointer',display:'block'}}>
-                  <div className="upload-icon">📷</div>
+                  <div className="upload-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                      <polyline points="17 8 12 3 7 8" />
+                      <line x1="12" y1="3" x2="12" y2="15" />
+                    </svg>
+                  </div>
                   <span className="upload-label">클릭하여 사진 업로드</span>
-                  <span className="upload-hint">JPG, PNG, WEBP · 여러 장 선택 가능</span>
+                  <span className="upload-hint">JPG, PNG, WEBP (여러 장 선택 가능)</span>
                 </label>
               </div>
               {formData.media?.images?.length > 0 && (

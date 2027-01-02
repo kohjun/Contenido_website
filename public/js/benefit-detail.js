@@ -32,9 +32,11 @@ function renderBenefitDetail(promo) {
   document.getElementById('benefit-title').textContent = promo.title;
 
   // Period
-  const start = new Date(promo.startDate).toLocaleDateString('ko-KR', { year: 'numeric', month: 'long', day: 'numeric' });
-  const end = new Date(promo.endDate).toLocaleDateString('ko-KR', { year: 'numeric', month: 'long', day: 'numeric' });
-  document.getElementById('benefit-period').textContent = `혜택 기간: ${start} ~ ${end}`;
+  const fmt = (v) => {
+    const d = new Date(v);
+    return isNaN(d.getTime()) ? '-' : `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
+  };
+  document.getElementById('benefit-period').textContent = `혜택 기간 ${fmt(promo.startDate)} - ${fmt(promo.endDate)}`;
 
   // Image
   const imgEl = document.getElementById('benefit-image');
@@ -56,28 +58,27 @@ function renderBenefitDetail(promo) {
 
   if (promo.targetEventId) {
     const event = promo.targetEventId;
-    ctaDesc.innerHTML = `이 혜택은 <strong>[${escapeHtml(event.title)}]</strong> 이벤트 참가자와 연계되어 있습니다.<br>지금 바로 이벤트를 신청하고 특별한 혜택을 획득해 보세요!`;
-    ctaLinkBtn.innerHTML = `이벤트 바로가기 ➔`;
+    ctaDesc.innerHTML = `<strong>${escapeHtml(event.title)}</strong> 이벤트 참가 대상 혜택입니다.`;
+    ctaLinkBtn.textContent = '이벤트 보기';
     ctaLinkBtn.onclick = () => {
       window.location.href = `/additional-info.html?id=${event._id || event.id}`;
     };
     ctaSection.style.display = 'block';
   } else if (promo.linkUrl && promo.linkUrl.trim()) {
     const targetUrl = promo.linkUrl.trim();
-    ctaDesc.innerHTML = `이 혜택에 연결된 링크로 이동하여 더 많은 정보를 확인해 보세요!`;
-    ctaLinkBtn.innerHTML = `바로가기 ➔`;
+    ctaDesc.textContent = '연결된 페이지에서 상세 내용을 확인할 수 있습니다.';
+    ctaLinkBtn.textContent = '상세 페이지 열기';
     ctaLinkBtn.onclick = () => {
       if (targetUrl.startsWith('http://') || targetUrl.startsWith('https://')) {
-        window.open(targetUrl, '_blank');
+        window.open(targetUrl, '_blank', 'noopener,noreferrer');
       } else {
         window.location.href = targetUrl;
       }
     };
     ctaSection.style.display = 'block';
   } else {
-    // 단독 홍보일 경우에는 기본적으로 전체 이벤트 목록으로 이동하도록 처리
-    ctaDesc.innerHTML = `Contenido의 다양하고 재미있는 연합 동아리 이벤트들을 지금 바로 신청해보세요!`;
-    ctaLinkBtn.innerHTML = `이벤트 목록 바로가기 ➔`;
+    ctaDesc.textContent = '진행 중인 이벤트를 확인할 수 있습니다.';
+    ctaLinkBtn.textContent = '이벤트 목록 보기';
     ctaLinkBtn.onclick = () => {
       window.location.href = `/events.html`;
     };
@@ -89,8 +90,8 @@ function showError(msg) {
   const mainEl = document.querySelector('.benefit-main');
   if (mainEl) {
     mainEl.innerHTML = `
-      <div class="placeholder-text" style="color: #ef4444; padding: 60px 0; font-size: 1.1rem;">
-        ⚠️ ${escapeHtml(msg)}
+      <div class="placeholder-text" style="color: #DC2626; padding: 48px 0; font-size: 0.95rem;">
+        ${escapeHtml(msg)}
       </div>
     `;
   }

@@ -252,7 +252,7 @@
     .success-container { text-align: center; padding: 28px 12px; }
     .success-title { font-size: 1.15rem; font-weight: 700; color: var(--c-text); margin: 0 0 8px; }
     .success-text { color: var(--c-text-muted); font-size: 0.88rem; line-height: 1.6; margin: 0; }
-    .loading-spinner { text-align: center; padding: 36px 20px; color: var(--c-text-muted); font-size: 0.88rem; }
+    .loading-skeleton { display: flex; flex-direction: column; gap: 10px; padding: 12px 0; }
     .error-box { text-align: center; color: var(--c-danger); padding: 20px; font-weight: 600; font-size: 0.9rem; }
 
     @media (max-width: 480px) {
@@ -275,7 +275,11 @@
     </div>
 
     <div class="invite-body">
-      <div id="loading-view" class="loading-spinner">초대장 정보를 불러오고 있습니다...</div>
+      <div id="loading-view" class="loading-skeleton" aria-busy="true">
+        <div class="c-skeleton" style="height:20px;width:55%;"></div>
+        <div class="c-skeleton" style="height:14px;width:85%;"></div>
+        <div class="c-skeleton" style="height:14px;width:70%;"></div>
+      </div>
 
       <div id="error-view" class="error-box" style="display: none;">
         <p id="error-msg">유효하지 않은 초대장 링크입니다.</p>

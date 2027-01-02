@@ -49,10 +49,21 @@ function formatGender(gender) {
 }
 
 function formatAppliedAt(d) {
-  return new Date(d).toLocaleString('ko-KR', {
-    month: '2-digit', day: '2-digit',
-    hour: '2-digit', minute: '2-digit'
-  });
+  const dt = new Date(d);
+  if (isNaN(dt.getTime())) return '-';
+  const y = dt.getFullYear();
+  const m = String(dt.getMonth() + 1).padStart(2, '0');
+  const day = String(dt.getDate()).padStart(2, '0');
+  const hh = String(dt.getHours()).padStart(2, '0');
+  const mm = String(dt.getMinutes()).padStart(2, '0');
+  return `${y}.${m}.${day} ${hh}:${mm}`;
+}
+
+function formatDateYMD(d) {
+  if (!d) return '-';
+  const dt = new Date(d);
+  if (isNaN(dt.getTime())) return '-';
+  return `${dt.getFullYear()}.${String(dt.getMonth() + 1).padStart(2, '0')}.${String(dt.getDate()).padStart(2, '0')}`;
 }
 
 function formatDDay(target) {
@@ -155,17 +166,17 @@ function renderEventSummary(event) {
   const titleEl = document.getElementById('es-title');
   const metaEl  = document.getElementById('es-meta');
   const tagsEl  = document.getElementById('es-tags');
-  if (titleEl) titleEl.textContent = event.title || '-';
+  if (titleEl) titleEl.textContent = event.title || '신청자 관리';
 
   if (metaEl) {
-    const d = new Date(event.date);
-    const dateStr = isNaN(d.getTime())
-      ? '-'
-      : `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
+    const dateStr = formatDateYMD(event.date);
+    const calIcon = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>';
+    const clockIcon = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>';
+    const pinIcon = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>';
     const parts = [
-      `<span>날짜 ${escapeHtml(dateStr)}</span>`,
-      `<span>시간 ${escapeHtml(event.startTime || '')} - ${escapeHtml(event.endTime || '')}</span>`,
-      `<span>장소 ${escapeHtml(event.place || '')}</span>`,
+      `<span class="es-meta-item">${calIcon}<span>${escapeHtml(dateStr)}</span></span>`,
+      `<span class="es-meta-item">${clockIcon}<span>${escapeHtml(event.startTime || '')} - ${escapeHtml(event.endTime || '')}</span></span>`,
+      `<span class="es-meta-item">${pinIcon}<span>${escapeHtml(event.place || '장소 미정')}</span></span>`,
     ];
     if (event.isSelective) {
       parts.push('<span class="selective-tag">선발 이벤트</span>');
@@ -185,7 +196,6 @@ function renderStatsGrid(event, participants) {
   const grid = document.getElementById('stats-grid');
   if (!grid) return;
 
-  // 취소된 신청자는 "현재 신청자"에서 제외
   const activeParticipants = participants.filter(p => p.status !== 'cancelled');
   const totalApplied = activeParticipants.length;
   const approved = participants.filter(p => p.status === 'approved').length;
@@ -194,66 +204,47 @@ function renderStatsGrid(event, participants) {
   const cancelled = participants.filter(p => p.status === 'cancelled').length;
   const capacity = event.participants || 0;
   const maxApp   = event.maxApplicants || null;
+  const fillPct = capacity > 0 ? Math.min(100, Math.round((approved / capacity) * 100)) : 0;
 
   const appDDay = formatDDay(event.applicationDeadlineAt);
   const confDDay = formatDDay(event.confirmationDeadlineAt);
 
-  const cards = [
-    {
-      class: 'is-primary',
-      label: '총 신청자',
-      value: `${totalApplied}`,
-      sub: maxApp ? `/ 최대 ${maxApp}명` : `명`
-    },
-    {
-      class: 'is-success',
-      label: '참가 확정',
-      value: `${approved}`,
-      sub: `/ 정원 ${capacity}명`
-    },
-    {
-      class: 'is-warning',
-      label: '대기 중',
-      value: `${pending}`,
-      sub: '명'
-    },
-    {
-      class: '',
-      label: '거절',
-      value: `${rejected}`,
-      sub: '명'
-    },
-    {
-      class: '',
-      label: '취소',
-      value: `${cancelled}`,
-      sub: '명'
-    },
-  ];
-
-  if (appDDay) {
-    cards.push({
-      class: '',
-      label: '신청 마감',
-      value: appDDay,
-      sub: new Date(event.applicationDeadlineAt).toLocaleDateString('ko-KR', { month: 'numeric', day: 'numeric' })
-    });
-  }
-  if (confDDay) {
-    cards.push({
-      class: '',
-      label: '확정 마감',
-      value: confDDay,
-      sub: new Date(event.confirmationDeadlineAt).toLocaleDateString('ko-KR', { month: 'numeric', day: 'numeric' })
-    });
-  }
-
-  grid.innerHTML = cards.map(c => `
-    <div class="stat-card ${c.class}">
-      <div class="stat-label">${escapeHtml(c.label)}</div>
-      <div class="stat-value">${escapeHtml(c.value)} <span class="stat-sub">${escapeHtml(c.sub)}</span></div>
+  grid.innerHTML = `
+    <div class="stat-cell is-brand">
+      <div class="stat-label">참가 확정</div>
+      <div class="stat-value-row">
+        <span class="stat-value">${approved}</span>
+        <span class="stat-sub">/ 정원 ${capacity}명</span>
+      </div>
+      <div class="stat-bar"><div class="stat-bar-fill" style="width:${fillPct}%"></div></div>
     </div>
-  `).join('');
+    <div class="stat-cell">
+      <div class="stat-label">활성 신청</div>
+      <div class="stat-value-row">
+        <span class="stat-value">${totalApplied}</span>
+        <span class="stat-sub">${maxApp ? `/ 최대 ${maxApp}명` : '명'}</span>
+      </div>
+      <div class="stat-detail">
+        <span>대기 ${pending}</span>
+        <span>거절 ${rejected}</span>
+        <span>취소 ${cancelled}</span>
+      </div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-label">신청 마감</div>
+      <div class="stat-value-row">
+        <span class="stat-value">${escapeHtml(appDDay || '-')}</span>
+      </div>
+      <div class="stat-detail"><span>${escapeHtml(formatDateYMD(event.applicationDeadlineAt))}</span></div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-label">확정 마감</div>
+      <div class="stat-value-row">
+        <span class="stat-value">${escapeHtml(confDDay || '-')}</span>
+      </div>
+      <div class="stat-detail"><span>${escapeHtml(formatDateYMD(event.confirmationDeadlineAt))}</span></div>
+    </div>
+  `;
 }
 
 /* ---------------- 분포 차트 ---------------- */
@@ -291,6 +282,11 @@ function renderGenderDist(participants) {
   // 평균 나이
   const ages = participants.map(p => calcAge(p.birthDate)).filter(a => a != null);
   const avgAge = ages.length ? (ages.reduce((a, b) => a + b, 0) / ages.length).toFixed(1) : '-';
+
+  const previewEl = document.getElementById('dist-inline-preview');
+  if (previewEl) {
+    previewEl.innerHTML = `<span>남 <b>${male}</b> (${pct(male)}%)</span><span>여 <b>${female}</b> (${pct(female)}%)</span><span>평균 <b>${avgAge}</b>세</span>`;
+  }
 
   body.innerHTML = `
     <div class="ratio-bar">
@@ -402,11 +398,21 @@ function renderFilterCounts(participants) {
   });
 }
 
+function syncStatusUrl() {
+  const url = new URL(window.location.href);
+  if (_currentFilter && _currentFilter !== 'all') url.searchParams.set('status', _currentFilter);
+  else url.searchParams.delete('status');
+  if (_currentSort && _currentSort !== 'appliedAt-desc') url.searchParams.set('sort', _currentSort);
+  else url.searchParams.delete('sort');
+  window.history.replaceState(null, '', url.pathname + url.search + url.hash);
+}
+
 function setFilter(status) {
   _currentFilter = status;
   document.querySelectorAll('.filter-tab').forEach(tab => {
     tab.classList.toggle('is-active', tab.dataset.status === status);
   });
+  syncStatusUrl();
   renderParticipantList();
 }
 
@@ -493,69 +499,68 @@ function renderParticipantList() {
         : '';
 
       if (verifyStatus === 'approved') {
-        statusPill = `<span class="status-pill approved" style="background-color: #a7f3d0; color: #065f46;">✓ 2차 승인 완료</span>`;
+        statusPill = `<span class="status-pill approved">2차 승인 완료</span>`;
         buttonsHtml = `
           ${cancelBtn}
-          <button onclick="resetParticipantStatus('${event._id}', '${p.userId}', '${escapeHtml(p.name)}')" class="reset-btn">대기로 되돌리기</button>
+          <button onclick="resetParticipantStatus('${event._id}', '${p.userId}', '${escapeHtml(p.name)}')" class="reset-btn">대기 복원</button>
           <button onclick="showStatusHistory('${event._id}', '${p.userId}', '${escapeHtml(p.name)}')" class="history-btn">이력</button>
         `;
       } else if (verifyStatus === 'rejected') {
-        statusPill = `<span class="status-pill rejected" style="background-color: #fca5a5; color: #b91c1c;">✕ 경고 부여 완료</span>`;
+        statusPill = `<span class="status-pill rejected">경고 부여 완료</span>`;
         buttonsHtml = `
           ${cancelBtn}
-          <button onclick="resetParticipantStatus('${event._id}', '${p.userId}', '${escapeHtml(p.name)}')" class="reset-btn">대기로 되돌리기</button>
+          <button onclick="resetParticipantStatus('${event._id}', '${p.userId}', '${escapeHtml(p.name)}')" class="reset-btn">대기 복원</button>
           <button onclick="showStatusHistory('${event._id}', '${p.userId}', '${escapeHtml(p.name)}')" class="history-btn">이력</button>
         `;
       } else if (verifyStatus === 'pending') {
-        statusPill = `<span class="status-pill pending" style="background-color: #bae6fd; color: #0369a1;">⏳ 인증 대기 중</span>`;
+        statusPill = `<span class="status-pill pending">인증 대기</span>`;
         buttonsHtml = `
           ${cancelBtn}
-          <button onclick="approveLightning('${event._id}', '${p.userId}', '${escapeHtml(p.name)}')" class="approve-btn" style="background-color: #10b981; color: white;">2차 승인</button>
-          <button onclick="warnLightning('${event._id}', '${p.userId}', '${escapeHtml(p.name)}')" class="reject-btn" style="background-color: #ef4444; color: white;">경고 부여</button>
-          <button onclick="resetParticipantStatus('${event._id}', '${p.userId}', '${escapeHtml(p.name)}')" class="reset-btn">대기로 되돌리기</button>
+          <button onclick="approveLightning('${event._id}', '${p.userId}', '${escapeHtml(p.name)}')" class="approve-btn">2차 승인</button>
+          <button onclick="warnLightning('${event._id}', '${p.userId}', '${escapeHtml(p.name)}')" class="reject-btn">경고 부여</button>
+          <button onclick="resetParticipantStatus('${event._id}', '${p.userId}', '${escapeHtml(p.name)}')" class="reset-btn">대기 복원</button>
           <button onclick="showStatusHistory('${event._id}', '${p.userId}', '${escapeHtml(p.name)}')" class="history-btn">이력</button>
         `;
       } else {
-        // verifyStatus === 'none'
-        statusPill = `<span class="status-pill" style="background-color: #e2e8f0; color: #475569;">❔ 인증 미제출</span>`;
+        statusPill = `<span class="status-pill cancelled">인증 미제출</span>`;
         buttonsHtml = `
           ${cancelBtn}
-          <button onclick="approveLightning('${event._id}', '${p.userId}', '${escapeHtml(p.name)}')" class="approve-btn" style="background-color: #10b981; color: white;">2차 승인</button>
-          <button onclick="warnLightning('${event._id}', '${p.userId}', '${escapeHtml(p.name)}')" class="reject-btn" style="background-color: #ef4444; color: white;">경고 부여</button>
-          <button onclick="resetParticipantStatus('${event._id}', '${p.userId}', '${escapeHtml(p.name)}')" class="reset-btn">대기로 되돌리기</button>
+          <button onclick="approveLightning('${event._id}', '${p.userId}', '${escapeHtml(p.name)}')" class="approve-btn">2차 승인</button>
+          <button onclick="warnLightning('${event._id}', '${p.userId}', '${escapeHtml(p.name)}')" class="reject-btn">경고 부여</button>
+          <button onclick="resetParticipantStatus('${event._id}', '${p.userId}', '${escapeHtml(p.name)}')" class="reset-btn">대기 복원</button>
           <button onclick="showStatusHistory('${event._id}', '${p.userId}', '${escapeHtml(p.name)}')" class="history-btn">이력</button>
         `;
       }
     } else {
       statusPill =
-        status === 'approved'  ? `<span class="status-pill approved">✓ 참가확정</span>${p.cancellationRequested ? ' <span class="status-pill cancelled">🚪 취소 요청</span>' : ''}` :
-        status === 'rejected'  ? '<span class="status-pill rejected">✕ 거절됨</span>' :
-        status === 'cancelled' ? '<span class="status-pill cancelled">↩ 본인 취소</span>' :
-                                 '<span class="status-pill pending">⏳ 승인 대기</span>';
+        status === 'approved'  ? `<span class="status-pill approved">참가확정</span>${p.cancellationRequested ? ' <span class="status-pill cancelled">취소 요청</span>' : ''}` :
+        status === 'rejected'  ? '<span class="status-pill rejected">거절됨</span>' :
+        status === 'cancelled' ? '<span class="status-pill cancelled">본인 취소</span>' :
+                                 '<span class="status-pill pending">승인 대기</span>';
 
       if (status === 'cancelled') {
         buttonsHtml = `
-          <button onclick="showStatusHistory('${event._id}', '${p.userId}', '${escapeHtml(p.name)}')" class="history-btn">이력</button>
+          <button type="button" onclick="showStatusHistory('${event._id}', '${p.userId}', '${escapeHtml(p.name)}')" class="history-btn">이력</button>
         `;
       } else if (status === 'approved') {
         const cancelBtn = p.cancellationRequested
-          ? `<button onclick="processCancellation('${event._id}', '${p.userId}', '${escapeHtml(p.name)}')" class="reject-btn">취소 처리</button>`
+          ? `<button type="button" onclick="processCancellation('${event._id}', '${p.userId}', '${escapeHtml(p.name)}')" class="reject-btn">취소 처리</button>`
           : '';
         buttonsHtml = `
           ${cancelBtn}
-          <button onclick="resetParticipantStatus('${event._id}', '${p.userId}', '${escapeHtml(p.name)}')" class="reset-btn">대기로 되돌리기</button>
-          <button onclick="showStatusHistory('${event._id}', '${p.userId}', '${escapeHtml(p.name)}')" class="history-btn">이력</button>
+          <button type="button" onclick="resetParticipantStatus('${event._id}', '${p.userId}', '${escapeHtml(p.name)}')" class="reset-btn">대기 복원</button>
+          <button type="button" onclick="showStatusHistory('${event._id}', '${p.userId}', '${escapeHtml(p.name)}')" class="history-btn">이력</button>
         `;
       } else if (status === 'rejected') {
         buttonsHtml = `
-          <button onclick="resetParticipantStatus('${event._id}', '${p.userId}', '${escapeHtml(p.name)}')" class="reset-btn">대기로 되돌리기</button>
-          <button onclick="showStatusHistory('${event._id}', '${p.userId}', '${escapeHtml(p.name)}')" class="history-btn">이력</button>
+          <button type="button" onclick="resetParticipantStatus('${event._id}', '${p.userId}', '${escapeHtml(p.name)}')" class="reset-btn">대기 복원</button>
+          <button type="button" onclick="showStatusHistory('${event._id}', '${p.userId}', '${escapeHtml(p.name)}')" class="history-btn">이력</button>
         `;
       } else {
         const approveAttrs = (event.isLightning || canApprove) ? '' : 'disabled title="정원 마감"';
         buttonsHtml = `
-          <button onclick="updateParticipantStatus('${event._id}', '${p.userId}', 'approved')" class="approve-btn" ${approveAttrs}>승인</button>
-          <button onclick="updateParticipantStatus('${event._id}', '${p.userId}', 'rejected')" class="reject-btn">거절</button>
+          <button type="button" onclick="updateParticipantStatus('${event._id}', '${p.userId}', 'approved')" class="approve-btn" ${approveAttrs}>승인</button>
+          <button type="button" onclick="updateParticipantStatus('${event._id}', '${p.userId}', 'rejected')" class="reject-btn">거절</button>
         `;
       }
     }
@@ -563,13 +568,13 @@ function renderParticipantList() {
     // 지원서가 있으면 펼치기 버튼
     const hasAnswers = Array.isArray(p.answers) && p.answers.length > 0;
     const answersBtn = hasAnswers
-      ? `<button onclick="toggleAnswers('${p.userId}')" class="answers-btn" type="button">📝 지원서</button>`
+      ? `<button onclick="toggleAnswers('${p.userId}')" class="answers-btn" type="button">지원서</button>`
       : '';
 
     // 번개 인증 자료가 있으면 펼치기 버튼
     const hasLightningVerification = p.verification && (verifyStatus => verifyStatus !== 'none') && p.verification.photo;
     const lightningVerifyBtn = hasLightningVerification
-      ? `<button onclick="toggleLightningVerification('${p.userId}')" class="answers-btn" type="button" style="background-color: #0d9488; color: #fff;">인증 보기</button>`
+      ? `<button onclick="toggleLightningVerification('${p.userId}')" class="answers-btn" type="button">인증</button>`
       : '';
 
     // 답변 섹션 HTML
@@ -596,18 +601,18 @@ function renderParticipantList() {
     let lightningVerifyHtml = '';
     if (hasLightningVerification) {
       lightningVerifyHtml = `
-        <div class="pc-answers" id="lightning-verify-${p.userId}" style="border-top: 1px dashed #cbd5e1; padding-top: 10px; margin-top: 10px;">
-          <h4 style="margin: 0 0 8px 0; font-size: 0.9rem; color: #0f766e;">⚡ 번개 모임 인증 내역</h4>
+        <div class="pc-answers" id="lightning-verify-${p.userId}">
+          <h4 style="margin: 0 0 6px 0; font-size: 0.84rem; color: #0F172A;">번개 모임 인증 내역</h4>
           ${(p.verification.textAnswers || []).map((a, idx) => `
-            <div class="answer-section" style="margin-bottom: 8px;">
-              <p class="question-text" style="font-weight: 600; font-size: 0.8rem; margin: 0; color: #334155;">Q${idx + 1}. ${escapeHtml(a.question)}</p>
-              <div class="answer-text" style="font-size: 0.85rem; color: #475569; background: #f8fafc; padding: 6px 10px; border-radius: 6px; margin-top: 2px; white-space: pre-wrap; line-height: 1.5;">${escapeHtml(a.answer || '')}</div>
+            <div class="answer-section">
+              <p class="question-text">Q${idx + 1}. ${escapeHtml(a.question)}</p>
+              <div class="answer-text">${escapeHtml(a.answer || '')}</div>
             </div>
           `).join('')}
-          <div style="margin-top: 10px;">
-            <p style="font-weight: 600; font-size: 0.8rem; margin: 0 0 4px 0; color: #334155;">📷 활동 사진 또는 결제내역</p>
-            <a href="${escapeHtml(p.verification.photo)}" target="_blank" style="display: inline-block;">
-              <img src="${escapeHtml(p.verification.photo)}" style="max-width: 150px; border-radius: 8px; border: 1px solid #cbd5e1; cursor: pointer; transition: transform 0.2s;" alt="인증사진" onerror="this.remove()">
+          <div style="margin-top: 8px;">
+            <p class="question-text">활동 사진 또는 결제내역</p>
+            <a href="${escapeHtml(p.verification.photo)}" target="_blank" rel="noopener noreferrer" style="display: inline-block;">
+              <img src="${escapeHtml(p.verification.photo)}" style="max-width: 160px; border-radius: 8px; border: 1px solid rgba(15,23,42,0.1);" alt="인증사진" onerror="this.remove()">
             </a>
           </div>
         </div>
@@ -617,16 +622,16 @@ function renderParticipantList() {
     const hasCompanions = Array.isArray(p.companions) && p.companions.length > 0;
     const companionHtml = hasCompanions
       ? `
-        <div style="margin-top: 8px; padding: 8px 12px; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 10px; font-size: 0.82rem; color: #166534;">
-          <strong style="display: flex; align-items: center; gap: 4px; color: #15803d; margin-bottom: 4px;">👥 동반 지인 (${p.companions.length}명)</strong>
-          <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+        <div class="pc-inset-box">
+          <strong class="pc-inset-title">동반 지인 (${p.companions.length}명)</strong>
+          <div class="pc-companion-chips">
             ${p.companions.map(c => {
               const gStr = c.gender === 'female' ? '여' : (c.gender === 'male' ? '남' : '');
               const ageStr = c.age ? `${c.age}세` : '';
-              const metaInfo = [gStr, ageStr, c.phone].filter(Boolean).join(' · ');
+              const metaInfo = [gStr, ageStr, c.phone].filter(Boolean).join(' ');
               return `
-                <span style="background: #ffffff; border: 1px solid #cbd5e1; padding: 2px 8px; border-radius: 6px; font-weight: 500; color: #334155;">
-                  ${escapeHtml(c.name)} <small style="color: #64748b;">(${escapeHtml(metaInfo)})</small>
+                <span class="pc-companion-chip">
+                  ${escapeHtml(c.name)}${metaInfo ? `<small>${escapeHtml(metaInfo)}</small>` : ''}
                 </span>
               `;
             }).join('')}
@@ -635,61 +640,58 @@ function renderParticipantList() {
       `
       : '';
 
-    // 초대장(Approach 2)으로 신청된 지인 목록을 부원 카드 하단에 그룹으로 묶어 표시
     const linkedGuests = _currentParticipants.filter(
       g => g.isGuest && String(g.inviterUserId) === String(p.userId)
     );
 
     const guestSectionHtml = linkedGuests.length > 0
       ? `
-        <div style="margin-top: 10px; padding: 10px 12px; background: #f0f9ff; border: 1px solid #7dd3fc; border-radius: 12px; font-size: 0.82rem;">
-          <strong style="display: flex; align-items: center; justify-content: space-between; color: #0369a1; margin-bottom: 8px;">
-            <span>👥 초대장 동반 신청 지인 (${linkedGuests.length}명)</span>
-          </strong>
-          <div style="display: flex; flex-direction: column; gap: 8px;">
+        <div class="pc-inset-box">
+          <strong class="pc-inset-title">초대장 동반 신청 지인 (${linkedGuests.length}명)</strong>
+          <div class="pc-guest-list">
             ${linkedGuests.map(g => {
               const gName = g.guestInfo?.name || g.name || '지인';
               const gPhone = g.guestInfo?.phone || g.phonenumber || '-';
               const gGenderStr = g.gender === 'female' ? '여' : (g.gender === 'male' ? '남' : '');
               const gAgeStr = g.age ? `${g.age}세` : '';
-              const gMeta = [gGenderStr, gAgeStr, gPhone].filter(Boolean).join(' · ');
+              const gMeta = [gGenderStr, gAgeStr, gPhone].filter(Boolean).join(' ');
               
               const stBadge = g.status === 'approved'
-                ? '<span style="background: #dcfce7; color: #15803d; padding: 2px 6px; border-radius: 4px; font-size: 0.72rem; font-weight: bold;">✓ 승인됨</span>'
+                ? '<span class="status-pill approved">승인</span>'
                 : (g.status === 'rejected'
-                  ? '<span style="background: #fef2f2; color: #b91c1c; padding: 2px 6px; border-radius: 4px; font-size: 0.72rem;">✕ 거절됨</span>'
+                  ? '<span class="status-pill rejected">거절</span>'
                   : (g.status === 'cancelled'
-                    ? '<span style="background: #f1f5f9; color: #64748b; padding: 2px 6px; border-radius: 4px; font-size: 0.72rem;">↩ 본인취소</span>'
-                    : '<span style="background: #fef9c3; color: #a16207; padding: 2px 6px; border-radius: 4px; font-size: 0.72rem;">⏳ 대기중</span>'));
+                    ? '<span class="status-pill cancelled">취소</span>'
+                    : '<span class="status-pill pending">대기</span>'));
 
               const gId = g._id || g.id;
               let gButtonsHtml = '';
               if (g.status === 'pending') {
                 if (p.status === 'approved') {
                   gButtonsHtml = `
-                    <button onclick="updateGuestStatus('${event._id}', '${gId}', 'approved')" style="background: #10b981; color: #fff; border: none; border-radius: 6px; padding: 4px 9px; font-size: 0.75rem; font-weight: 700; cursor: pointer;">지인 승인</button>
-                    <button onclick="updateGuestStatus('${event._id}', '${gId}', 'rejected')" style="background: #ef4444; color: #fff; border: none; border-radius: 6px; padding: 4px 9px; font-size: 0.75rem; cursor: pointer;">거절</button>
+                    <button type="button" class="is-approve" onclick="updateGuestStatus('${event._id}', '${gId}', 'approved')">지인 승인</button>
+                    <button type="button" class="is-reject" onclick="updateGuestStatus('${event._id}', '${gId}', 'rejected')">거절</button>
                   `;
                 } else {
                   gButtonsHtml = `
-                    <button onclick="alert('초대한 부원(${escapeHtml(p.name)})의 참가가 확정(승인)된 후에만 지인을 승인할 수 있습니다.')" style="background: #cbd5e1; color: #64748b; border: none; border-radius: 6px; padding: 4px 9px; font-size: 0.75rem; cursor: not-allowed;" title="부원 승인 후 가능">지인 승인 (부원 승인 필요)</button>
-                    <button onclick="updateGuestStatus('${event._id}', '${gId}', 'rejected')" style="background: #ef4444; color: #fff; border: none; border-radius: 6px; padding: 4px 9px; font-size: 0.75rem; cursor: pointer;">거절</button>
+                    <button type="button" class="is-disabled" onclick="alert('초대한 부원(${escapeHtml(p.name)})의 참가가 확정(승인)된 후에만 지인을 승인할 수 있습니다.')" title="부원 승인 후 가능">지인 승인</button>
+                    <button type="button" class="is-reject" onclick="updateGuestStatus('${event._id}', '${gId}', 'rejected')">거절</button>
                   `;
                 }
               } else if (g.status === 'approved' || g.status === 'rejected') {
                 gButtonsHtml = `
-                  <button onclick="resetGuestStatus('${event._id}', '${gId}', '${escapeHtml(gName)}')" style="background: #64748b; color: #fff; border: none; border-radius: 6px; padding: 3px 8px; font-size: 0.72rem; cursor: pointer;">대기로 되돌리기</button>
+                  <button type="button" onclick="resetGuestStatus('${event._id}', '${gId}', '${escapeHtml(gName)}')">대기 복원</button>
                 `;
               }
 
               return `
-                <div style="background: #ffffff; border: 1px solid #bae6fd; padding: 8px 12px; border-radius: 10px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
-                  <div>
-                    <strong style="color: #0f172a; font-size: 0.85rem;">${escapeHtml(gName)}</strong>
-                    <span style="color: #64748b; font-size: 0.78rem; margin-left: 4px;">(${escapeHtml(gMeta)})</span>
-                    <span style="margin-left: 6px;">${stBadge}</span>
+                <div class="pc-guest-row">
+                  <div class="pc-guest-info">
+                    <strong>${escapeHtml(gName)}</strong>
+                    <span class="guest-meta">${escapeHtml(gMeta)}</span>
+                    ${stBadge}
                   </div>
-                  <div style="display: flex; gap: 6px;">
+                  <div class="pc-guest-actions">
                     ${gButtonsHtml}
                   </div>
                 </div>
@@ -700,40 +702,43 @@ function renderParticipantList() {
       `
       : '';
 
+    const teamLabel = formatTeam(p.team);
+    const subParts = [formatRole(p.role), teamLabel !== '-' ? teamLabel : '', formatGender(p.gender)].filter(Boolean);
+    const isExpandable = hasAnswers || hasLightningVerification;
+    const rowClickAttr = isExpandable
+      ? `onclick="if(!event.target.closest('button,a')){ ${hasAnswers ? `toggleAnswers('${p.userId}');` : `toggleLightningVerification('${p.userId}');`} }"`
+      : '';
+
     return `
-      <article class="participant-card ${statusClass}" data-user-id="${p.userId}">
-        <div class="pc-header">
-          <div class="pc-name">
-            <span>${escapeHtml(p.name || '-')}</span>
-            ${p.birthDate ? `<span class="birth">${escapeHtml(formatBirthYear(p.birthDate))}</span>` : ''}
+      <article class="participant-card ${statusClass} ${isExpandable ? 'is-expandable' : ''}" data-user-id="${p.userId}">
+        <div class="pc-row" ${rowClickAttr}>
+          <div class="pc-col-person">
+            <div class="pc-name">
+              <span>${escapeHtml(p.name || '-')}</span>
+              ${p.birthDate ? `<span class="birth">${escapeHtml(formatBirthYear(p.birthDate))}</span>` : ''}
+            </div>
+            <div class="pc-subline">
+              ${subParts.map(s => `<span>${escapeHtml(s)}</span>`).join('')}
+            </div>
           </div>
-          ${statusPill}
+          <div class="pc-col-contact">
+            <span class="pc-phone">${escapeHtml(p.phonenumber || '-')}</span>
+            <span class="pc-date">${escapeHtml(formatAppliedAt(p.appliedAt))}</span>
+          </div>
+          <div class="pc-col-count">
+            <span>정기 <b>${p.regularCount || 0}</b>회</span>
+            ${p.totalCount ? `<span class="meta-sub">총 ${p.totalCount}회</span>` : ''}
+          </div>
+          <div class="pc-col-status">
+            ${statusPill}
+          </div>
+          <div class="pc-actions">
+            ${answersBtn}
+            ${lightningVerifyBtn}
+            ${buttonsHtml}
+          </div>
         </div>
-        <div class="pc-meta">
-          <div class="row">
-            <span class="meta-label">역할</span>
-            <span>${escapeHtml(formatRole(p.role))} · ${escapeHtml(formatTeam(p.team))} · ${escapeHtml(formatGender(p.gender))}</span>
-          </div>
-          <div class="row">
-            <span class="meta-label">전화</span>
-            <span>${escapeHtml(p.phonenumber || '-')}</span>
-          </div>
-          <div class="row">
-            <span class="meta-label">신청</span>
-            <span>${escapeHtml(formatAppliedAt(p.appliedAt))}</span>
-          </div>
-          <div class="row">
-            <span class="meta-label">참여</span>
-            <span>정기 <b>${p.regularCount || 0}</b>회${p.totalCount ? ` <span class="meta-sub">(총 ${p.totalCount}회)</span>` : ''}</span>
-          </div>
-        </div>
-        ${companionHtml}
-        ${guestSectionHtml}
-        <div class="pc-actions">
-          ${buttonsHtml}
-          ${answersBtn}
-          ${lightningVerifyBtn}
-        </div>
+        ${(companionHtml || guestSectionHtml) ? `<div class="pc-extras">${companionHtml}${guestSectionHtml}</div>` : ''}
         ${answersHtml}
         ${lightningVerifyHtml}
       </article>
@@ -1077,12 +1082,26 @@ function downloadExcel() {
 /* ---------------- Init ---------------- */
 
 document.addEventListener('DOMContentLoaded', () => {
-  fetchEventStatus();
+  const params = new URLSearchParams(window.location.search);
+  const initStatus = params.get('status');
+  const initSort = params.get('sort');
+  const validStatuses = new Set(['all', 'approved', 'pending', 'rejected', 'cancelled']);
+  if (initStatus && validStatuses.has(initStatus)) {
+    _currentFilter = initStatus;
+    document.querySelectorAll('.filter-tab').forEach(tab => {
+      tab.classList.toggle('is-active', tab.dataset.status === _currentFilter);
+    });
+  }
 
   const sortSelect = document.getElementById('sort-select');
   if (sortSelect) {
+    if (initSort && Array.from(sortSelect.options).some(o => o.value === initSort)) {
+      _currentSort = initSort;
+      sortSelect.value = initSort;
+    }
     sortSelect.addEventListener('change', (e) => {
       _currentSort = e.target.value;
+      syncStatusUrl();
       renderParticipantList();
     });
   }
@@ -1091,4 +1110,6 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('.filter-tab').forEach(tab => {
     tab.addEventListener('click', () => setFilter(tab.dataset.status));
   });
+
+  fetchEventStatus();
 });

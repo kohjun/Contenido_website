@@ -165,8 +165,8 @@
         const name = escapeHtml(m.name || m.displayName || '이름없음');
         const phoneTail = m.phonenumber ? String(m.phonenumber).slice(-4) : '';
         return `
-          <span style="display: inline-flex; align-items: center; gap: 4px; padding: 6px 12px; background: #ffffff; color: #005EC4; border: 1px solid #8AC5FF; border-radius: 999px; font-size: 0.84rem; font-weight: 600; box-shadow: 0 2px 6px rgba(10,132,254,0.10);">
-            ${name} ${phoneTail ? `<small style="color:#0A84FE; font-weight:normal;">(${phoneTail})</small>` : ''}
+          <span style="display: inline-flex; align-items: center; gap: 4px; padding: 5px 10px; background: #FFFFFF; color: #0F172A; border: 1px solid rgba(15, 23, 42, 0.12); border-radius: 6px; font-size: 0.82rem; font-weight: 600;">
+            ${name} ${phoneTail ? `<small style="color:#64748B; font-weight:500;">(${phoneTail})</small>` : ''}
           </span>
         `;
       }).join('');

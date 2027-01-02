@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>대외협력팀 이벤트 장소 관리 - Contenido</title>
-    <link rel="stylesheet" href="/css/design-system.css?v=20270102_4">
-    <link rel="stylesheet" href="/css/office_cooperation.css?v=20270102_4">
+    <link rel="stylesheet" href="/css/design-system.css?v=20270102_5">
+    <link rel="stylesheet" href="/css/office_cooperation.css?v=20270102_5">
 </head>
 <body>
     <div class="cooperation-container">
@@ -72,8 +72,8 @@
         <!-- 오른쪽 패널: 지도 영역 -->
         <main class="map-panel">
             <div id="map-loading" class="map-loading-spinner" style="display: none;">
-                <div class="spinner"></div>
-                <p>지도를 로딩하고 있습니다...</p>
+                <div class="c-skeleton" style="width: 140px; height: 14px; border-radius: 6px; margin: 0 auto 8px;"></div>
+                <p>지도를 불러오는 중입니다</p>
             </div>
             
             <!-- 실제 지도 컨테이너 -->
@@ -88,7 +88,7 @@
         
         <!-- 모바일 전용 플로팅 리스트 버튼 -->
         <button id="mobile-list-toggle-btn" class="mobile-list-toggle-btn" onclick="window.CooperationMap.toggleBottomSheet()">
-            <span class="icon">☰</span> <span class="text">리스트로 보기</span>
+            <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg> <span class="text">리스트로 보기</span>
         </button>
     </div>
 

@@ -269,22 +269,15 @@
 .cooperation-container .map-loading-spinner {
   position: absolute;
   inset: 0;
-  background: rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.92);
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   z-index: 20;
+  color: var(--c-text-muted);
+  font-size: 0.86rem;
 }
-.cooperation-container .spinner {
-  width: 38px; height: 38px;
-  border: 3px solid var(--brand-100);
-  border-radius: 50%;
-  border-top-color: var(--c-brand);
-  animation: coopSpin 0.9s linear infinite;
-  margin-bottom: 12px;
-}
-@keyframes coopSpin { to { rotate: 360deg; } }
 
 /* ── 모달 ── */
 #place-info-modal.modal-overlay,

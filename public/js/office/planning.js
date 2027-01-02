@@ -72,7 +72,7 @@
   async function loadPanel() {
     const panel = document.getElementById('pl-panel');
     if (!panel) return;
-    panel.innerHTML = `<div class="pl-loading"><div class="spinner"></div>불러오는 중…</div>`;
+    panel.innerHTML = `<div class="pl-loading"><div class="c-skeleton" style="height:120px;border-radius:12px;margin-bottom:12px;"></div><div class="c-skeleton" style="height:220px;border-radius:12px;"></div></div>`;
 
     // 기존 차트 dispose
     Object.values(chartRegistry).forEach(c => { try { c.destroy(); } catch (e) {} });
@@ -139,31 +139,31 @@
 
       <section class="pl-cards-grid">
         <div class="pl-chart-card span-8">
-          <h3 class="pl-chart-card-title">📈 월별 트렌드 (이벤트 수 + 평균 평점)</h3>
+          <h3 class="pl-chart-card-title">월별 트렌드 (이벤트 수 / 평균 평점)</h3>
           <div class="pl-chart-body tall"><canvas id="pl-monthlyTrend"></canvas></div>
         </div>
         <div class="pl-chart-card span-4">
-          <h3 class="pl-chart-card-title">🏷️ 인기 태그 TOP 8</h3>
+          <h3 class="pl-chart-card-title">인기 태그 TOP 8</h3>
           ${data.topTags.length
             ? `<div class="tag-list">${data.topTags.map(t => `<span class="tag-pill">${escapeHTML(t.tag)}<span class="count">${t.count}</span></span>`).join('')}</div>`
             : `<div class="pl-empty" style="padding:20px;">태그 데이터 없음</div>`}
         </div>
 
         <div class="pl-chart-card span-6">
-          <h3 class="pl-chart-card-title">📅 요일별 분포</h3>
+          <h3 class="pl-chart-card-title">요일별 분포</h3>
           <div class="pl-chart-body"><canvas id="pl-dayDist"></canvas></div>
         </div>
         <div class="pl-chart-card span-6">
-          <h3 class="pl-chart-card-title">🕐 시간대별 분포</h3>
+          <h3 class="pl-chart-card-title">시간대별 분포</h3>
           <div class="pl-chart-body"><canvas id="pl-hourDist"></canvas></div>
         </div>
 
         <div class="pl-chart-card span-6">
-          <h3 class="pl-chart-card-title">💰 참가비 분포</h3>
+          <h3 class="pl-chart-card-title">참가비 분포</h3>
           <div class="dist-list" id="pl-feeDist"></div>
         </div>
         <div class="pl-chart-card span-6">
-          <h3 class="pl-chart-card-title">📝 최근 이벤트</h3>
+          <h3 class="pl-chart-card-title">최근 이벤트</h3>
           <div class="event-list" id="pl-recentEvents"></div>
         </div>
       </section>
@@ -180,25 +180,25 @@
     return `
       <section class="pl-cards-grid">
         <div class="pl-chart-card span-12">
-          <h3 class="pl-chart-card-title">📊 4팀 종합 비교</h3>
+          <h3 class="pl-chart-card-title">4팀 종합 비교</h3>
           <div class="pl-chart-body tall"><canvas id="pl-cmpAll"></canvas></div>
         </div>
 
         <div class="pl-chart-card span-6">
-          <h3 class="pl-chart-card-title">⭐ 평균 평점</h3>
+          <h3 class="pl-chart-card-title">평균 평점</h3>
           <div class="pl-chart-body"><canvas id="pl-cmpRating"></canvas></div>
         </div>
         <div class="pl-chart-card span-6">
-          <h3 class="pl-chart-card-title">✅ 참가율</h3>
+          <h3 class="pl-chart-card-title">참가율</h3>
           <div class="pl-chart-body"><canvas id="pl-cmpRate"></canvas></div>
         </div>
 
         <div class="pl-chart-card span-6">
-          <h3 class="pl-chart-card-title">💸 평균 참가비</h3>
+          <h3 class="pl-chart-card-title">평균 참가비</h3>
           <div class="pl-chart-body"><canvas id="pl-cmpFee"></canvas></div>
         </div>
         <div class="pl-chart-card span-6">
-          <h3 class="pl-chart-card-title">⚠️ No-show율</h3>
+          <h3 class="pl-chart-card-title">No-show율</h3>
           <div class="pl-chart-body"><canvas id="pl-cmpNoShow"></canvas></div>
         </div>
       </section>
@@ -470,8 +470,8 @@
         const name = escapeHTML(m.name || m.displayName || '이름없음');
         const phoneTail = m.phonenumber ? String(m.phonenumber).slice(-4) : '';
         return `
-          <span style="display: inline-flex; align-items: center; gap: 4px; padding: 6px 12px; background: #ffffff; color: #005EC4; border: 1px solid #8AC5FF; border-radius: 999px; font-size: 0.84rem; font-weight: 600; box-shadow: 0 2px 6px rgba(10,132,254,0.10);">
-            ${name} ${phoneTail ? `<small style="color:#0A84FE; font-weight:normal;">(${phoneTail})</small>` : ''}
+          <span style="display: inline-flex; align-items: center; gap: 4px; padding: 5px 10px; background: #FFFFFF; color: #0F172A; border: 1px solid rgba(15, 23, 42, 0.12); border-radius: 6px; font-size: 0.82rem; font-weight: 600;">
+            ${name} ${phoneTail ? `<small style="color:#64748B; font-weight:500;">(${phoneTail})</small>` : ''}
           </span>
         `;
       }).join('');

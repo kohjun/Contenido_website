@@ -358,18 +358,18 @@ function renderPostDetail(post) {
   document.getElementById('current-post-id').value = post._id;
 
   if (!currentUser.active) {
-    footer.innerHTML = `<div class="active-user-only-notice">⚠️ 정식 승인(활성)된 회원만 댓글을 작성할 수 있습니다.</div>`;
+    footer.innerHTML = `<div class="active-user-only-notice">정식 승인(활성)된 회원만 댓글을 작성할 수 있습니다.</div>`;
   } else {
     footer.innerHTML = `
       <form id="comment-create-form" class="comment-input-form">
         <input type="hidden" id="current-post-id" value="${post._id}" />
         <div class="comment-input-row">
-          <input type="text" class="comment-input-field" id="comment-content" placeholder="댓글을 입력하세요..." required />
+          <input type="text" class="comment-input-field" id="comment-content" placeholder="댓글 입력" required />
           <label class="comment-anon-label">
             <input type="checkbox" id="comment-anonymous" checked />
             <span>익명</span>
           </label>
-          <button type="submit" class="comment-submit-btn" aria-label="등록">✏️</button>
+          <button type="submit" class="comment-submit-btn" aria-label="댓글 등록"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button>
         </div>
       </form>
     `;
@@ -396,7 +396,7 @@ function renderPostDetail(post) {
     <div class="post-detail-section">
       <div class="post-detail-header-row">
         <div class="post-detail-profile">
-          <div class="post-detail-avatar">👤</div>
+          <div class="post-detail-avatar" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-6 8-6s8 2 8 6"/></svg></div>
           <div class="post-detail-author-meta">
             <span class="${authorClass}">${escapeHtml(post.authorName)}</span>
             <span class="post-detail-time">${dateStr}</span>
@@ -412,14 +412,14 @@ function renderPostDetail(post) {
       ${imageSection}
       
       <div class="post-detail-stats-row">
-        <span class="detail-stat-val liked">👍 ${post.likesCount}</span>
-        <span class="meta-sep">|</span>
-        <span class="detail-stat-val commented">💬 ${post.commentsCount}</span>
+        <span class="detail-stat-val liked">공감 ${post.likesCount}</span>
+        <span class="detail-stat-val commented">댓글 ${post.commentsCount}</span>
       </div>
       
       <div class="post-detail-buttons-row">
-        <button class="btn-detail-action ${post.hasLiked ? 'liked' : ''}" id="btn-like-post">
-          <span>👍 공감</span>
+        <button type="button" class="btn-detail-action ${post.hasLiked ? 'liked' : ''}" id="btn-like-post">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>
+          <span>공감</span>
         </button>
       </div>
     </div>
@@ -516,15 +516,15 @@ function renderCommentNode(c, isReply, postId) {
     <div class="comment-node-item ${isReplyClass} ${deletedClass}" id="comment-${c._id}">
       <div class="comment-node-header">
         <div class="comment-node-profile">
-          <div class="comment-node-avatar">👤</div>
+          <div class="comment-node-avatar" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-6 8-6s8 2 8 6"/></svg></div>
           <span class="${authorClass}">${escapeHtml(c.authorName)}</span>
         </div>
         ${actionButtonsHtml}
       </div>
       ${contentHtml}
-      <div style="display: flex; align-items: center; gap: 6px;">
+      <div style="display: flex; align-items: center; gap: 8px;">
         <span class="comment-node-time">${dateStr}</span>
-        ${c.likesCount > 0 ? `<span style="color: #f91f1f; font-size: 10px; font-weight: bold; display: inline-flex; align-items: center; gap: 2px;">👍 ${c.likesCount}</span>` : ''}
+        ${c.likesCount > 0 ? `<span style="color: #0A84FE; font-size: 11px; font-weight: 600;">공감 ${c.likesCount}</span>` : ''}
       </div>
     </div>
   `;
@@ -609,12 +609,12 @@ function showReplyInput(commentId, postId) {
   replyWrap.innerHTML = `
     <form id="reply-create-form" class="comment-input-form">
       <div class="comment-input-row">
-        <input type="text" class="comment-input-field" id="reply-content" placeholder="답글을 입력하세요..." required />
+        <input type="text" class="comment-input-field" id="reply-content" placeholder="답글 입력" required />
         <label class="comment-anon-label">
           <input type="checkbox" id="reply-anonymous" checked />
           <span>익명</span>
         </label>
-        <button type="submit" class="comment-submit-btn" aria-label="등록">✏️</button>
+        <button type="submit" class="comment-submit-btn" aria-label="답글 등록"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button>
         <button type="button" class="btn-cancel-reply-x" id="btn-cancel-reply" aria-label="취소">×</button>
       </div>
     </form>
@@ -738,7 +738,7 @@ async function togglePostLike(postId) {
 
     const likeBtnSpan = document.querySelector('#btn-like-post span');
     if (likeBtnSpan) {
-      likeBtnSpan.textContent = `👍 추천 ${data.likesCount}`;
+      likeBtnSpan.textContent = `공감 ${data.likesCount}`;
     }
 
     const likeBtn = document.getElementById('btn-like-post');

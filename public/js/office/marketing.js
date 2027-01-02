@@ -114,7 +114,7 @@
         const name = escapeHtml(m.name || m.displayName || '이름없음');
         const phoneTail = m.phonenumber ? String(m.phonenumber).slice(-4) : '';
         return `
-          <span style="display: inline-flex; align-items: center; gap: 4px; padding: 6px 12px; background: #ffffff; color: #005EC4; border: 1px solid #8AC5FF; border-radius: 999px; font-size: 0.84rem; font-weight: 600; box-shadow: 0 2px 6px rgba(10,132,254,0.10);">
+          <span style="display: inline-flex; align-items: center; gap: 4px; padding: 6px 12px; background: #ffffff; color: #005EC4; border: 1px solid rgba(10, 132, 254, 0.28); border-radius: 999px; font-size: 0.84rem; font-weight: 600;">
             ${name} ${phoneTail ? `<small style="color:#0A84FE; font-weight:normal;">(${phoneTail})</small>` : ''}
           </span>
         `;
@@ -304,8 +304,9 @@
         statusLabel = '기간 만료';
       }
 
-      const dateRangeText = `${start.toLocaleDateString()} ~ ${end.toLocaleDateString()}`;
-      const eventText = promo.targetEventId ? `🔗 ${promo.targetEventId.title}` : (promo.linkUrl ? `🌐 커스텀 링크 (${promo.linkUrl})` : '단독 홍보 (연동 없음)');
+      const fmtDate = (d) => `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
+      const dateRangeText = `${fmtDate(start)} - ${fmtDate(end)}`;
+      const eventText = promo.targetEventId ? promo.targetEventId.title : (promo.linkUrl ? `외부 링크 (${promo.linkUrl})` : '단독 홍보');
 
       const card = document.createElement('div');
       card.className = 'promo-card';
@@ -316,8 +317,8 @@
         </div>
         <div class="promo-card-body">
           <h3>${escapeHtml(promo.title)}</h3>
-          <div class="promo-meta">📅 <strong>노출 기간:</strong> ${dateRangeText}</div>
-          <div class="promo-meta">🎯 <strong>연동 이벤트:</strong> ${escapeHtml(eventText)}</div>
+          <div class="promo-meta"><strong>노출 기간</strong> ${dateRangeText}</div>
+          <div class="promo-meta"><strong>연동 이벤트</strong> ${escapeHtml(eventText)}</div>
           <div class="promo-card-footer">
             <button type="button" class="btn-card edit" onclick="window.MarketingDashboard.openEditModal('${promo._id}')">수정</button>
             <button type="button" class="btn-card delete" onclick="window.MarketingDashboard.handleDelete('${promo._id}')">삭제</button>
@@ -700,7 +701,7 @@
             </div>
             <div>
               <span class="univ-badge-tag ${isNoUniv ? 'no-univ' : ''}">
-                🎓 ${univStr}
+                ${univStr}
               </span>
             </div>
           </div>
